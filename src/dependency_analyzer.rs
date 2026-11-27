@@ -92,6 +92,45 @@ const TAG_TYPES_WITHOUT_REFS: &[&str] = &[
     "soundbank",
 ];
 
+const GLOBALS_PATH: &str = r"globals\globals.globals";
+const AI_GENERIC_PATH: &str = r"ai\generic.character";
+const H4_CHIEF_MODEL_PATH: &str = r"objects\characters\storm_masterchief\storm_masterchief.model";
+const H4_CHIEF_HOLOGRAM_PATH: &str = r"objects\equipment\storm_hologram\bipeds\storm_hologram_storm_masterchief.model";
+
+// Anim graph references other bipeds/vehicles/etc through their mode-n-state graph sync actions.
+// Following these references would pull in half the damn tagset, so we only follow these specific
+// types from outside the mode-n-state graph
+const ANIM_GRAPH_ALLOWED_CHILDREN: &[&str] = &[
+    "model_animation_graph",
+    "effect",
+    "sound",
+    "sound_combiner",
+    "frame_event_list",
+];
+
+// Characters reference their weapons and vehicles, but we only want to grab references to ones used
+// by the scenario, so we don't follow these from a character tag
+const CHARACTER_BLOCKED_CHILDREN: &[&str] = &[
+    "weapon",
+    "vehicle",
+];
+
+// The globals.globals tag references a lot of crap, so we need to be choosy about what child references we
+// follow
+const GLOBALS_BLOCKED_CHILDREN: &[&str] = &[
+    "player_model_customization_globals",
+    "multiplayer_object_type_list",
+    "multiplayer_globals",
+    "survival_mode_globals",
+    "firefight_globals",
+];
+
+// Not 100% sure about this decision, but if we don't do this, then any scenario marked as survival/firefight
+// will automatically include literally every enemy and weapon even if not referenced directly by the scenario
+const WAVE_TEMPL_BLOCKED_CHILDREN: &[&str] = &[
+    "squad_template",
+];
+
 pub fn get_all_dependencies(root_tag_path: &PathBuf, engine: HaloEngine, defs_root: &PathBuf) -> Result<HashSet<PathBuf>, DependencyError> {
     let mut dependencies: HashSet<PathBuf> = HashSet::new();
     let mut visited_tags: HashSet<PathBuf> = HashSet::new();
