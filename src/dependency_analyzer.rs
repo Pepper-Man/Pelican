@@ -51,22 +51,64 @@ enum ScenarioType {
     Survival
 }
 
+const IGNORED_DIRECTORY_PREFIXES: &[&str] = &[
+    r"bink\",
+    r"rasterizer\",
+    r"shaders\",
+];
+
+const TAG_TYPES_WITHOUT_REFS: &[&str] = &[
+    "bitmap",
+    "sound",
+    "text_value_pair_definition",
+    "simulated_input",
+    "spring_acceleration",
+    "camo",
+    "collision_model",
+    "physics_model",
+    "structure_seams",
+    "multilingual_unicode_string_list",
+    "scenario_lightmap_bsp_data",
+    "probestore",
+    "scenario_faux_data",
+    "camera_track",
+    "imposter_model",
+    "performance_throttles",
+    "damage_response_definition",
+    "collision_damage",
+    "formation",
+    "fragment",
+    "achievements",
+    "effect_global_force",
+    "game_completion_rewards_globals",
+    "hsc",
+    "particleman",
+    "player_enlistment_globals_definition",
+    "player_grade_globals_definition",
+    "polyart_asset",
+    "render_model_lightmap_atlas",
+    "reward_globals_definition",
+    "silent_assist_globals",
+    "soundbank",
+];
+
 pub fn get_all_dependencies(root_tag_path: &PathBuf, engine: HaloEngine, defs_root: &PathBuf) -> Result<HashSet<PathBuf>, DependencyError> {
     let mut dependencies: HashSet<PathBuf> = HashSet::new();
     let mut visited_tags: HashSet<PathBuf> = HashSet::new();
 
     let mut is_scenario = false;
+    let mut scen_type = ScenarioType::Solo;
 
     // Get the tag open
     
-    let tag_file = load_tag(&root_tag_path, &engine, defs_root)?;
+    let tag_file = load_tag(&root_tag_path, &engine, &defs_root)?;
 
     if root_tag_path.extension() == Some(OsStr::new("scenario")) {
          // Read scenario tag and determine if SP or MP
         is_scenario = true;
 
         // Firefight/Spops are Solo with the "survival" flag checked
-        let mut scen_type = read_scenario_type(&tag_file, root_tag_path)?;
+        scen_type = read_scenario_type(&tag_file, root_tag_path)?;
         let mut survival_checked = false;
 
         // Only these engines have survival; wont find the "survival" flag on engines pre-odst
@@ -83,17 +125,61 @@ pub fn get_all_dependencies(root_tag_path: &PathBuf, engine: HaloEngine, defs_ro
         }
 
         println!("Scenario tag gamemode type: {:#?}", scen_type);
+    }
 
-        // TODO: Walk the tag tree here
-        //collect_depenencies_recursive(&root_tag_path, &dependencies, &visited_tags, scen_type, &engine, is_root);
+    // TODO: Walk the tag tree here
+    collect_dependencies_recursive(&root_tag_path, &mut dependencies, &mut visited_tags, scen_type, &engine, &defs_root, true);
 
-        // Manually walk implicity globals inclusion, if scenario
-        if is_scenario {
+    // TODO: Manually walk implicity globals inclusion, if scenario
+    if is_scenario {
 
-        }
     }
 
     Ok(dependencies)
+}
+
+fn collect_dependencies_recursive(tag_path: &PathBuf, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<PathBuf>, scen_type: ScenarioType, engine: &HaloEngine, defs_root: &PathBuf, is_root: bool) {
+    if !tag_path.exists() {
+        return;
+    }
+
+    // Skip secondary scenario references
+    if !is_root && tag_path.extension() == Some(OsStr::new("scenario")) {
+        return;
+    }
+
+    // Skip if tag is in ignored folder
+    let path_str = tag_path.to_string_lossy();
+    if IGNORED_DIRECTORY_PREFIXES.iter().any(|prefix| {
+        path_str.get(..prefix.len()).is_some_and(|head| head.eq_ignore_ascii_case(prefix))
+    }) {
+        return;
+    }
+
+    // Let's not get into an infinite loop if there are circular refs
+    if !visited_tags.insert(tag_path.to_path_buf()) {
+        return;
+    }
+
+    // Some tag types, like bitmaps, don't contain any references, so
+    // skip loading them to save performance
+    if TAG_TYPES_WITHOUT_REFS.iter().any(|group| {
+        tag_path.extension().is_some_and(|guh| guh.eq_ignore_ascii_case(group))
+    }) {
+        dependencies.insert(tag_path.to_path_buf());
+        return;
+    }
+
+    // If a tag fails to be read, record it then exit early
+    if load_tag(&tag_path, &engine, &defs_root).is_err() {
+        dependencies.insert(tag_path.to_path_buf());
+        return;
+    }
+
+    dependencies.insert(tag_path.to_path_buf());
+
+    // TODO: Walk the fields of the tag to find child references
+    // walk_fields();
 }
 
 fn read_scenario_type(tag_file: &TagFile, path: &Path) -> Result<ScenarioType, DependencyError> {

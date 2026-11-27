@@ -31,8 +31,8 @@ fn main() {
     */
 
     // TEMPORARY HARDCODING
-    let ek_root_path = PathBuf::from(r"G:\Steam\steamapps\common\H2EK");
-    let root_tag_path = PathBuf::from(r"G:\Steam\steamapps\common\H2EK\tags\scenarios\multi\ascension\ascension.scenario");
+    let ek_root_path = PathBuf::from(r"C:\Program Files (x86)\Steam\steamapps\common\H3EK");
+    let root_tag_path = PathBuf::from(r"C:\Program Files (x86)\Steam\steamapps\common\H3EK\tags\objects\vehicles\pelican\pelican.vehicle");
 
     // Definitions for CE/H2 MCC are stored here
     let definitions_path = PathBuf::from(r"definitions");
@@ -47,7 +47,11 @@ fn main() {
     println!("Root tag: {}", root_tag_path.display());
     println!("Determined engine: {:#?}", engine);
 
-    let all_dependencies = dependency_analyzer::get_all_dependencies(&root_tag_path, engine, &definitions_path);
+    let all_dependencies = dependency_analyzer::get_all_dependencies(&root_tag_path, engine, &definitions_path).unwrap();
+
+    for dep_path in all_dependencies {
+        println!("{}", dep_path.display());
+    }
 }
 
 pub fn get_tag_engine(ek_root_path: &PathBuf) -> Option<HaloEngine> {
