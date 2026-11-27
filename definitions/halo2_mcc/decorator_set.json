@@ -1,0 +1,517 @@
+{
+ "name": "decorator_set",
+ "tag": "DECR",
+ "version": 1,
+ "flags": 8,
+ "block": "decorator_set_block",
+ "blocks": {
+  "decorator_shader_reference_block": {
+   "max_count": 8,
+   "struct": "decorator_shader_reference_block_struct",
+   "max_count_string": "c_decorator_set_definition::k_maximum_shader_count",
+   "element_label_callback": "halo2_mcc_tool.exe 0x8C9830",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0x8C9830",
+    "label": [
+     {
+      "when": "1",
+      "format": "{shader}"
+     }
+    ]
+   }
+  },
+  "decorator_permutations_block": {
+   "max_count": 64,
+   "struct": "decorator_permutations_block_struct",
+   "max_count_string": "c_decorator_permutation_definition::k_maximum_count",
+   "element_label_callback": "halo2_mcc_tool.exe 0x8C9EC0",
+   "element_label": "decorator_classes"
+  },
+  "decorator_classes_block": {
+   "max_count": 8,
+   "struct": "decorator_classes_block_struct",
+   "max_count_string": "c_decorator_class_definition::k_maximum_count",
+   "element_label_callback": "halo2_mcc_tool.exe 0x8C9E20",
+   "element_label": "decorator_classes"
+  },
+  "decorator_models_block": {
+   "max_count": 256,
+   "struct": "decorator_models_block_struct",
+   "max_count_string": "c_decorator_model_definition::k_maximum_count",
+   "element_label_callback": "halo2_mcc_tool.exe 0x8C9FE0",
+   "element_label": "models"
+  },
+  "decorator_model_vertices_block": {
+   "max_count": 32768,
+   "struct": "decorator_model_vertices_block_struct",
+   "max_count_string": "c_decorator_set_definition::k_maximum_model_vertices"
+  },
+  "decorator_model_indices_block": {
+   "max_count": 32768,
+   "struct": "decorator_model_indices_block_struct",
+   "max_count_string": "c_decorator_set_definition::k_maximum_model_indices"
+  },
+  "cached_data_block": {
+   "max_count": 1,
+   "struct": "cached_data_block_struct",
+   "max_count_string": "1"
+  },
+  "global_geometry_block_resource_block": {
+   "max_count": 1024,
+   "struct": "global_geometry_block_resource_block_struct",
+   "max_count_string": "MAXIMUM_RESOURCES_PER_GEOMETRY_BLOCK",
+   "display_name": "block resources"
+  },
+  "decorator_set_block": {
+   "max_count": 1,
+   "struct": "decorator_set_block_struct",
+   "max_count_string": "1",
+   "display_name": "decorator_set"
+  }
+ },
+ "structs": {
+  "decorator_set_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "block",
+     "name": "shaders",
+     "definition": "decorator_shader_reference_block"
+    },
+    {
+     "type": "block",
+     "name": "classes",
+     "definition": "decorator_classes_block"
+    },
+    {
+     "type": "block",
+     "name": "models*",
+     "definition": "decorator_models_block"
+    },
+    {
+     "type": "block",
+     "name": "raw vertices*",
+     "definition": "decorator_model_vertices_block"
+    },
+    {
+     "type": "block",
+     "name": "indices*",
+     "definition": "decorator_model_indices_block"
+    },
+    {
+     "type": "block",
+     "name": "cached data",
+     "definition": "cached_data_block"
+    },
+    {
+     "type": "struct",
+     "name": "geometry section info",
+     "definition": "global_geometry_block_info_struct_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(triangle_buffer)",
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_shader_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "shader",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_classes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "char_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(byte)*3",
+     "definition": 3
+    },
+    {
+     "type": "real",
+     "name": "scale"
+    },
+    {
+     "type": "block",
+     "name": "permutations",
+     "definition": "decorator_permutations_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_permutations_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "char_block_index",
+     "name": "shader",
+     "definition": "decorator_shader_reference_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(byte)*3",
+     "definition": 3
+    },
+    {
+     "type": "byte_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "char_enum",
+     "name": "fade distance",
+     "definition": "fade distance"
+    },
+    {
+     "type": "char_integer",
+     "name": "index"
+    },
+    {
+     "type": "char_integer",
+     "name": "distribution weight"
+    },
+    {
+     "type": "real_bounds",
+     "name": "scale"
+    },
+    {
+     "type": "rgb_color",
+     "name": "tint 1"
+    },
+    {
+     "type": "rgb_color",
+     "name": "tint 2"
+    },
+    {
+     "type": "real",
+     "name": "base map tint percentage"
+    },
+    {
+     "type": "real",
+     "name": "lightmap tint percentage"
+    },
+    {
+     "type": "real",
+     "name": "wind scale"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_models_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "model name*"
+    },
+    {
+     "type": "short_integer",
+     "name": "index start*"
+    },
+    {
+     "type": "short_integer",
+     "name": "index count*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_model_vertices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 56,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "normal*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "tangent*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "binormal*"
+    },
+    {
+     "type": "real_point_2d",
+     "name": "texcoord*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_model_indices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 2,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "cached_data_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "vertex_buffer",
+     "name": "vertex buffer*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_block_info_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "BLOCK INFO",
+     "definition": ""
+    },
+    {
+     "type": "long_integer",
+     "name": "block offset*"
+    },
+    {
+     "type": "long_integer",
+     "name": "block size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "section data size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data size*"
+    },
+    {
+     "type": "block",
+     "name": "resources*",
+     "definition": "global_geometry_block_resource_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "short_integer",
+     "name": "owner tag section offset*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "BLOK"
+  },
+  "global_geometry_block_resource_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "char_enum",
+     "name": "type*",
+     "definition": "type_2"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(byte)",
+     "definition": 3
+    },
+    {
+     "type": "short_integer",
+     "name": "primary locator*"
+    },
+    {
+     "type": "short_integer",
+     "name": "secondary locator*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data offset*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_set_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 140,
+   "fields": [
+    {
+     "type": "block",
+     "name": "shaders",
+     "definition": "decorator_shader_reference_block"
+    },
+    {
+     "type": "real",
+     "name": "lighting min scale#0.0 defaults to 0.4"
+    },
+    {
+     "type": "real",
+     "name": "lighting max scale#0.0 defaults to 2.0"
+    },
+    {
+     "type": "block",
+     "name": "classes",
+     "definition": "decorator_classes_block"
+    },
+    {
+     "type": "block",
+     "name": "models*",
+     "definition": "decorator_models_block"
+    },
+    {
+     "type": "block",
+     "name": "raw vertices*",
+     "definition": "decorator_model_vertices_block"
+    },
+    {
+     "type": "block",
+     "name": "indices*",
+     "definition": "decorator_model_indices_block"
+    },
+    {
+     "type": "block",
+     "name": "cached data",
+     "definition": "cached_data_block"
+    },
+    {
+     "type": "struct",
+     "name": "geometry section info",
+     "definition": "global_geometry_block_info_struct_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(triangle_buffer)",
+     "definition": 16
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "type": {
+   "options": [
+    "model",
+    "floating decal",
+    "projected decal",
+    "screen facing quad",
+    "axis rotating quad",
+    "cross quad"
+   ]
+  },
+  "flags": {
+   "options": [
+    "align to normal",
+    "only on ground",
+    "upright"
+   ]
+  },
+  "fade distance": {
+   "options": [
+    "close",
+    "medium",
+    "far"
+   ]
+  },
+  "type_2": {
+   "options": [
+    "tag block",
+    "tag data",
+    "vertex buffer"
+   ]
+  }
+ },
+ "struct_versions": {
+  "decorator_set_block_struct": {
+   "0": "decorator_set_block_struct__v0",
+   "1": "decorator_set_block_struct"
+  }
+ }
+}

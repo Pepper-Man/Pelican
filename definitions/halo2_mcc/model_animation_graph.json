@@ -1,0 +1,2511 @@
+{
+ "name": "model_animation_graph",
+ "tag": "jmad",
+ "version": 1,
+ "flags": 9,
+ "block": "model_animation_graph_block",
+ "blocks": {
+  "animation_graph_node_block": {
+   "max_count": 255,
+   "struct": "animation_graph_node_block_struct",
+   "max_count_string": "k_max_nodes_per_animation"
+  },
+  "animation_graph_sound_reference_block": {
+   "max_count": 512,
+   "struct": "animation_graph_sound_reference_block_struct",
+   "max_count_string": "k_max_sound_references_per_graph"
+  },
+  "animation_blend_screen_block": {
+   "max_count": 64,
+   "struct": "animation_blend_screen_block_struct",
+   "max_count_string": "k_max_blend_screens_per_block"
+  },
+  "animation_frame_event_block": {
+   "max_count": 512,
+   "struct": "animation_frame_event_block_struct",
+   "max_count_string": "k_max_frame_events"
+  },
+  "animation_sound_event_block": {
+   "max_count": 512,
+   "struct": "animation_sound_event_block_struct",
+   "max_count_string": "k_max_frame_events"
+  },
+  "animation_graph_effect_reference_block": {
+   "max_count": 512,
+   "struct": "animation_graph_effect_reference_block_struct",
+   "max_count_string": "k_max_effect_references_per_graph"
+  },
+  "animation_effect_event_block": {
+   "max_count": 512,
+   "struct": "animation_effect_event_block_struct",
+   "max_count_string": "k_max_frame_events"
+  },
+  "object_space_node_data_block_v0": {
+   "max_count": 255,
+   "struct": "object_space_node_data_block_v0_struct",
+   "max_count_string": "k_max_nodes_per_animation"
+  },
+  "object_space_node_data_block": {
+   "max_count": 255,
+   "struct": "object_space_node_data_block_struct",
+   "max_count_string": "k_max_nodes_per_animation"
+  },
+  "animation_pool_block": {
+   "max_count": 2048,
+   "struct": "animation_pool_block_struct",
+   "max_count_string": "k_max_animations_per_graph"
+  },
+  "animation_entry_block": {
+   "max_count": 256,
+   "struct": "animation_entry_block_struct",
+   "max_count_string": "k_max_animations_per_block"
+  },
+  "damage_region_block": {
+   "max_count": 11,
+   "struct": "damage_region_block_struct",
+   "max_count_string": "k_total_damage_regions",
+   "element_label_callback": "halo2_mcc_tool.exe 0x66C340",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0x66C340",
+    "label": [
+     "{#|map:names}"
+    ],
+    "maps": {
+     "names": {
+      "names": [
+       "gut",
+       "chest",
+       "head",
+       "l_arm",
+       "l_hand",
+       "l_leg",
+       "l_foot",
+       "r_arm",
+       "r_hand",
+       "r_leg",
+       "r_foot"
+      ]
+     }
+    }
+   }
+  },
+  "damage_direction_block": {
+   "max_count": 4,
+   "struct": "damage_direction_block_struct",
+   "max_count_string": "k_total_damage_directions",
+   "element_label_callback": "halo2_mcc_tool.exe 0x66C370",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0x66C370",
+    "label": [
+     "{#|map:names}"
+    ],
+    "maps": {
+     "names": {
+      "names": [
+       "front",
+       "left",
+       "right",
+       "back"
+      ]
+     }
+    }
+   }
+  },
+  "damage_animation_block": {
+   "max_count": 8,
+   "struct": "damage_animation_block_struct",
+   "max_count_string": "k_max_death_and_damage_actions"
+  },
+  "animation_transition_destination_block": {
+   "max_count": 32,
+   "struct": "animation_transition_destination_block_struct",
+   "max_count_string": "k_max_transition_animations"
+  },
+  "animation_transition_block": {
+   "max_count": 256,
+   "struct": "animation_transition_block_struct",
+   "max_count_string": "k_max_animations_per_block"
+  },
+  "precache_list_block": {
+   "max_count": 1024,
+   "struct": "precache_list_block_struct",
+   "max_count_string": "1024"
+  },
+  "weapon_type_block": {
+   "max_count": 64,
+   "struct": "weapon_type_block_struct",
+   "max_count_string": "k_max_weapon_types"
+  },
+  "animation_ik_block": {
+   "max_count": 8,
+   "struct": "animation_ik_block_struct",
+   "max_count_string": "k_max_ik_points"
+  },
+  "weapon_class_block": {
+   "max_count": 64,
+   "struct": "weapon_class_block_struct",
+   "max_count_string": "k_max_weapon_classes"
+  },
+  "animation_mode_block": {
+   "max_count": 512,
+   "struct": "animation_mode_block_struct",
+   "max_count_string": "k_max_modes_per_graph"
+  },
+  "vehicle_suspension_block": {
+   "max_count": 32,
+   "struct": "vehicle_suspension_block_struct",
+   "max_count_string": "k_max_vehicle_suspensions"
+  },
+  "object_animation_block": {
+   "max_count": 32,
+   "struct": "object_animation_block_struct",
+   "max_count_string": "k_max_object_overlays_per_graph"
+  },
+  "inherited_animation_node_map_block": {
+   "max_count": 255,
+   "struct": "inherited_animation_node_map_block_struct",
+   "max_count_string": "k_max_nodes_per_animation"
+  },
+  "inherited_animation_node_map_flag_block": {
+   "max_count": 255,
+   "struct": "inherited_animation_node_map_flag_block_struct",
+   "max_count_string": "k_max_nodes_per_animation"
+  },
+  "inherited_animation_block": {
+   "max_count": 8,
+   "struct": "inherited_animation_block_struct",
+   "max_count_string": "k_max_animation_inheritence_levels"
+  },
+  "weapon_class_lookup_block": {
+   "max_count": 64,
+   "struct": "weapon_class_lookup_block_struct",
+   "max_count_string": "k_max_weapon_types"
+  },
+  "additional_node_data_block": {
+   "max_count": 255,
+   "struct": "additional_node_data_block_struct",
+   "max_count_string": "k_max_nodes_per_animation"
+  },
+  "model_animation_graph_block": {
+   "max_count": 1,
+   "struct": "model_animation_graph_block_struct",
+   "max_count_string": "1",
+   "display_name": "model_animation_graph"
+  }
+ },
+ "structs": {
+  "model_animation_graph_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 236,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "resources",
+     "definition": "animation_graph_resources_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "content",
+     "definition": "animation_graph_contents_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "run time data",
+     "definition": "model_animation_runtime_data_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "RESULTS OF THE LAST IMPORT",
+     "definition": ""
+    },
+    {
+     "type": "data",
+     "name": "last import results*",
+     "definition": "error_report_string_data"
+    },
+    {
+     "type": "block",
+     "name": "additional node data",
+     "definition": "additional_node_data_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_graph_resources_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "GRAPH DATA",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "parent animation graph",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jmad"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "skeleton nodes*|ABCDCC",
+     "definition": "animation_graph_node_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "block",
+     "name": "sound references|ABCDCC",
+     "definition": "animation_graph_sound_reference_block"
+    },
+    {
+     "type": "block",
+     "name": "blend screens|ABCDCC",
+     "definition": "animation_blend_screen_block"
+    },
+    {
+     "type": "block",
+     "name": "animations*|ABCDCC",
+     "group_tag": "wide",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "animation graph flags*",
+     "definition": "animation graph flags"
+    },
+    {
+     "type": "short_integer",
+     "name": "animation codec pack*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)*BIT_VECTOR_SIZE_IN_LONGS(k_max_nodes_per_animation)",
+     "definition": 32
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAgr"
+  },
+  "animation_graph_node_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "old_string_id",
+     "name": "name^"
+    },
+    {
+     "type": "short_block_index",
+     "name": "next sibling node index*",
+     "definition": "animation_graph_node_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "first child node index*",
+     "definition": "animation_graph_node_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "parent node index*",
+     "definition": "animation_graph_node_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "long_flags",
+     "name": "Node joint flags",
+     "definition": "Node joint flags"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "base vector*"
+    },
+    {
+     "type": "real",
+     "name": "vector range*"
+    },
+    {
+     "type": "real",
+     "name": "z_pos*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_graph_node_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^"
+    },
+    {
+     "type": "short_block_index",
+     "name": "next sibling node index*",
+     "definition": "animation_graph_node_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "first child node index*",
+     "definition": "animation_graph_node_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "parent node index*",
+     "definition": "animation_graph_node_block"
+    },
+    {
+     "type": "byte_flags",
+     "name": "model flags*",
+     "definition": "model flags"
+    },
+    {
+     "type": "byte_flags",
+     "name": "node joint flags",
+     "definition": "Node joint flags"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "base vector*"
+    },
+    {
+     "type": "real",
+     "name": "vector range*"
+    },
+    {
+     "type": "real",
+     "name": "z_pos*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_graph_sound_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "sound^",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_blend_screen_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "label^"
+    },
+    {
+     "type": "struct",
+     "name": "aiming screen*",
+     "definition": "animation_aiming_screen_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_aiming_screen_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "angle",
+     "name": "right yaw per frame"
+    },
+    {
+     "type": "angle",
+     "name": "left yaw per frame"
+    },
+    {
+     "type": "short_integer",
+     "name": "right frame count"
+    },
+    {
+     "type": "short_integer",
+     "name": "left frame count"
+    },
+    {
+     "type": "angle",
+     "name": "down pitch per frame"
+    },
+    {
+     "type": "angle",
+     "name": "up pitch per frame"
+    },
+    {
+     "type": "short_integer",
+     "name": "down pitch frame count"
+    },
+    {
+     "type": "short_integer",
+     "name": "up pitch frame count"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "aaim"
+  },
+  "animation_pool_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 132,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name*^"
+    },
+    {
+     "type": "char_enum",
+     "name": "type*",
+     "definition": "type"
+    },
+    {
+     "type": "char_enum",
+     "name": "frame info type*",
+     "definition": "frame info type"
+    },
+    {
+     "type": "char_integer",
+     "name": "blend screen"
+    },
+    {
+     "type": "char_integer",
+     "name": "node count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "node list checksum*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "word_flags",
+     "name": "playback flags",
+     "definition": "playback flags"
+    },
+    {
+     "type": "byte_flags",
+     "name": "internal flags*",
+     "definition": "internal flags"
+    },
+    {
+     "type": "byte_flags",
+     "name": "production flags",
+     "definition": "production flags"
+    },
+    {
+     "type": "char_integer",
+     "name": "static node flag data size"
+    },
+    {
+     "type": "char_integer",
+     "name": "animated node flag data size"
+    },
+    {
+     "type": "real",
+     "name": "weight"
+    },
+    {
+     "type": "short_integer",
+     "name": "loop frame index"
+    },
+    {
+     "type": "short_integer",
+     "name": "max random start frame index"
+    },
+    {
+     "type": "short_integer",
+     "name": "next animation*"
+    },
+    {
+     "type": "char_enum",
+     "name": "desired compression",
+     "definition": "desired compression"
+    },
+    {
+     "type": "char_enum",
+     "name": "current compression*",
+     "definition": "desired compression"
+    },
+    {
+     "type": "array",
+     "name": "node trans. flag data*",
+     "definition": "node trans. flag data_array"
+    },
+    {
+     "type": "array",
+     "name": "node rotation flag data*",
+     "definition": "node rotation flag data_array"
+    },
+    {
+     "type": "array",
+     "name": "node scale flag data*",
+     "definition": "node scale flag data_array"
+    },
+    {
+     "type": "short_integer",
+     "name": "movement_data size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "default_data size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "uncompressed_data size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "compressed_data size*"
+    },
+    {
+     "type": "data",
+     "name": "animation data*",
+     "definition": "animation_data_definition"
+    },
+    {
+     "type": "block",
+     "name": "frame events|ABCDCC",
+     "definition": "animation_frame_event_block"
+    },
+    {
+     "type": "block",
+     "name": "sound events|ABCDCC",
+     "definition": "animation_sound_event_block"
+    },
+    {
+     "type": "long_integer",
+     "name": "production checksum*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node trans. flag data_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node rotation flag data_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node scale flag data_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_frame_event_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type_2"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_sound_event_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "sound",
+     "definition": "animation_graph_sound_reference_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame"
+    },
+    {
+     "type": "string_id",
+     "name": "marker name"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_pool_block_struct__v1": {
+   "guid": "00000000000000000000000000000000",
+   "size": 100,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name*^"
+    },
+    {
+     "type": "long_integer",
+     "name": "node list checksum*"
+    },
+    {
+     "type": "long_integer",
+     "name": "production checksum*"
+    },
+    {
+     "type": "char_enum",
+     "name": "type*",
+     "definition": "type"
+    },
+    {
+     "type": "char_enum",
+     "name": "frame info type*",
+     "definition": "frame info type"
+    },
+    {
+     "type": "char_block_index",
+     "name": "blend screen",
+     "definition": "animation_blend_screen_block"
+    },
+    {
+     "type": "char_integer",
+     "name": "node count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame count*"
+    },
+    {
+     "type": "byte_flags",
+     "name": "internal flags*",
+     "definition": "internal flags"
+    },
+    {
+     "type": "byte_flags",
+     "name": "production flags",
+     "definition": "production flags"
+    },
+    {
+     "type": "word_flags",
+     "name": "playback flags",
+     "definition": "playback flags"
+    },
+    {
+     "type": "char_enum",
+     "name": "desired compression",
+     "definition": "desired compression"
+    },
+    {
+     "type": "char_enum",
+     "name": "current compression*",
+     "definition": "desired compression"
+    },
+    {
+     "type": "real",
+     "name": "weight"
+    },
+    {
+     "type": "short_integer",
+     "name": "loop frame index"
+    },
+    {
+     "type": "short_integer",
+     "name": "max random start frame index"
+    },
+    {
+     "type": "short_block_index",
+     "name": "parent animation*",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "next animation*",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "data",
+     "name": "animation data*",
+     "definition": "animation_data_definition"
+    },
+    {
+     "type": "block",
+     "name": "frame events|ABCDCC",
+     "definition": "animation_frame_event_block"
+    },
+    {
+     "type": "block",
+     "name": "sound events|ABCDCC",
+     "definition": "animation_sound_event_block"
+    },
+    {
+     "type": "struct",
+     "name": "data sizes*",
+     "definition": "packed_data_sizes_struct_2"
+    },
+    {
+     "type": "long_integer",
+     "name": "import_checksum*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "packed_data_sizes_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": null
+    },
+    {
+     "type": "char_integer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "apds"
+  },
+  "animation_pool_block_struct__v2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 124,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name*^"
+    },
+    {
+     "type": "long_integer",
+     "name": "node list checksum*"
+    },
+    {
+     "type": "long_integer",
+     "name": "production checksum*"
+    },
+    {
+     "type": "long_integer",
+     "name": "import_checksum*"
+    },
+    {
+     "type": "char_enum",
+     "name": "type*",
+     "definition": "type"
+    },
+    {
+     "type": "char_enum",
+     "name": "frame info type*",
+     "definition": "frame info type"
+    },
+    {
+     "type": "char_block_index",
+     "name": "blend screen",
+     "definition": "animation_blend_screen_block"
+    },
+    {
+     "type": "char_integer",
+     "name": "node count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame count*"
+    },
+    {
+     "type": "byte_flags",
+     "name": "internal flags*",
+     "definition": "internal flags"
+    },
+    {
+     "type": "byte_flags",
+     "name": "production flags",
+     "definition": "production flags"
+    },
+    {
+     "type": "word_flags",
+     "name": "playback flags",
+     "definition": "playback flags"
+    },
+    {
+     "type": "char_enum",
+     "name": "desired compression",
+     "definition": "desired compression"
+    },
+    {
+     "type": "char_enum",
+     "name": "current compression*",
+     "definition": "desired compression"
+    },
+    {
+     "type": "real",
+     "name": "weight"
+    },
+    {
+     "type": "short_integer",
+     "name": "loop frame index"
+    },
+    {
+     "type": "short_integer",
+     "name": "max random start frame index"
+    },
+    {
+     "type": "short_block_index",
+     "name": "parent animation*",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "next animation*",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "data",
+     "name": "animation data*",
+     "definition": "animation_data_definition"
+    },
+    {
+     "type": "struct",
+     "name": "data sizes*",
+     "definition": "packed_data_sizes_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "frame events|ABCDCC",
+     "definition": "animation_frame_event_block"
+    },
+    {
+     "type": "block",
+     "name": "sound events|ABCDCC",
+     "definition": "animation_sound_event_block"
+    },
+    {
+     "type": "block",
+     "name": "effect events|ABCDCC",
+     "definition": "animation_effect_event_block"
+    },
+    {
+     "type": "block",
+     "name": "object-space parent nodes|ABCDCC",
+     "definition": "object_space_node_data_block_v0"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_effect_event_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "effect",
+     "definition": "animation_graph_effect_reference_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame"
+    },
+    {
+     "type": "string_id",
+     "name": "marker name"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_graph_effect_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "effect^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_effect_event_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "effect",
+     "definition": "animation_graph_effect_reference_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "object_space_node_data_block_v0_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "node_index*"
+    },
+    {
+     "type": "word_flags",
+     "name": "component flags",
+     "definition": "component flags"
+    },
+    {
+     "type": "real_quaternion",
+     "name": "default rotation*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "default translation*"
+    },
+    {
+     "type": "real",
+     "name": "default scale*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_pool_block_struct__v3": {
+   "guid": "00000000000000000000000000000000",
+   "size": 132,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name*^"
+    },
+    {
+     "type": "long_integer",
+     "name": "node list checksum*"
+    },
+    {
+     "type": "long_integer",
+     "name": "production checksum*"
+    },
+    {
+     "type": "long_integer",
+     "name": "import_checksum*"
+    },
+    {
+     "type": "char_enum",
+     "name": "type*",
+     "definition": "type"
+    },
+    {
+     "type": "char_enum",
+     "name": "frame info type*",
+     "definition": "frame info type"
+    },
+    {
+     "type": "char_block_index",
+     "name": "blend screen",
+     "definition": "animation_blend_screen_block"
+    },
+    {
+     "type": "char_integer",
+     "name": "node count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame count*"
+    },
+    {
+     "type": "byte_flags",
+     "name": "internal flags*",
+     "definition": "internal flags"
+    },
+    {
+     "type": "byte_flags",
+     "name": "production flags",
+     "definition": "production flags"
+    },
+    {
+     "type": "word_flags",
+     "name": "playback flags",
+     "definition": "playback flags"
+    },
+    {
+     "type": "char_enum",
+     "name": "desired compression",
+     "definition": "desired compression"
+    },
+    {
+     "type": "char_enum",
+     "name": "current compression*",
+     "definition": "desired compression"
+    },
+    {
+     "type": "real",
+     "name": "weight"
+    },
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "loop frame index"
+    },
+    {
+     "type": "short_block_index",
+     "name": "parent animation*",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "next animation*",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "data",
+     "name": "animation data*",
+     "definition": "animation_data_definition"
+    },
+    {
+     "type": "struct",
+     "name": "data sizes*",
+     "definition": "packed_data_sizes_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "frame events|ABCDCC",
+     "definition": "animation_frame_event_block"
+    },
+    {
+     "type": "block",
+     "name": "sound events|ABCDCC",
+     "definition": "animation_sound_event_block"
+    },
+    {
+     "type": "block",
+     "name": "effect events|ABCDCC",
+     "definition": "animation_effect_event_block"
+    },
+    {
+     "type": "block",
+     "name": "object-space parent nodes|ABCDCC",
+     "definition": "object_space_node_data_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "object_space_node_data_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "node_index*"
+    },
+    {
+     "type": "word_flags",
+     "name": "component flags",
+     "definition": "component flags"
+    },
+    {
+     "type": "struct",
+     "name": "orientation*",
+     "definition": "quantized_orientation_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "quantized_orientation_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "rotation x*"
+    },
+    {
+     "type": "short_integer",
+     "name": "rotation y*"
+    },
+    {
+     "type": "short_integer",
+     "name": "rotation z*"
+    },
+    {
+     "type": "short_integer",
+     "name": "rotation w*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "default translation*"
+    },
+    {
+     "type": "real",
+     "name": "default scale*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "qoSS"
+  },
+  "animation_pool_block_struct__v4": {
+   "guid": "00000000000000000000000000000000",
+   "size": 136,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name*^"
+    },
+    {
+     "type": "long_integer",
+     "name": "node list checksum*"
+    },
+    {
+     "type": "long_integer",
+     "name": "production checksum*"
+    },
+    {
+     "type": "long_integer",
+     "name": "import_checksum*"
+    },
+    {
+     "type": "char_enum",
+     "name": "type*",
+     "definition": "type"
+    },
+    {
+     "type": "char_enum",
+     "name": "frame info type*",
+     "definition": "frame info type"
+    },
+    {
+     "type": "char_block_index",
+     "name": "blend screen",
+     "definition": "animation_blend_screen_block"
+    },
+    {
+     "type": "char_integer",
+     "name": "node count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame count*"
+    },
+    {
+     "type": "byte_flags",
+     "name": "internal flags*",
+     "definition": "internal flags"
+    },
+    {
+     "type": "byte_flags",
+     "name": "production flags",
+     "definition": "production flags"
+    },
+    {
+     "type": "word_flags",
+     "name": "playback flags",
+     "definition": "playback flags"
+    },
+    {
+     "type": "char_enum",
+     "name": "desired compression",
+     "definition": "desired compression"
+    },
+    {
+     "type": "char_enum",
+     "name": "current compression*",
+     "definition": "desired compression"
+    },
+    {
+     "type": "real",
+     "name": "weight"
+    },
+    {
+     "type": "long_integer",
+     "name": "parent graph index!"
+    },
+    {
+     "type": "long_integer",
+     "name": "parent graph block index!"
+    },
+    {
+     "type": "long_integer",
+     "name": "parent graph block offset!"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent graph starting point index!"
+    },
+    {
+     "type": "short_integer",
+     "name": "loop frame index"
+    },
+    {
+     "type": "short_block_index",
+     "name": "parent animation*!",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "next animation*!",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "data",
+     "name": "animation data*!",
+     "definition": "aligned_animation_data_definition"
+    },
+    {
+     "type": "struct",
+     "name": "data sizes*!",
+     "definition": "packed_data_sizes_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "frame events|ABCDCC",
+     "definition": "animation_frame_event_block"
+    },
+    {
+     "type": "block",
+     "name": "sound events|ABCDCC",
+     "definition": "animation_sound_event_block"
+    },
+    {
+     "type": "block",
+     "name": "effect events|ABCDCC",
+     "definition": "animation_effect_event_block"
+    },
+    {
+     "type": "block",
+     "name": "object-space parent nodes|ABCDCC",
+     "definition": "object_space_node_data_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_pool_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 124,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name*^"
+    },
+    {
+     "type": "custom",
+     "name": "Play on player",
+     "group_tag": "edit"
+    },
+    {
+     "type": "long_integer",
+     "name": "node list checksum*"
+    },
+    {
+     "type": "long_integer",
+     "name": "production checksum*"
+    },
+    {
+     "type": "long_integer",
+     "name": "import_checksum*"
+    },
+    {
+     "type": "char_enum",
+     "name": "type*",
+     "definition": "type"
+    },
+    {
+     "type": "char_enum",
+     "name": "frame info type*",
+     "definition": "frame info type"
+    },
+    {
+     "type": "char_block_index",
+     "name": "blend screen",
+     "definition": "animation_blend_screen_block"
+    },
+    {
+     "type": "char_integer",
+     "name": "node count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame count*"
+    },
+    {
+     "type": "byte_flags",
+     "name": "internal flags*",
+     "definition": "internal flags"
+    },
+    {
+     "type": "byte_flags",
+     "name": "production flags",
+     "definition": "production flags"
+    },
+    {
+     "type": "word_flags",
+     "name": "playback flags",
+     "definition": "playback flags"
+    },
+    {
+     "type": "char_enum",
+     "name": "desired compression",
+     "definition": "desired compression"
+    },
+    {
+     "type": "char_enum",
+     "name": "current compression*",
+     "definition": "desired compression"
+    },
+    {
+     "type": "real",
+     "name": "weight"
+    },
+    {
+     "type": "short_integer",
+     "name": "loop frame index"
+    },
+    {
+     "type": "short_block_index",
+     "name": null,
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": null,
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "data",
+     "name": null,
+     "definition": "aligned_animation_data_definition"
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "packed_data_sizes_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "frame events|ABCDCC",
+     "definition": "animation_frame_event_block"
+    },
+    {
+     "type": "block",
+     "name": "sound events|ABCDCC",
+     "definition": "animation_sound_event_block"
+    },
+    {
+     "type": "block",
+     "name": "effect events|ABCDCC",
+     "definition": "animation_effect_event_block"
+    },
+    {
+     "type": "block",
+     "name": "object-space parent nodes|ABCDCC",
+     "definition": "object_space_node_data_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_graph_resources_struct__v1": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "GRAPH DATA",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "parent animation graph",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jmad"
+      ]
+     }
+    },
+    {
+     "type": "byte_flags",
+     "name": "inheritance flags",
+     "definition": "inheritance flags"
+    },
+    {
+     "type": "byte_flags",
+     "name": "private flags*",
+     "definition": "animation graph flags"
+    },
+    {
+     "type": "short_integer",
+     "name": "animation codec pack*"
+    },
+    {
+     "type": "block",
+     "name": "skeleton nodes*|ABCDCC",
+     "definition": "animation_graph_node_block"
+    },
+    {
+     "type": "block",
+     "name": "sound references|ABCDCC",
+     "definition": "animation_graph_sound_reference_block"
+    },
+    {
+     "type": "block",
+     "name": "blend screens|ABCDCC",
+     "definition": "animation_blend_screen_block"
+    },
+    {
+     "type": "block",
+     "name": "animations*|ABCDCC",
+     "group_tag": "wide",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAgr"
+  },
+  "animation_graph_resources_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "GRAPH DATA",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "parent animation graph",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jmad"
+      ]
+     }
+    },
+    {
+     "type": "byte_flags",
+     "name": "inheritance flags",
+     "definition": "inheritance flags"
+    },
+    {
+     "type": "byte_flags",
+     "name": "private flags*",
+     "definition": "animation graph flags"
+    },
+    {
+     "type": "short_integer",
+     "name": "animation codec pack*"
+    },
+    {
+     "type": "block",
+     "name": "skeleton nodes*|ABCDCC",
+     "definition": "animation_graph_node_block"
+    },
+    {
+     "type": "block",
+     "name": "sound references|ABCDCC",
+     "definition": "animation_graph_sound_reference_block"
+    },
+    {
+     "type": "block",
+     "name": "effect references|ABCDCC",
+     "definition": "animation_graph_effect_reference_block"
+    },
+    {
+     "type": "block",
+     "name": "blend screens|ABCDCC",
+     "definition": "animation_blend_screen_block"
+    },
+    {
+     "type": "block",
+     "name": "animations*|ABCDCC",
+     "group_tag": "wide",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAgr"
+  },
+  "animation_graph_contents_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "MODE-n-STATE GRAPH",
+     "definition": ""
+    },
+    {
+     "type": "block",
+     "name": "modes|AABBCC",
+     "definition": "animation_mode_block"
+    },
+    {
+     "type": "explanation",
+     "name": "SPECIAL CASE ANIMS",
+     "definition": ""
+    },
+    {
+     "type": "block",
+     "name": "vehicle suspension|CCAABB",
+     "definition": "vehicle_suspension_block"
+    },
+    {
+     "type": "block",
+     "name": "object overlays|CCAABB",
+     "definition": "object_animation_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAgc"
+  },
+  "animation_mode_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "label^"
+    },
+    {
+     "type": "block",
+     "name": "weapon class|AABBCC",
+     "definition": "weapon_class_block"
+    },
+    {
+     "type": "block",
+     "name": "mode ik|AABBCC",
+     "definition": "animation_ik_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "weapon_class_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "label^"
+    },
+    {
+     "type": "block",
+     "name": "weapon type|AABBCC",
+     "definition": "weapon_type_block"
+    },
+    {
+     "type": "block",
+     "name": "weapon ik|AABBCC",
+     "definition": "animation_ik_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "weapon_type_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 76,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "label^"
+    },
+    {
+     "type": "block",
+     "name": "actions|AABBCC",
+     "definition": "animation_entry_block"
+    },
+    {
+     "type": "block",
+     "name": "overlays|AABBCC",
+     "definition": "animation_entry_block"
+    },
+    {
+     "type": "block",
+     "name": "death and damage|AABBCC",
+     "definition": "damage_animation_block"
+    },
+    {
+     "type": "block",
+     "name": "transitions|AABBCC",
+     "definition": "animation_transition_block"
+    },
+    {
+     "type": "block",
+     "name": "high precache|CCCCC",
+     "definition": "precache_list_block"
+    },
+    {
+     "type": "block",
+     "name": "low precache|CCCCC",
+     "definition": "precache_list_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_entry_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "label^"
+    },
+    {
+     "type": "struct",
+     "name": "animation*",
+     "definition": "animation_index_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_index_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "graph index*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "animation*",
+     "definition": "animation_pool_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "ANII"
+  },
+  "damage_animation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "label^"
+    },
+    {
+     "type": "block",
+     "name": "directions*|AABBCC",
+     "definition": "damage_direction_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "damage_direction_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "block",
+     "name": "regions*|AABBCC",
+     "definition": "damage_region_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "damage_region_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "animation*",
+     "definition": "animation_index_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_transition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "full name^#name of the mode & state of the source"
+    },
+    {
+     "type": "struct",
+     "name": "state info",
+     "definition": "animation_transition_state_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "destinations|AABBCC",
+     "definition": "animation_transition_destination_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_transition_state_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "state name*#name of the state"
+    },
+    {
+     "type": "pad",
+     "name": "2",
+     "definition": 2
+    },
+    {
+     "type": "char_integer",
+     "name": "index a*#first level sub-index into state"
+    },
+    {
+     "type": "char_integer",
+     "name": "index b*#second level sub-index into state"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "ATSS"
+  },
+  "animation_transition_destination_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "full name^#name of the mode & state this transitions to"
+    },
+    {
+     "type": "string_id",
+     "name": "mode*#name of the mode"
+    },
+    {
+     "type": "struct",
+     "name": "state info",
+     "definition": "animation_destination_state_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "animation*",
+     "definition": "animation_index_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_destination_state_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "state name*#name of the state"
+    },
+    {
+     "type": "char_enum",
+     "name": "frame event link*#which frame event to link to",
+     "definition": "frame event link"
+    },
+    {
+     "type": "pad",
+     "name": "1",
+     "definition": 1
+    },
+    {
+     "type": "char_integer",
+     "name": "index a*#first level sub-index into state"
+    },
+    {
+     "type": "char_integer",
+     "name": "index b*#second level sub-index into state"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "ATSS"
+  },
+  "precache_list_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "cache block index"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_ik_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "marker#the marker name on the object being attached"
+    },
+    {
+     "type": "string_id",
+     "name": "attach to marker#the marker name object (weapon, vehicle, etc.) the above marker is being attached to"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vehicle_suspension_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "label^"
+    },
+    {
+     "type": "struct",
+     "name": "animation*",
+     "definition": "animation_index_struct_2"
+    },
+    {
+     "type": "string_id",
+     "name": "marker name"
+    },
+    {
+     "type": "real",
+     "name": "mass point offset"
+    },
+    {
+     "type": "real",
+     "name": "full extension ground_depth"
+    },
+    {
+     "type": "real",
+     "name": "full compression ground_depth"
+    },
+    {
+     "type": "explanation",
+     "name": "Destroyed Suspension",
+     "definition": "Only Necessary for suspensions with a destroyed state"
+    },
+    {
+     "type": "string_id",
+     "name": "region name"
+    },
+    {
+     "type": "real",
+     "name": "destroyed mass point offset"
+    },
+    {
+     "type": "real",
+     "name": "destroyed full extension ground_depth"
+    },
+    {
+     "type": "real",
+     "name": "destroyed full compression ground_depth"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "object_animation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "label^"
+    },
+    {
+     "type": "struct",
+     "name": "animation*",
+     "definition": "animation_index_struct_2"
+    },
+    {
+     "type": "pad",
+     "name": "2",
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "function controls",
+     "definition": "function controls"
+    },
+    {
+     "type": "string_id",
+     "name": "function"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)*1",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_animation_runtime_data_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 88,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "RUN-TIME DATA",
+     "definition": ""
+    },
+    {
+     "type": "block",
+     "name": "inheritence list*|BBAAAA",
+     "definition": "inherited_animation_block"
+    },
+    {
+     "type": "block",
+     "name": "weapon list*|BBAAAA",
+     "definition": "weapon_class_lookup_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)*BIT_VECTOR_SIZE_IN_LONGS(k_max_nodes_per_animation)",
+     "definition": 32
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)*BIT_VECTOR_SIZE_IN_LONGS(k_max_nodes_per_animation)",
+     "definition": 32
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MArt"
+  },
+  "inherited_animation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "inherited graph*",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jmad"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "node map*",
+     "definition": "inherited_animation_node_map_block"
+    },
+    {
+     "type": "block",
+     "name": "node map flags*",
+     "definition": "inherited_animation_node_map_flag_block"
+    },
+    {
+     "type": "real",
+     "name": "root z offset*"
+    },
+    {
+     "type": "long_integer",
+     "name": "inheritance_flags*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "inherited_animation_node_map_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 2,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "local node"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "inherited_animation_node_map_flag_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "local node flags"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "weapon_class_lookup_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "weapon name^"
+    },
+    {
+     "type": "string_id",
+     "name": "weapon class"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "additional_node_data_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 60,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "node name^"
+    },
+    {
+     "type": "real_quaternion",
+     "name": "default rotation*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "default translation*"
+    },
+    {
+     "type": "real",
+     "name": "default scale*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "min bounds"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "max bounds"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {
+  "node trans. flag data_array": {
+   "count": 3,
+   "struct": "node trans. flag data_struct"
+  },
+  "node rotation flag data_array": {
+   "count": 3,
+   "struct": "node rotation flag data_struct"
+  },
+  "node scale flag data_array": {
+   "count": 3,
+   "struct": "node scale flag data_struct"
+  }
+ },
+ "enums_flags": {
+  "Node joint flags": {
+   "options": [
+    "ball-socket",
+    "hinge",
+    "no movement"
+   ]
+  },
+  "model flags": {
+   "options": [
+    "primary model",
+    "secondary model",
+    "local root",
+    "left hand",
+    "right hand",
+    "left arm member"
+   ]
+  },
+  "flags": {
+   "options": [
+    "allow on player",
+    "left arm only",
+    "right arm only",
+    "first-person only",
+    "forward only",
+    "reverse only"
+   ]
+  },
+  "type": {
+   "options": [
+    "base",
+    "overlay",
+    "replacement"
+   ]
+  },
+  "frame info type": {
+   "options": [
+    "none",
+    "dx,dy",
+    "dx,dy,dyaw",
+    "dx,dy,dz,dyaw"
+   ]
+  },
+  "playback flags": {
+   "options": [
+    "disable interpolation_in",
+    "disable interpolation_out",
+    "disable mode ik",
+    "disable weapon ik",
+    "disable weapon aim/1st person",
+    "disable look screen",
+    "disable transition adjustment"
+   ]
+  },
+  "internal flags": {
+   "options": [
+    "<unused0>!",
+    "world relative",
+    "<unused1>!",
+    "<unused2>!",
+    "<unused3>!",
+    "compression disabled",
+    "old production checksum",
+    "valid production checksum"
+   ]
+  },
+  "production flags": {
+   "options": [
+    "do not monitor changes",
+    "verify sound events",
+    "do not inherit for player graphs"
+   ]
+  },
+  "desired compression": {
+   "options": [
+    "best score",
+    "best compression",
+    "best accuracy",
+    "best fullframe",
+    "best small keyframe",
+    "best large keyframe"
+   ]
+  },
+  "type_2": {
+   "options": [
+    "primary_keyframe",
+    "secondary_keyframe",
+    "left_foot",
+    "right_foot",
+    "allow_interruption",
+    "transition A",
+    "transition B",
+    "transition C",
+    "transition D",
+    "both-feet shuffle",
+    "body impact"
+   ]
+  },
+  "component flags": {
+   "options": [
+    "rotation",
+    "translation",
+    "scale"
+   ]
+  },
+  "animation graph flags": {
+   "options": [
+    "prepared for cache",
+    "unused",
+    "imported with codec compressors",
+    "unused smelly flag",
+    "written to cache",
+    "animation data reordered"
+   ]
+  },
+  "inheritance flags": {
+   "options": [
+    "inherit root trans scale only",
+    "inherit for use on player"
+   ]
+  },
+  "frame event link": {
+   "options": [
+    "NO KEYFRAME",
+    "KEYFRAME TYPE A",
+    "KEYFRAME TYPE B",
+    "KEYFRAME TYPE C",
+    "KEYFRAME TYPE D"
+   ]
+  },
+  "function controls": {
+   "options": [
+    "frame",
+    "scale"
+   ]
+  }
+ },
+ "datas": {
+  "animation_data_definition": {
+   "flags": 0,
+   "alignment_bits": 0,
+   "max_size": 34516486,
+   "max_size_string": "k_max_animation_data_size"
+  },
+  "aligned_animation_data_definition": {
+   "flags": 0,
+   "alignment_bits": 4,
+   "max_size": 34516486,
+   "max_size_string": "k_max_animation_data_size"
+  },
+  "error_report_string_data": {
+   "flags": 2,
+   "alignment_bits": 0,
+   "max_size": 131072,
+   "max_size_string": "k_max_error_string_length"
+  }
+ },
+ "struct_versions": {
+  "animation_graph_node_block_struct": {
+   "0": "animation_graph_node_block_struct__v0",
+   "1": "animation_graph_node_block_struct"
+  },
+  "animation_effect_event_block_struct": {
+   "0": "animation_effect_event_block_struct__v0",
+   "1": "animation_effect_event_block_struct"
+  },
+  "animation_pool_block_struct": {
+   "0": "animation_pool_block_struct__v0",
+   "1": "animation_pool_block_struct__v1",
+   "2": "animation_pool_block_struct__v2",
+   "3": "animation_pool_block_struct__v3",
+   "4": "animation_pool_block_struct__v4",
+   "5": "animation_pool_block_struct"
+  },
+  "animation_graph_resources_struct_2": {
+   "0": "animation_graph_resources_struct__v0",
+   "1": "animation_graph_resources_struct__v1",
+   "2": "animation_graph_resources_struct_2"
+  }
+ }
+}

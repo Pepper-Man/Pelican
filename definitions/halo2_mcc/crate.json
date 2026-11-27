@@ -1,0 +1,55 @@
+{
+ "name": "crate",
+ "tag": "bloc",
+ "version": 1,
+ "flags": 9,
+ "parent_tag": "obje",
+ "block": "crate_block",
+ "blocks": {
+  "crate_block": {
+   "max_count": 1,
+   "struct": "crate_block_struct",
+   "max_count_string": "1",
+   "display_name": "crate"
+  }
+ },
+ "structs": {
+  "crate_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 260,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "object",
+     "definition": "object_block_struct"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 124
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "flags_3": {
+   "options": [
+    "does not block AOE"
+   ]
+  }
+ }
+}

@@ -1,0 +1,784 @@
+{
+ "game": "halo2_mcc",
+ "dumped_from": "halo2_mcc_tool.exe",
+ "dumped_at": "2026-10-06",
+ "tag_index": {
+  "hlmt": "model",
+  "mode": "render_model",
+  "coll": "collision_model",
+  "phmo": "physics_model",
+  "bitm": "bitmap",
+  "colo": "color_table",
+  "unic": "multilingual_unicode_string_list",
+  "unit": "unit",
+  "bipd": "biped",
+  "vehi": "vehicle",
+  "scen": "scenery",
+  "bloc": "crate",
+  "crea": "creature",
+  "phys": "physics",
+  "obje": "object",
+  "cont": "contrail",
+  "weap": "weapon",
+  "ligh": "light",
+  "effe": "effect",
+  "prt3": "particle",
+  "PRTM": "particle_model",
+  "pmov": "particle_physics",
+  "matg": "globals",
+  "snd!": "sound",
+  "lsnd": "sound_looping",
+  "item": "item",
+  "eqip": "equipment",
+  "ant!": "antenna",
+  "MGS2": "light_volume",
+  "tdtl": "liquid",
+  "devo": "cellular_automata",
+  "whip": "cellular_automata2d",
+  "BooM": "stereo_system",
+  "trak": "camera_track",
+  "proj": "projectile",
+  "devi": "device",
+  "mach": "device_machine",
+  "ctrl": "device_control",
+  "lifi": "device_light_fixture",
+  "pphy": "point_physics",
+  "ltmp": "scenario_structure_lightmap",
+  "sbsp": "scenario_structure_bsp",
+  "scnr": "scenario",
+  "shad": "shader",
+  "stem": "shader_template",
+  "slit": "shader_light_response",
+  "spas": "shader_pass",
+  "vrtx": "vertex_shader",
+  "pixl": "pixel_shader",
+  "DECR": "decorator_set",
+  "DECP": "decorators",
+  "sky ": "sky",
+  "wind": "wind",
+  "snde": "sound_environment",
+  "lens": "lens_flare",
+  "fog ": "planar_fog",
+  "fpch": "patchy_fog",
+  "metr": "meter",
+  "deca": "decal",
+  "coln": "colony",
+  "jpt!": "damage_effect",
+  "udlg": "dialogue",
+  "itmc": "item_collection",
+  "vehc": "vehicle_collection",
+  "wphi": "weapon_hud_interface",
+  "grhi": "grenade_hud_interface",
+  "unhi": "unit_hud_interface",
+  "nhdt": "new_hud_definition",
+  "hud#": "hud_number",
+  "hudg": "hud_globals",
+  "mply": "multiplayer_scenario_description",
+  "dobc": "detail_object_collection",
+  "ssce": "sound_scenery",
+  "hmt ": "hud_message_text",
+  "wgit": "user_interface_screen_widget_definition",
+  "skin": "user_interface_list_skin_definition",
+  "wgtz": "user_interface_globals_definition",
+  "wigl": "user_interface_shared_globals_definition",
+  "sily": "text_value_pair_definition",
+  "goof": "multiplayer_variant_settings_interface_definition",
+  "foot": "material_effects",
+  "garb": "garbage",
+  "styl": "style",
+  "char": "character",
+  "adlg": "ai_dialogue_globals",
+  "mdlg": "ai_mission_dialogue",
+  "*cen": "scenario_scenery_resource",
+  "*ipd": "scenario_bipeds_resource",
+  "*ehi": "scenario_vehicles_resource",
+  "*qip": "scenario_equipment_resource",
+  "*eap": "scenario_weapons_resource",
+  "*sce": "scenario_sound_scenery_resource",
+  "*igh": "scenario_lights_resource",
+  "dgr*": "scenario_devices_resource",
+  "dec*": "scenario_decals_resource",
+  "cin*": "scenario_cinematics_resource",
+  "trg*": "scenario_trigger_volumes_resource",
+  "clu*": "scenario_cluster_data_resource",
+  "*rea": "scenario_creature_resource",
+  "dc*s": "scenario_decorators_resource",
+  "sslt": "scenario_structure_lighting_resource",
+  "hsc*": "scenario_hs_source_file",
+  "ai**": "scenario_ai_resource",
+  "/**/": "scenario_comments_resource",
+  "bsdt": "breakable_surface",
+  "mpdt": "material_physics",
+  "sncl": "sound_classes",
+  "mulg": "multiplayer_globals",
+  "<fx>": "sound_effect_template",
+  "sfx+": "sound_effect_collection",
+  "gldf": "chocolate_mountain",
+  "jmad": "model_animation_graph",
+  "clwd": "cloth",
+  "egor": "screen_effect",
+  "weat": "weather_system",
+  "snmx": "sound_mix",
+  "spk!": "sound_dialogue_constants",
+  "ugh!": "sound_cache_file_gestalt",
+  "$#!+": "cache_file_sound",
+  "mcsr": "mouse_cursor_definition"
+ },
+ "element_labels": {
+  "callback": "block",
+  "fallback_name": "block",
+  "bad_index": "BAD",
+  "flags": "number",
+  "source": "Guerilla sub_462940 / sub_4623F4 / sub_462454 (halo2_mcc_guerilla.exe)",
+  "entries": {
+   "materials": {
+    "label": [
+     {
+      "format": "{name} ({global material name})",
+      "when": "{global material name} != \"\""
+     },
+     {
+      "format": "{name}",
+      "when": "1"
+     }
+    ],
+    "source": "halo2_mcc_tool.exe 0x6999A0"
+   },
+   "particle_system_definition_block_new": {
+    "label": [
+     {
+      "format": "{particle}",
+      "when": "1"
+     }
+    ],
+    "source": "halo2_mcc_tool.exe 0x80D250"
+   },
+   "character_style": {
+    "label": [
+     "{#|enum:Attitude}"
+    ],
+    "source": "halo2_mcc_tool.exe 0x56A650; no bounds check, but the blocks hold at most 3 elements"
+   },
+   "game_engine_general_event": {
+    "label": [
+     "{event} : {audience}"
+    ],
+    "source": "halo2_mcc_tool.exe 0x8211D0"
+   },
+   "game_engine_slayer_event": {
+    "label": [
+     "{event} : {audience}"
+    ],
+    "source": "halo2_mcc_tool.exe 0x8212B0"
+   },
+   "game_engine_ctf_event": {
+    "label": [
+     "{event} : {audience}"
+    ],
+    "source": "halo2_mcc_tool.exe 0x821320"
+   },
+   "game_engine_oddball_event": {
+    "label": [
+     "{event} : {audience}"
+    ],
+    "source": "halo2_mcc_tool.exe 0x821400"
+   },
+   "game_engine_king_event": {
+    "label": [
+     "{event} : {audience}"
+    ],
+    "source": "halo2_mcc_tool.exe 0x821470"
+   },
+   "player_representation": {
+    "label": [
+     "{#|enum:campaign player type}"
+    ],
+    "source": "halo2_mcc_tool.exe 0x6A1BD0"
+   },
+   "scenario_object": {
+    "label": [
+     {
+      "format": "{name|none:|bad:<invalid name>} {type|none:NONE|bad:BAD}",
+      "when": "{#group} == \"scnr\""
+     },
+     {
+      "format": " {type|none:NONE|bad:BAD}",
+      "when": "1"
+     }
+    ],
+    "source": "halo2_mcc_tool.exe 0x783F40"
+   },
+   "secondary_zone_set": {
+    "label": [
+     {
+      "format": "Invalid zone",
+      "when": "{#group} == \"scnr\" && ({zone|index} < 0 || {zone|index} >= {/zones|count})"
+     },
+     {
+      "format": "NONE ({/zones[{zone|index}]/name})",
+      "when": "{#group} == \"scnr\" && {area|index} == -1"
+     },
+     {
+      "format": "Invalid area ({/zones[{zone|index}]/name})",
+      "when": "{#group} == \"scnr\" && ({area|index} < 0 || {area|index} >= {/zones[{zone|index}]/areas|count})"
+     },
+     {
+      "format": "{/zones[{zone|index}]/areas[{area|index}]/name} ({/zones[{zone|index}]/name})",
+      "when": "{#group} == \"scnr\""
+     },
+     {
+      "format": "zone {zone|index}: area {area|index}",
+      "when": "1"
+     }
+    ],
+    "source": "halo2_mcc_tool.exe 0x5B05C0"
+   },
+   "order_completion_condition": {
+    "label": [
+     {
+      "format": "NOT {rule type}",
+      "when": "{flags} & 1"
+     },
+     {
+      "format": "{rule type}",
+      "when": "1"
+     }
+    ],
+    "source": "halo2_mcc_tool.exe 0x5B0520"
+   },
+   "decorator_classes": {
+    "source": "halo2_mcc_tool.exe 0x8C9E20, 0x8C9EC0, 0x909223, 0x909253, 0x909283",
+    "label": [
+     {
+      "format": "{name}",
+      "when": "1"
+     }
+    ]
+   },
+   "models": {
+    "source": "halo2_mcc_tool.exe 0x68C0A0, 0x8C9FE0",
+    "label": [
+     {
+      "format": "{#}: {model name}",
+      "when": "1"
+     }
+    ]
+   },
+   "game_engine_event": {
+    "source": "halo2_mcc_tool.exe 0x821240, 0x821390, 0x8214E0, 0x821550, 0x8215C0, 0x821630, 0x8216A0, 0x821710",
+    "label": [
+     "{event} : {audience}"
+    ]
+   },
+   "primary_secondary": {
+    "source": "halo2_mcc_tool.exe 0xA61C70, 0xA61CD0, 0xA61D30",
+    "label": [
+     "{#|map:magazines}"
+    ],
+    "maps": {
+     "magazines": {
+      "names": [
+       "primary",
+       "secondary"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "placement_palettes": {
+  "scenery": "scenery palette",
+  "scenerys": "scenery palette",
+  "bipeds": "biped palette",
+  "vehicles": "vehicle palette",
+  "vehicle datum references": "vehicle palette",
+  "weapons": "weapon palette",
+  "crates": "crate palette"
+ },
+ "string_editors": {
+  "default_model_variant": {
+   "caption": "Model Variants",
+   "builder": "names",
+   "source": [
+    "self",
+    { "ref": "model" }
+   ],
+   "block": "variants",
+   "label": "name"
+  },
+  "hud_message": {
+   "caption": "HUD Messages",
+   "builder": "string_list",
+   "source": [
+    "globals",
+    { "ref": "interface tags[0]/hud globals" },
+    { "ref": "new globals/hud text" }
+   ],
+   "language": "English"
+  },
+  "material": {
+   "caption": "Choose Material",
+   "builder": "names",
+   "source": [
+    "globals"
+   ],
+   "block": "materials",
+   "label": "name",
+   "parent": "parent name",
+   "parent_selectable": true,
+   "sort": "bytes"
+  },
+  "ai_dialogue_vocalization": {
+   "caption": "AI Dialogue",
+   "builder": "names",
+   "source": [
+    "self"
+   ],
+   "block": "vocalizations",
+   "label": "vocalization",
+   "recursive": "children",
+   "self_first": true
+  },
+  "object_function": {
+   "caption": "Object Function",
+   "builder": "object_function",
+   "own_functions": true,
+   "own": [
+    {
+     "block": "functions",
+     "label": "export name",
+     "keep_empty": true
+    }
+   ],
+   "object_types": [
+    "biped",
+    "crate",
+    "creature",
+    "device_control",
+    "device_light_fixture",
+    "device_machine",
+    "equipment",
+    "garbage",
+    "projectile",
+    "scenery",
+    "sound_scenery",
+    "vehicle",
+    "weapon"
+   ],
+   "lists": {
+    "object": [
+     "zero",
+     "one",
+     "current_body_damage",
+     "current_shield_damage",
+     "body_vitality",
+     "shield_vitality",
+     "shield_depleted",
+     "random_constant",
+     "alive",
+     "compass",
+     "variant",
+     "emblem_foreground_index",
+     "emblem_background_index",
+     "emblem_toggle_foreground",
+     "emblem_foreground_map_scale_x",
+     "emblem_background_map_scale_x",
+     "emblem_active",
+     "object_overshield_amount",
+     "electrical_power",
+     "all_quiet",
+     "time_hours",
+     "time_minutes",
+     "time_seconds",
+     "morse_code",
+     "holiday",
+     "flashlights allowed",
+     "scripted_object_function_a",
+     "scripted_object_function_b",
+     "scripted_object_function_c",
+     "scripted_object_function_d",
+     "medic",
+     "team0",
+     "team1",
+     "team2",
+     "team3",
+     "team4",
+     "team5",
+     "team6",
+     "team7"
+    ],
+    "unit": [
+     "driver_seat_power",
+     "gunner_seat_power",
+     "aiming_change",
+     "horizontal_aiming_change",
+     "mouth_aperture",
+     "integrated_light_power",
+     "can_blink",
+     "driver_seat_occupied",
+     "gunner_seat_occupied",
+     "crouch",
+     "barrel_spin",
+     "weapon_illumination",
+     "active_camouflage",
+     "boost",
+     "unit_open",
+     "unit_closed",
+     "vertical_thrust"
+    ],
+    "biped": [
+     "flying_speed",
+     "flight"
+    ],
+    "vehicle": [
+     "speed_absolute",
+     "speed_forward",
+     "speed_backward",
+     "slide_absolute",
+     "slide_left",
+     "slide_right",
+     "speed_slide_maximum",
+     "turn_absolute",
+     "turn_left",
+     "turn_right",
+     "jump",
+     "boost",
+     "velocity_air",
+     "velocity_water",
+     "velocity_ground",
+     "velocity_forward",
+     "velocity_left",
+     "velocity_up",
+     "left_tread_position",
+     "right_tread_position",
+     "left_tread_velocity",
+     "right_tread_velocity",
+     "front_left_tire_position",
+     "front_right_tire_position",
+     "back_left_tire_position",
+     "back_right_tire_position",
+     "front_left_tire_velocity",
+     "front_right_tire_velocity",
+     "back_left_tire_velocity",
+     "back_right_tire_velocity",
+     "wingtip_contrail",
+     "thrust",
+     "hover",
+     "engine_power",
+     "engine_hack",
+     "engine_rpm",
+     "wingtip_contrail_new",
+     "mean_antigrav",
+     "phantom_power",
+     "phantom_speed",
+     "phantom_on",
+     "emitting",
+     "tread_grind"
+    ],
+    "weapon": [
+     "ready",
+     "power",
+     "turned_on",
+     "heat",
+     "overheated",
+     "illumination",
+     "primary_ammunition",
+     "primary_ammunition_ones",
+     "primary_ammunition_tens",
+     "secondary_ammunition",
+     "primary_ejection_port",
+     "secondary_ejection_port",
+     "primary_rate_of_fire",
+     "secondary_rate_of_fire",
+     "primary_firing",
+     "secondary_firing",
+     "primary_charged",
+     "secondary_charged",
+     "integrated_light",
+     "age",
+     "primary_trigger_down",
+     "secondary_trigger_down",
+     "barrel_spin",
+     "warthog_chaingun_illumination"
+    ],
+    "projectile": [
+     "time_remaining",
+     "range_remaining",
+     "tracer",
+     "acceleration_range",
+     "projectile_attach"
+    ],
+    "device": [
+     "power",
+     "change_in_power",
+     "position",
+     "change_in_position",
+     "locked",
+     "delay",
+     "phantom_power",
+     "phantom_speed",
+     "phantom_on"
+    ],
+    "crate": [
+     "phantom_power",
+     "phantom_speed",
+     "phantom_on"
+    ]
+   }
+  },
+  "object_function_no_own": {
+   "like": "object_function",
+   "own_functions": false,
+   "caption": null
+  },
+  "object_variant": {
+   "builder": "object_variant",
+   "type": "type",
+   "palette_ref": "name",
+   "model": "model",
+   "variants": {
+    "block": "variants",
+    "label": "name"
+   }
+  },
+  "marker_names": {
+   "caption": "Marker Names",
+   "validate": false,
+   "builder": "marker_names",
+   "model": "model",
+   "render_model": "render model",
+   "markers": "marker groups",
+   "marker_label": "name",
+   "empty": "No marker names available.",
+   "providers": [
+    {
+     "group": "object",
+     "from": "itself"
+    },
+    {
+     "group": "model",
+     "field": "variants/objects/child marker",
+     "from": {
+      "relative": [
+       "child object"
+      ]
+     }
+    },
+    {
+     "group": "model",
+     "from": "itself"
+    }
+   ]
+  }
+ },
+ "string_text": {
+  "source": "halo2_mcc_tool.exe: glyphs 0x1037D18 (user_interface_text.cpp), keywords 0x6464D0 + territories 0x872C80, escapes 0x68FEE0",
+  "glyphs": true,
+  "glyph_match": "first",
+  "glyph_names": {
+   "a-button": "E100",
+   "b-button": "E101",
+   "x-button": "E102",
+   "y-button": "E103",
+   "black-button": "E104",
+   "white-button": "E105",
+   "left-trigger": "E106",
+   "right-trigger": "E107",
+   "dpad-up": "E108",
+   "dpad-down": "E109",
+   "dpad-left": "E10A",
+   "dpad-right": "E10B",
+   "start-button": "E10C",
+   "back-button": "E10D",
+   "left-thumb": "E10E",
+   "right-thumb": "E10F",
+   "left-stick": "E110",
+   "right-stick": "E111",
+   "mapname": "E408",
+   "gametype": "E409",
+   "variant": "E40A",
+   "hopper_name": "E43A",
+   "hopper_description": "E43B",
+   "motion_sensor_enabled": "E40B",
+   "teams_enabled": "E40C",
+   "vehicle_set": "E40D",
+   "weapon_set": "E40E",
+   "player0_profile_name": "E40F",
+   "player1_profile_name": "E410",
+   "player2_profile_name": "E411",
+   "player3_profile_name": "E412",
+   "player0_gamertag": "E429",
+   "player1_gamertag": "E42A",
+   "player2_gamertag": "E42B",
+   "player3_gamertag": "E42C",
+   "countdown": "E413",
+   "name_of_last_person_to_delay_countdown": "E414",
+   "build_number": "E415",
+   "leader": "E416",
+   "qprs": "E417",
+   "qprr": "E418",
+   "qpimi": "E419",
+   "qpime": "E41A",
+   "qbwd": "E41B",
+   "qbwu": "E41C",
+   "qmaxm": "E41D",
+   "qebw": "E432",
+   "qnat": "E41E",
+   "active_multiplayer_protocol": "E41F",
+   "live_ui_driver_gamertag": "E420",
+   "battle_rifle": "E112",
+   "bomb": "E113",
+   "brute_shot": "E114",
+   "carbine": "E115",
+   "flag": "E116",
+   "flak_cannon": "E117",
+   "flamethrower": "E118",
+   "fuel_rod": "E119",
+   "magnum": "E11A",
+   "needler": "E11B",
+   "oddball": "E11C",
+   "plasma_pistol": "E11D",
+   "plasma_rifle": "E11E",
+   "plasma_sword": "E11F",
+   "rocket_launcher": "E120",
+   "shotgun": "E121",
+   "smg": "E122",
+   "silenced_smg": "E12B",
+   "sniper": "E123",
+   "beam_rifle": "E124",
+   "disintegrator": "E125",
+   "sentinel_beam_weapon": "E126",
+   "sentinel_needle_weapon": "E127",
+   "sentinel_grenade_weapon": "E128",
+   "sentinel_charge_weapon": "E129",
+   "brute_plasma_rifle": "E12A",
+   "hud_quantity": "E422",
+   "hud_betraying_player": "E475",
+   "ge_round_time_left": "E423",
+   "target_player_gamertag": "E424",
+   "game_player_count": "E425",
+   "coop_level_name": "E426",
+   "coop_level_description": "E427",
+   "coop_difficulty": "E428",
+   "hud_scoreboard_player_score": "E42D",
+   "hud_scoreboard_other_player_score": "E42E",
+   "hud_scoreboard_variant_name": "E42F",
+   "hud_scoreboard_time_left": "E430",
+   "edit_player_profile_name": "E431",
+   "player_profile_blocks": "E433",
+   "game_variant_blocks": "E434",
+   "playlist_blocks": "E435",
+   "saved_film_blocks": "E436",
+   "target_player_clan_name": "E437",
+   "hour_12": "E43E",
+   "hour_24": "E43F",
+   "minute": "E440",
+   "day": "E441",
+   "month": "E442",
+   "year": "E443",
+   "saved_game_size": "E444",
+   "total_minimal_storage_blocks": "E445",
+   "button_jump": "E446",
+   "button_switch_grenade": "E447",
+   "button_action_reload": "E448",
+   "button_switch_weapon": "E449",
+   "button_pickup_weapon": "E45A",
+   "button_take_weapon": "E45B",
+   "button_melee_attack": "E44A",
+   "button_flashlight": "E44B",
+   "button_throw_grenade": "E44C",
+   "button_fire": "E44D",
+   "button_start": "E44E",
+   "button_back": "E44F",
+   "button_stealth": "E45F",
+   "button_chat": "E460",
+   "button_crouch": "E450",
+   "button_scope_zoom_in": "E452",
+   "button_scope_zoom_out": "E453",
+   "button_scope_zoom": "E451",
+   "button_lean_left": "E454",
+   "button_lean_right": "E455",
+   "button_touch_device": "E461",
+   "button_banshee_bomb": "E45E",
+   "button_trick": "E458",
+   "button_e_brake": "E45D",
+   "button_brake": "E459",
+   "button_speed_boost": "E45C",
+   "button_accept": "E456",
+   "button_cancel": "E457",
+   "button_roster": "E493",
+   "button_verb1": "E47C",
+   "button_verb2": "E47D",
+   "button_verb3": "E47E",
+   "button_verb4": "E47F",
+   "stick_move": "E473",
+   "stick_look": "E474",
+   "animating_left_thumbstick": "E476",
+   "animating_right_thumbstick": "E477",
+   "matchmaking_countdown": "E478",
+   "new-content": "E479",
+   "map_load_percent": "E47A",
+   "button_dual_fire": "E47B",
+   "button_flip_vehicle": "E466",
+   "button_enter_vehicle": "E467",
+   "button_evict_from_vehicle": "E469",
+   "button_board_vehicle": "E468",
+   "button_pickup_dual_wield": "E46A",
+   "training_looklong_grouping": "E480",
+   "training_looklongH_grouping": "E481",
+   "training_move_grouping": "E482",
+   "training_moveURL_grouping": "E483",
+   "button_move_forward": "E46B",
+   "button_move_backward": "E46C",
+   "button_strafe_left": "E46D",
+   "button_strafe_right": "E46E",
+   "button_yaw_left": "E46F",
+   "button_yaw_right": "E470",
+   "button_pitch_forward": "E471",
+   "button_pitch_backward": "E472",
+   "grouping_EOS": "E486",
+   "looklong_grouping_nested": "E487",
+   "move_grouping_nested": "E488",
+   "keyboard_button_background0": "E132",
+   "keyboard_button_background1": "E133",
+   "keyboard_button_background2": "E134",
+   "keyboard_button_background3": "E135",
+   "footer_button_bg0_normal": "E136",
+   "footer_button_bg1_normal": "E137",
+   "footer_button_bg2_normal": "E138",
+   "footer_button_bg0_hovered": "E139",
+   "footer_button_bg1_hovered": "E13A",
+   "footer_button_bg2_hovered": "E13B",
+   "gold-only": "E13C",
+   "map-download-percent": "E489",
+   "proposer": "E48A",
+   "yes_votes": "E48B",
+   "no_votes": "E48C",
+   "vote_booted": "E48D",
+   "vote_timer": "E48E",
+   "vote_variant": "E48F",
+   "vote_mapname": "E490",
+   "pending_votes": "E491",
+   "resolution_change_seconds_remaining": "E492"
+  },
+  "keywords": [
+   "cause_player",
+   "effect_player",
+   "cause_team",
+   "effect_team",
+   "cause_team_score",
+   "cause_team_opponent_score",
+   "local_player_score",
+   "local_team_score",
+   "score_to_win",
+   "local_spawn_time",
+   "local_lives_remaining",
+   "switch_side_time",
+   "territory_name"
+  ],
+  "keyword_match": "prefix",
+  "escapes": "halo2",
+  "tags": null,
+  "cui": null
+ }
+}

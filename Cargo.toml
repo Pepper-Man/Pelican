@@ -5,3 +5,4 @@ edition = "2024"
 
 [dependencies]
 blam-tags = { git = "https://github.com/camden-smallwood/blam-tags", version = "0.1.0" }
+thiserror = "2.0.21"

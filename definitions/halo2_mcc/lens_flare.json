@@ -1,0 +1,564 @@
+{
+ "name": "lens_flare",
+ "tag": "lens",
+ "version": 2,
+ "flags": 8,
+ "block": "lens_flare_block",
+ "blocks": {
+  "lens_flare_reflection_block": {
+   "max_count": 32,
+   "struct": "lens_flare_reflection_block_struct",
+   "max_count_string": "k_maximum_reflections_per_lens_flare",
+   "display_name": "reflection"
+  },
+  "real_block": {
+   "max_count": 64,
+   "struct": "real_block_struct",
+   "max_count_string": "64"
+  },
+  "byte_block": {
+   "max_count": 1024,
+   "struct": "byte_block_struct",
+   "max_count_string": "k_kilo"
+  },
+  "lens_flare_scalar_animation_block": {
+   "max_count": 1,
+   "struct": "lens_flare_scalar_animation_block_struct",
+   "max_count_string": "1"
+  },
+  "lens_flare_color_animation_block": {
+   "max_count": 1,
+   "struct": "lens_flare_color_animation_block_struct",
+   "max_count_string": "1"
+  },
+  "lens_flare_block": {
+   "max_count": 1,
+   "struct": "lens_flare_block_struct",
+   "max_count_string": "1",
+   "display_name": "lens_flare"
+  }
+ },
+ "structs": {
+  "lens_flare_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 124,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "LENS FLARE",
+     "definition": ""
+    },
+    {
+     "type": "angle",
+     "name": "falloff angle:degrees"
+    },
+    {
+     "type": "angle",
+     "name": "cutoff angle:degrees"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "explanation",
+     "name": "OCCLUSION",
+     "definition": "Occlusion factor affects overall lens flare brightness and can also affect scale. Occlusion never affects rotation."
+    },
+    {
+     "type": "real",
+     "name": "occlusion radius:world units#radius of the square used to test occlusion"
+    },
+    {
+     "type": "short_enum",
+     "name": "occlusion offset direction",
+     "definition": "occlusion offset direction"
+    },
+    {
+     "type": "short_enum",
+     "name": "occlusion inner radius scale",
+     "definition": "occlusion inner radius scale"
+    },
+    {
+     "type": "real",
+     "name": "near fade distance:world units#distance at which the lens flare brightness is maximum"
+    },
+    {
+     "type": "real",
+     "name": "far fade distance:world units#distance at which the lens flare brightness is minimum; set to zero to disable distance fading"
+    },
+    {
+     "type": "tag_reference",
+     "name": "bitmap",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 76
+    },
+    {
+     "type": "short_enum",
+     "name": "rotation function",
+     "definition": "rotation function"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "angle",
+     "name": "rotation function scale:degrees"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "real_vector_2d",
+     "name": "corona scale#amount to stretch the corona"
+    },
+    {
+     "type": "explanation",
+     "name": "EFFECT PARAMETERS",
+     "definition": "Only affects lens flares created by effects."
+    },
+    {
+     "type": "short_enum",
+     "name": "falloff function",
+     "definition": "falloff function"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "block",
+     "name": "reflections",
+     "definition": "lens_flare_reflection_block"
+    },
+    {
+     "type": "explanation",
+     "name": "ANIMATION",
+     "definition": ""
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "block",
+     "name": "brightness",
+     "definition": "lens_flare_scalar_animation_block"
+    },
+    {
+     "type": "block",
+     "name": "color",
+     "definition": "lens_flare_color_animation_block"
+    },
+    {
+     "type": "block",
+     "name": "rotation",
+     "definition": "lens_flare_scalar_animation_block"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lens_flare_reflection_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "short_integer",
+     "name": "bitmap index"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 20
+    },
+    {
+     "type": "real",
+     "name": "position:along flare axis#0 is on top of light, 1 is opposite light, 0.5 is the center of the screen, etc."
+    },
+    {
+     "type": "real",
+     "name": "rotation offset:degrees"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real_bounds",
+     "name": "radius:world units#interpolated by external input"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "fraction_bounds",
+     "name": "brightness:[0,1]#interpolated by external input"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "explanation",
+     "name": "TINT COLOR",
+     "definition": "Tinting and modulating are not the same; 'tinting' a reflection will color the darker regions but leave the highlights, while 'modulating' will color everything uniformly. The modulation factor controls how much the reflection is modulated as opposed to tinted (0 is tinted, 1 is modulated)."
+    },
+    {
+     "type": "real_fraction",
+     "name": "modulation factor:[0,1]"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "color"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 48
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lens_flare_scalar_animation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "scalar_function_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scalar_function_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "function",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "SCFN"
+  },
+  "mapping_function__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function Type"
+    },
+    {
+     "type": "byte_flags",
+     "name": "Flags",
+     "definition": "Flags"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 1"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 0"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 1"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 3"
+    },
+    {
+     "type": "block",
+     "name": "Values",
+     "definition": "real_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "real_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "block",
+     "name": "data",
+     "definition": "byte_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "byte_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lens_flare_color_animation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "color_function_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "color_function_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "function",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "CLFN"
+  }
+ },
+ "enums_flags": {
+  "occlusion offset direction": {
+   "options": [
+    "toward viewer",
+    "marker forward",
+    "none"
+   ]
+  },
+  "occlusion inner radius scale": {
+   "options": [
+    "none",
+    "1/2",
+    "1/4",
+    "1/8",
+    "1/16",
+    "1/32",
+    "1/64"
+   ]
+  },
+  "flags": {
+   "options": [
+    "sun",
+    "no occlusion test",
+    "only render in first person",
+    "only render in third person",
+    "fade in more quickly",
+    "fade out more quickly",
+    "scale by marker"
+   ]
+  },
+  "rotation function": {
+   "options": [
+    "none",
+    "rotation A",
+    "rotation B",
+    "rotation-translation",
+    "translation"
+   ]
+  },
+  "falloff function": {
+   "options": [
+    "linear",
+    "late",
+    "very late",
+    "early",
+    "very early",
+    "cosine",
+    "zero",
+    "one"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "align rotation with screen center",
+    "radius NOT scaled by distance",
+    "radius scaled by occlusion factor",
+    "occluded by solid objects",
+    "ignore light color",
+    "not affected by inner occlusion"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "synchronized"
+   ]
+  },
+  "Flags": {
+   "options": [
+    "Range",
+    "Unused 0",
+    "Unused 1",
+    "Unused 2",
+    "Color Bit 0",
+    "Color Bit 1",
+    "Color Bit 2",
+    "Color Bit 3"
+   ]
+  }
+ },
+ "struct_versions": {
+  "mapping_function_2": {
+   "0": "mapping_function__v0",
+   "1": "mapping_function_2"
+  }
+ }
+}

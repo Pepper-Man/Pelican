@@ -1,0 +1,2158 @@
+{
+ "name": "model",
+ "tag": "hlmt",
+ "version": 1,
+ "flags": 9,
+ "block": "model_block",
+ "blocks": {
+  "model_variant_state_block": {
+   "max_count": 10,
+   "struct": "model_variant_state_block_struct",
+   "max_count_string": "MAXIMUM_STATES_PER_MODEL_PERMUTATION"
+  },
+  "model_variant_permutation_block": {
+   "max_count": 32,
+   "struct": "model_variant_permutation_block_struct",
+   "max_count_string": "MAXIMUM_PERMUTATIONS_PER_MODEL_REGION",
+   "display_name": "permutation"
+  },
+  "model_variant_region_block": {
+   "max_count": 16,
+   "struct": "model_variant_region_block_struct",
+   "max_count_string": "MAXIMUM_REGIONS_PER_MODEL",
+   "display_name": "region"
+  },
+  "model_variant_object_block": {
+   "max_count": 16,
+   "struct": "model_variant_object_block_struct",
+   "max_count_string": "k_maximum_objects_per_model_variant",
+   "display_name": "object"
+  },
+  "model_variant_block": {
+   "max_count": 64,
+   "struct": "model_variant_block_struct",
+   "max_count_string": "k_maximum_variants_per_model",
+   "display_name": "variant"
+  },
+  "model_material_block": {
+   "max_count": 32,
+   "struct": "model_material_block_struct",
+   "max_count_string": "MAXIMUM_MATERIALS_PER_MODEL",
+   "display_name": "material",
+   "element_label_callback": "halo2_mcc_tool.exe 0x694240",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0x694240",
+    "label": [
+     {
+      "when": "{global material name} != \"\"",
+      "format": "{material name} ({global material name})"
+     },
+     {
+      "when": "1",
+      "format": "{material name}"
+     }
+    ]
+   }
+  },
+  "instantaneous_damage_repsonse_block": {
+   "max_count": 16,
+   "struct": "instantaneous_damage_repsonse_block_struct",
+   "max_count_string": "MAXIMUM_RESPONSES_PER_DAMAGE_SECTION",
+   "element_label_callback": "halo2_mcc_tool.exe 0x81BAA0",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0x81BAA0",
+    "label": [
+     "{damage threshold:.3f} : {new state}"
+    ]
+   }
+  },
+  "g_null_block": {
+   "max_count": 0,
+   "struct": "g_null_block_struct",
+   "max_count_string": "0"
+  },
+  "global_damage_section_block": {
+   "max_count": 16,
+   "struct": "global_damage_section_block_struct",
+   "max_count_string": "MAXIMUM_DAMAGE_SECTIONS_PER_MODEL"
+  },
+  "global_damage_nodes_block": {
+   "max_count": 255,
+   "struct": "global_damage_nodes_block_struct",
+   "max_count_string": "MAXIMUM_NODES_PER_MODEL"
+  },
+  "damage_seat_info_block": {
+   "max_count": 16,
+   "struct": "damage_seat_info_block_struct",
+   "max_count_string": "MAXIMUM_DAMAGE_SEAT_INFOS_PER_MODEL"
+  },
+  "damage_constraint_info_block": {
+   "max_count": 16,
+   "struct": "damage_constraint_info_block_struct",
+   "max_count_string": "MAXIMUM_DAMAGE_CONSTRAINT_INFOS_PER_MODEL"
+  },
+  "global_damage_info_block": {
+   "max_count": 1,
+   "struct": "global_damage_info_block_struct",
+   "max_count_string": "1"
+  },
+  "model_permutation_block": {
+   "max_count": 32,
+   "struct": "model_permutation_block_struct",
+   "max_count_string": "MAXIMUM_PERMUTATIONS_PER_MODEL_REGION"
+  },
+  "model_region_block": {
+   "max_count": 16,
+   "struct": "model_region_block_struct",
+   "max_count_string": "MAXIMUM_REGIONS_PER_MODEL"
+  },
+  "model_node_block": {
+   "max_count": 255,
+   "struct": "model_node_block_struct",
+   "max_count_string": "MAXIMUM_NODES_PER_MODEL"
+  },
+  "model_object_data_block": {
+   "max_count": 1,
+   "struct": "model_object_data_block_struct",
+   "max_count_string": "1"
+  },
+  "model_target_block": {
+   "max_count": 32,
+   "struct": "model_target_block_struct",
+   "max_count_string": "MAXIMUM_MODEL_TARGETS_PER_MODEL"
+  },
+  "global_scenario_load_parameters_block": {
+   "max_count": 32,
+   "struct": "global_scenario_load_parameters_block_struct",
+   "max_count_string": "k_scenario_load_maximum_parameter_blocks",
+   "display_name": "scenario load parameters"
+  },
+  "model_block": {
+   "max_count": 1,
+   "struct": "model_block_struct",
+   "max_count_string": "1",
+   "display_name": "model"
+  }
+ },
+ "structs": {
+  "model_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 200,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "MODEL",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "render model",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "mode"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "collision model",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "coll"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "animation",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jmad"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "physics",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "phys"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "physics model",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "phmo"
+      ]
+     }
+    },
+    {
+     "type": "explanation",
+     "name": "level of detail",
+     "definition": "If a model is further away than the LOD reduction distance, it will be reduced to that LOD.\nSo the L1 reduction distance should be really long and the L5 reduction distance should be really short.\nThis means distances should be in descending order, e.g. 5 4 3 2 1.\n\nNote that if we run out of memory or too many models are on screen at once, the engine may reduce\nmodels to a lower LOD BEFORE they reach the reduction distance for that LOD.\n\nIf a model has a max draw distance, it will disappear when it reaches that distance. The max draw distance\nshould be greater than all of the LOD reduction distances.\n"
+    },
+    {
+     "type": "real",
+     "name": "max draw distance:world units"
+    },
+    {
+     "type": "real",
+     "name": "reduce to L1:world units (super low)"
+    },
+    {
+     "type": "real",
+     "name": "reduce to L2:world units (low)"
+    },
+    {
+     "type": "real",
+     "name": "reduce to L3:world units (medium)"
+    },
+    {
+     "type": "real",
+     "name": "reduce to L4:world units (high)"
+    },
+    {
+     "type": "real",
+     "name": "reduce to L5:world units (super high)"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "short_enum",
+     "name": "shadow fade distance",
+     "definition": "shadow fade distance"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "block",
+     "name": "variants",
+     "definition": "model_variant_block"
+    },
+    {
+     "type": "block",
+     "name": "materials",
+     "definition": "model_material_block"
+    },
+    {
+     "type": "block",
+     "name": "new damage info",
+     "definition": "global_damage_info_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(struct tag_block)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "runtime regions!",
+     "definition": "model_region_block"
+    },
+    {
+     "type": "block",
+     "name": "runtime nodes!",
+     "definition": "model_node_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(dword)",
+     "definition": 4
+    },
+    {
+     "type": "block",
+     "name": "model object data",
+     "definition": "model_object_data_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_variant_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^"
+    },
+    {
+     "type": "pad",
+     "name": "MAXIMUM_REGIONS_PER_MODEL*sizeof(char)",
+     "definition": 16
+    },
+    {
+     "type": "block",
+     "name": "regions",
+     "definition": "model_variant_region_block"
+    },
+    {
+     "type": "block",
+     "name": "objects",
+     "definition": "model_variant_object_block"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "string_id",
+     "name": "dialogue sound effect"
+    },
+    {
+     "type": "tag_reference",
+     "name": "dialogue",
+     "definition": {
+      "flags": 2,
+      "allowed": [
+       "udlg"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_variant_region_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "region name^:must match region name in render_model"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(char)",
+     "definition": 1
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(byte)",
+     "definition": 1
+    },
+    {
+     "type": "short_block_index",
+     "name": "parent variant",
+     "definition": "model_variant_block"
+    },
+    {
+     "type": "block",
+     "name": "permutations",
+     "definition": "model_variant_permutation_block"
+    },
+    {
+     "type": "short_enum",
+     "name": "sort order#negative values mean closer to the camera",
+     "definition": "sort order"
+    },
+    {
+     "type": "pad",
+     "name": "2",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_variant_permutation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "permutation name^"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(char)",
+     "definition": 1
+    },
+    {
+     "type": "byte_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(byte)",
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "probability:(0,+inf)"
+    },
+    {
+     "type": "block",
+     "name": "states",
+     "definition": "model_variant_state_block"
+    },
+    {
+     "type": "pad",
+     "name": "k_number_of_model_states*sizeof(char)",
+     "definition": 5
+    },
+    {
+     "type": "pad",
+     "name": "(k_maximum_number_of_model_states - k_number_of_model_states)*sizeof(byte)",
+     "definition": 7
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_variant_state_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "permutation name"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "state^",
+     "definition": "state"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_variant_state_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "permutation name"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(char)",
+     "definition": 1
+    },
+    {
+     "type": "byte_flags",
+     "name": "property flags",
+     "definition": "property flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "state^",
+     "definition": "state_2"
+    },
+    {
+     "type": "tag_reference",
+     "name": "looping effect#played while the model is in this state",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "string_id",
+     "name": "looping effect marker name",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "real_fraction",
+     "name": "initial probability"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_variant_object_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "parent marker^",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "string_id",
+     "name": "child marker",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "tag_reference",
+     "name": "child object",
+     "definition": {
+      "flags": 2,
+      "allowed": [
+       "obje"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_material_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "material name"
+    },
+    {
+     "type": "short_enum",
+     "name": "material type",
+     "definition": "material type"
+    },
+    {
+     "type": "custom_short_block_index",
+     "name": "damage section",
+     "index_target": {"path": "new damage info[0]/damage sections"}
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "string_id",
+     "name": "global material name",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_damage_info_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 216,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "string_id",
+     "name": "global indirect material name#absorbes AOE or child damage"
+    },
+    {
+     "type": "real",
+     "name": "maximum vitality"
+    },
+    {
+     "type": "real",
+     "name": "body system shock#anything that kills us (body depleted) doing more than this amount of damage also destroys us"
+    },
+    {
+     "type": "real_fraction",
+     "name": "friendly damage resistance:[0,1]#the fraction of damage caused by friendly units ignored by this object (zero means full damage)"
+    },
+    {
+     "type": "tag_reference",
+     "name": "localized damage effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "area damage effect threshold:[0,1]"
+    },
+    {
+     "type": "tag_reference",
+     "name": "area damage effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "body damaged threshold#when passing this vitality the 'body damaged' effect, below, is created"
+    },
+    {
+     "type": "tag_reference",
+     "name": "body damaged effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "body depleted effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "body destroyed threshold#when passing this vitality (usually negative) the object is deleted"
+    },
+    {
+     "type": "tag_reference",
+     "name": "body destroyed effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "maximum shield vitality#the default initial and maximum shield vitality of this object"
+    },
+    {
+     "type": "string_id",
+     "name": "global shield material name",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "real",
+     "name": "minimum stun damage#the minimum damage required to stun this object's shields"
+    },
+    {
+     "type": "real",
+     "name": "stun time:seconds#the length of time the shields stay stunned (do not recharge) after taking damage"
+    },
+    {
+     "type": "real",
+     "name": "recharge time:seconds#the length of time it would take for the shields to fully recharge after being completely depleted"
+    },
+    {
+     "type": "real",
+     "name": "shield damaged threshold"
+    },
+    {
+     "type": "tag_reference",
+     "name": "shield damaged effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "shield depleted effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "shield recharging effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "damage sections",
+     "definition": "global_damage_section_block"
+    },
+    {
+     "type": "block",
+     "name": "nodes*",
+     "definition": "global_damage_nodes_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(c_global_material_type)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(c_global_material_type)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_damage_section_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^"
+    },
+    {
+     "type": "explanation",
+     "name": "damage section flags",
+     "definition": "* absorbs body damage: damage to this section does not count against body vitality\n* headshottable: takes extra headshot damage when shot\n* ignores shields: damage to this section bypasses shields"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "real_fraction",
+     "name": "vitality percentage:[0.1]#percentage of total object vitality"
+    },
+    {
+     "type": "block",
+     "name": "instant responses",
+     "definition": "instantaneous_damage_repsonse_block"
+    },
+    {
+     "type": "block",
+     "name": null,
+     "definition": "g_null_block"
+    },
+    {
+     "type": "block",
+     "name": null,
+     "definition": "g_null_block"
+    },
+    {
+     "type": "real",
+     "name": "stun time:seconds"
+    },
+    {
+     "type": "real",
+     "name": "recharge time:seconds"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "string_id",
+     "name": "resurrection restored region name"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)*2",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "instantaneous_damage_repsonse_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "response type",
+     "definition": "response type"
+    },
+    {
+     "type": "explanation",
+     "name": "Constraint damage type",
+     "definition": "* if you specify a constraint group name (see lower section of this block)\n  you can specify a constraint damage\n* loosening a constraint takes it out of the rigid state - activates it\n* destroying a constraint sets the attached body free"
+    },
+    {
+     "type": "short_enum",
+     "name": "constraint damage type",
+     "definition": "constraint damage type"
+    },
+    {
+     "type": "explanation",
+     "name": "Damage response flags",
+     "definition": "* kills object: when the response fires the object dies regardless of its current health\n* inhibits <x>: from halo 1 - disallows basic behaviors for a unit\n* forces drop weapon: from halo 1 - makes the unit drop its current weapon\n* kills weapon <x> trigger: destroys the <x> trigger on the unit's current weapon\n* destroys object: when the response fires the object is destroyed"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "real",
+     "name": "damage threshold#repsonse fires after crossing this threshold.  1=full health"
+    },
+    {
+     "type": "tag_reference",
+     "name": "transition effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "struct",
+     "name": "damage effect",
+     "definition": "instantaneous_response_damage_effect_struct_2"
+    },
+    {
+     "type": "string_id",
+     "name": "region"
+    },
+    {
+     "type": "short_enum",
+     "name": "new state",
+     "definition": "state_2"
+    },
+    {
+     "type": "short_integer",
+     "name": "runtime region index*"
+    },
+    {
+     "type": "string_id",
+     "name": "effect marker name",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "struct",
+     "name": "damage effect marker",
+     "definition": "instantaneous_response_damage_effect_marker_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "Response delay",
+     "definition": "If desired, you can specify a delay until the response fires.This delay is pre-empted if another timed response for the same section fires.The delay effect plays while the timer is counting down"
+    },
+    {
+     "type": "real",
+     "name": "response delay#in seconds"
+    },
+    {
+     "type": "tag_reference",
+     "name": "delay effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "string_id",
+     "name": "delay effect marker name",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "explanation",
+     "name": "Constraint destruction",
+     "definition": "- a response can destroy a single constraint by naming it explicitly.\n- alternatively it can randomly destroy a single constraint from a specified group if the \"destroy one group constraint\" flag is set\n- also it can destroy all constraints in a specified group if the \"destroy all group constraints\" flag is set\n"
+    },
+    {
+     "type": "string_id",
+     "name": "constraint/group name"
+    },
+    {
+     "type": "explanation",
+     "name": "seat ejaculation",
+     "definition": ""
+    },
+    {
+     "type": "string_id",
+     "name": "ejecting seat label"
+    },
+    {
+     "type": "explanation",
+     "name": "skip fraction",
+     "definition": "0.0 always fires, 1.0 never fires"
+    },
+    {
+     "type": "real_fraction",
+     "name": "skip fraction"
+    },
+    {
+     "type": "explanation",
+     "name": "destroyed child object marker name",
+     "definition": "when this response fires, any children objects created at the supplied marker name will be destroyed"
+    },
+    {
+     "type": "string_id",
+     "name": "destroyed child object marker name",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "explanation",
+     "name": "total damage threshold",
+     "definition": "scale on total damage section vitality"
+    },
+    {
+     "type": "real_fraction",
+     "name": "total damage threshold"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "instantaneous_response_damage_effect_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "ires"
+  },
+  "instantaneous_response_damage_effect_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "transition damage effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "ires"
+  },
+  "instantaneous_response_damage_effect_marker_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "irem"
+  },
+  "instantaneous_response_damage_effect_marker_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "damage effect marker name",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "irem"
+  },
+  "g_null_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "-1"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_damage_nodes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_damage_info_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 320,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "string_id",
+     "name": "global indirect material name#absorbes AOE or child damage"
+    },
+    {
+     "type": "custom_short_block_index",
+     "name": "indirect damage section#absorbes AOE or child damage",
+     "index_target": {"path": "damage sections", "base": "holder"}
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "char_enum",
+     "name": "collision damage reporting type",
+     "definition": "collision damage reporting type"
+    },
+    {
+     "type": "char_enum",
+     "name": "response damage reporting type",
+     "definition": "collision damage reporting type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(byte)*2",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)*5",
+     "definition": 20
+    },
+    {
+     "type": "explanation",
+     "name": "body",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "maximum vitality"
+    },
+    {
+     "type": "real",
+     "name": "minimum stun damage#the minimum damage required to stun this object's health"
+    },
+    {
+     "type": "real",
+     "name": "stun time:seconds#the length of time the health stay stunned (do not recharge) after taking damage"
+    },
+    {
+     "type": "real",
+     "name": "recharge time:seconds#the length of time it would take for the shields to fully recharge after being completely depleted"
+    },
+    {
+     "type": "real_fraction",
+     "name": "recharge fraction#0 defaults to 1 - to what maximum level the body health will be allowed to recharge"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)*16",
+     "definition": 64
+    },
+    {
+     "type": "explanation",
+     "name": "shield",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "shield damaged first person shader",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "shield damaged shader",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "maximum shield vitality#the default initial and maximum shield vitality of this object"
+    },
+    {
+     "type": "string_id",
+     "name": "global shield material name",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "real",
+     "name": "minimum stun damage#the minimum damage required to stun this object's shields"
+    },
+    {
+     "type": "real",
+     "name": "stun time:seconds#the length of time the shields stay stunned (do not recharge) after taking damage"
+    },
+    {
+     "type": "real",
+     "name": "recharge time:seconds#the length of time it would take for the shields to fully recharge after being completely depleted"
+    },
+    {
+     "type": "real",
+     "name": "shield damaged threshold"
+    },
+    {
+     "type": "tag_reference",
+     "name": "shield damaged effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "shield depleted effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "shield recharging effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "damage sections",
+     "definition": "global_damage_section_block"
+    },
+    {
+     "type": "block",
+     "name": "nodes*",
+     "definition": "global_damage_nodes_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "block",
+     "name": "damage seats",
+     "definition": "damage_seat_info_block"
+    },
+    {
+     "type": "block",
+     "name": "damage constraints",
+     "definition": "damage_constraint_info_block"
+    },
+    {
+     "type": "explanation",
+     "name": "overshield",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "overshield first person shader",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "overshield shader",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "damage_seat_info_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "seat label^"
+    },
+    {
+     "type": "real_fraction",
+     "name": "direct damage scale#0==no damage, 1==full damage"
+    },
+    {
+     "type": "real",
+     "name": "damage transfer fall-off radius"
+    },
+    {
+     "type": "real",
+     "name": "maximum transfer damage scale"
+    },
+    {
+     "type": "real",
+     "name": "minimum transfer damage scale"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "damage_constraint_info_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "physics model constraint name"
+    },
+    {
+     "type": "string_id",
+     "name": "damage constraint name"
+    },
+    {
+     "type": "string_id",
+     "name": "damage constraint group name"
+    },
+    {
+     "type": "real",
+     "name": "group probability scale"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)*2",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_region_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name*^"
+    },
+    {
+     "type": "char_integer",
+     "name": "collision region index*"
+    },
+    {
+     "type": "char_integer",
+     "name": "physics region index*"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(byte)",
+     "definition": 2
+    },
+    {
+     "type": "block",
+     "name": "permutations*",
+     "definition": "model_permutation_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_permutation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name*^"
+    },
+    {
+     "type": "byte_flags",
+     "name": "flags*",
+     "definition": "flags_5"
+    },
+    {
+     "type": "char_integer",
+     "name": "collision permutation index*"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(byte)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_node_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 92,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name*^"
+    },
+    {
+     "type": "short_block_index",
+     "name": "parent node*",
+     "definition": "model_node_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "first child node*",
+     "definition": "model_node_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "next sibling node*",
+     "definition": "model_node_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "real_point_3d",
+     "name": "default translation*"
+    },
+    {
+     "type": "real_quaternion",
+     "name": "default rotation*"
+    },
+    {
+     "type": "real",
+     "name": "default inverse scale*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "default inverse forward*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "default inverse left*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "default inverse up*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "default inverse position*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_object_data_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type*",
+     "definition": "type"
+    },
+    {
+     "type": "pad",
+     "name": "2",
+     "definition": 2
+    },
+    {
+     "type": "real_point_3d",
+     "name": "offset*"
+    },
+    {
+     "type": "real",
+     "name": "radius*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 348,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "MODEL",
+     "definition": ""
+    },
+    {
+     "type": "custom",
+     "name": "MODEL_DEFINITION_TAG",
+     "group_tag": "hlmt"
+    },
+    {
+     "type": "tag_reference",
+     "name": "render model",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "mode"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "collision model",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "coll"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "animation",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jmad"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "physics",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "phys"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "physics_model",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "phmo"
+      ]
+     }
+    },
+    {
+     "type": "explanation",
+     "name": "level of detail",
+     "definition": "If a model is further away than the LOD reduction distance, it will be reduced to that LOD.\nSo the L1 reduction distance should be really long and the L5 reduction distance should be really short.\nThis means distances should be in descending order, e.g. 5 4 3 2 1.\n\nNote that if we run out of memory or too many models are on screen at once, the engine may reduce\nmodels to a lower LOD BEFORE they reach the reduction distance for that LOD.\n\nIf a model has a begin fade distance and disappear distance, it will begin fading out at that distance,\nreaching zero alpha and disappearing at the disappear distance. These distances should be greater than all\nof the LOD reduction distances.\n"
+    },
+    {
+     "type": "real",
+     "name": "disappear distance:world units"
+    },
+    {
+     "type": "real",
+     "name": "begin fade distance:world units"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "reduce to L1:world units (super low)"
+    },
+    {
+     "type": "real",
+     "name": "reduce to L2:world units (low)"
+    },
+    {
+     "type": "real",
+     "name": "reduce to L3:world units (medium)"
+    },
+    {
+     "type": "real",
+     "name": "reduce to L4:world units (high)"
+    },
+    {
+     "type": "real",
+     "name": "reduce to L5:world units (super high)"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "short_enum",
+     "name": "shadow fade distance",
+     "definition": "shadow fade distance"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "block",
+     "name": "variants",
+     "definition": "model_variant_block"
+    },
+    {
+     "type": "block",
+     "name": "materials",
+     "definition": "model_material_block"
+    },
+    {
+     "type": "block",
+     "name": "new damage info",
+     "definition": "global_damage_info_block"
+    },
+    {
+     "type": "block",
+     "name": "targets",
+     "definition": "model_target_block"
+    },
+    {
+     "type": "block",
+     "name": "runtime regions!",
+     "definition": "model_region_block"
+    },
+    {
+     "type": "block",
+     "name": "runtime nodes!",
+     "definition": "model_node_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(dword)",
+     "definition": 4
+    },
+    {
+     "type": "block",
+     "name": "model object data",
+     "definition": "model_object_data_block"
+    },
+    {
+     "type": "explanation",
+     "name": "more stuff",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "default dialogue#The default dialogue tag for this model (overriden by variants)",
+     "definition": {
+      "flags": 2,
+      "allowed": [
+       "udlg"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "UNUSED*!",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_7"
+    },
+    {
+     "type": "string_id",
+     "name": "default dialogue effect#The default dialogue tag for this model (overriden by variants)"
+    },
+    {
+     "type": "array",
+     "name": "render-only node flags*!",
+     "definition": "render-only node flags_array"
+    },
+    {
+     "type": "array",
+     "name": "render-only section flags*!",
+     "definition": "render-only section flags_array"
+    },
+    {
+     "type": "long_flags",
+     "name": "runtime flags*!",
+     "definition": "runtime flags"
+    },
+    {
+     "type": "block",
+     "name": "scenario load parameters",
+     "definition": "global_scenario_load_parameters_block"
+    },
+    {
+     "type": "explanation",
+     "name": "HOLOGRAM",
+     "definition": "hologram shader is applied whenever the control function from it's object is non-zero"
+    },
+    {
+     "type": "tag_reference",
+     "name": "hologram shader",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "string_id",
+     "name": "hologram control function"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_target_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "marker name^#multiple markers become multiple spheres of the same radius",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "real",
+     "name": "size#sphere radius"
+    },
+    {
+     "type": "angle",
+     "name": "cone angle#the target is only visible when viewed within this angle of the marker's x axis"
+    },
+    {
+     "type": "custom_short_block_index",
+     "name": "damage section#the target is associated with this damage section",
+     "index_target": {"path": "new damage info[0]/damage sections"}
+    },
+    {
+     "type": "short_block_index",
+     "name": "variant#the target will only appear with this variant",
+     "definition": "model_variant_block"
+    },
+    {
+     "type": "real_fraction",
+     "name": "targeting relevance#higher relevances turn into stronger magnetisms"
+    },
+    {
+     "type": "struct",
+     "name": "lock-on data",
+     "definition": "model_target_lock_on_data_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "model_target_lock_on_data_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "lock-on fields",
+     "definition": ""
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_6"
+    },
+    {
+     "type": "real",
+     "name": "lock on distance"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MTLO"
+  },
+  "render-only node flags_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "render-only section flags_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_scenario_load_parameters_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "SCENARIO LOAD PARAMETERS",
+     "definition": "strip-variant <variant-name>\nstrips a given variant out of the model tag\nstrip-dialogue\nstrips all the dialogue for this model i.e. cinematic only"
+    },
+    {
+     "type": "tag_reference",
+     "name": "scenario^",
+     "definition": {
+      "flags": 2,
+      "allowed": [
+       "scnr"
+      ]
+     }
+    },
+    {
+     "type": "data",
+     "name": "parameters",
+     "definition": "parameters_text_definition"
+    },
+    {
+     "type": "pad",
+     "name": "8*sizeof(long)",
+     "definition": 32
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {
+  "render-only node flags_array": {
+   "count": 32,
+   "struct": "render-only node flags_struct"
+  },
+  "render-only section flags_array": {
+   "count": 32,
+   "struct": "render-only section flags_struct"
+  }
+ },
+ "enums_flags": {
+  "shadow fade distance": {
+   "options": [
+    "fade at super high detail level",
+    "fade at high detail level",
+    "fade at medium detail level",
+    "fade at low detail level",
+    "fade at super low detail level",
+    "fade never"
+   ]
+  },
+  "flags": {
+   "options": [
+    "copy states to all permutations"
+   ]
+  },
+  "state": {
+   "options": [
+    "default",
+    "minor damage",
+    "medium damage",
+    "major damage",
+    "destroyed",
+    "blurred (DEPRECIATED)",
+    "very blurred (DEPRECIATED)",
+    "shield active (DEPRECIATED)",
+    "shield inactive (DEPRECIATED)"
+   ]
+  },
+  "property flags": {
+   "options": [
+    "blurred",
+    "hella blurred",
+    "shielded"
+   ]
+  },
+  "state_2": {
+   "options": [
+    "default",
+    "minor damage",
+    "medium damage",
+    "major damage",
+    "destroyed"
+   ]
+  },
+  "sort order": {
+   "options": [
+    "no sorting",
+    "-5 (closest)",
+    "-4",
+    "-3",
+    "-2",
+    "-1",
+    "0 (same as model)",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5 (farthest)"
+   ]
+  },
+  "material type": {
+   "options": [
+    "dirt",
+    "sand",
+    "stone",
+    "snow",
+    "wood",
+    "metal (hollow)",
+    "metal (thin)",
+    "metal (thick)",
+    "rubber",
+    "glass",
+    "force field",
+    "grunt",
+    "hunter armor",
+    "hunter skin",
+    "elite",
+    "jackal",
+    "jackal energy shield",
+    "engineer skin",
+    "engineer force field",
+    "flood combat form",
+    "flood carrier form",
+    "cyborg armor",
+    "cyborg energy shield",
+    "human armor",
+    "human skin",
+    "sentinel",
+    "monitor",
+    "plastic",
+    "water",
+    "leaves",
+    "elite energy shield",
+    "ice",
+    "hunter shield"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "takes shield damage for children",
+    "takes body damage for children",
+    "always shields friendly damage",
+    "passes area damage to children",
+    "parent never takes body damage for us",
+    "only damaged by explosives",
+    "parent never takes shield damage for us",
+    "cannot die from damage",
+    "passes attached damage to riders"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "absorbs body damage",
+    "takes full dmg when object dies",
+    "cannot die with riders",
+    "takes full dmg when obj dstryd",
+    "restored on ressurection",
+    "unused",
+    "unused",
+    "heatshottable",
+    "ignores shields"
+   ]
+  },
+  "response type": {
+   "options": [
+    "receives all damage",
+    "receives area effect damage",
+    "receives local damage"
+   ]
+  },
+  "constraint damage type": {
+   "options": [
+    "none",
+    "destroy one of group",
+    "destroy entire group",
+    "loosen one of group",
+    "loosen entire group"
+   ]
+  },
+  "flags_4": {
+   "options": [
+    "kills object",
+    "inhibits melee attack",
+    "inhibits weapon attack",
+    "inhibits walking",
+    "forces drop weapon",
+    "kills weapon primary trigger",
+    "kills weapon secondary trigger",
+    "destroys object",
+    "damages weapon primary trigger",
+    "damages weapon secondary trigger",
+    "light damage left turn",
+    "major damage left turn",
+    "light damage right turn",
+    "major damage right turn",
+    "light damage engine",
+    "major damage engine",
+    "kills object (no player solo)",
+    "causes detonation",
+    "destroy all group constraints",
+    "kills variant objects",
+    "force unattached effects",
+    "fires under threshold",
+    "triggers special death",
+    "only on special death",
+    "only NOT on special death",
+    "forces object to loose vitality"
+   ]
+  },
+  "collision damage reporting type": {
+   "options": [
+    "teh guardians!!1!!1!",
+    "falling damage",
+    "generic collision damage",
+    "generic melee damage",
+    "generic explosion",
+    "magnum pistol",
+    "plasma pistol",
+    "needler",
+    "smg",
+    "plasma rifle",
+    "battle rifle",
+    "carbine",
+    "shotgun",
+    "sniper rifle",
+    "beam rifle",
+    "rocket launcher",
+    "flak cannon",
+    "brute shot",
+    "disintegrator",
+    "brute plasma rifle",
+    "energy sword",
+    "frag grenade",
+    "plasma grenade",
+    "flag melee damage",
+    "bomb melee damage",
+    "bomb explosion damage",
+    "ball melee damage",
+    "human turret",
+    "plasma turret",
+    "banshee",
+    "ghost",
+    "mongoose",
+    "scorpion",
+    "spectre driver",
+    "spectre gunner",
+    "warthog driver",
+    "warthog gunner",
+    "wraith",
+    "tank",
+    "sentinel beam",
+    "sentinel rpg",
+    "teleporter",
+    "warthog gunner gauss",
+    "warthog gunner rocket"
+   ]
+  },
+  "flags_5": {
+   "options": [
+    "cannot be chosen randomly"
+   ]
+  },
+  "type": {
+   "options": [
+    "not set",
+    "user defined",
+    "auto generated"
+   ]
+  },
+  "flags_6": {
+   "options": [
+    "locked by human tracking",
+    "locked by plasma tracking",
+    "headshot",
+    "vulnerable",
+    "alwas locked by plasma tracking"
+   ]
+  },
+  "flags_7": {
+   "options": [
+    "active camo always on",
+    "active camo always merge",
+    "active camo never merge"
+   ]
+  },
+  "runtime flags": {
+   "options": [
+    "contains run-time nodes"
+   ]
+  }
+ },
+ "datas": {
+  "parameters_text_definition": {
+   "flags": 6,
+   "alignment_bits": 0,
+   "max_size": 65535,
+   "max_size_string": "UNSIGNED_SHORT_MAX"
+  }
+ },
+ "struct_versions": {
+  "model_variant_state_block_struct": {
+   "0": "model_variant_state_block_struct__v0",
+   "1": "model_variant_state_block_struct"
+  },
+  "instantaneous_response_damage_effect_struct_2": {
+   "0": "instantaneous_response_damage_effect_struct__v0",
+   "1": "instantaneous_response_damage_effect_struct_2"
+  },
+  "instantaneous_response_damage_effect_marker_struct_2": {
+   "0": "instantaneous_response_damage_effect_marker_struct__v0",
+   "1": "instantaneous_response_damage_effect_marker_struct_2"
+  },
+  "global_damage_info_block_struct": {
+   "0": "global_damage_info_block_struct__v0",
+   "1": "global_damage_info_block_struct"
+  },
+  "model_block_struct": {
+   "0": "model_block_struct__v0",
+   "1": "model_block_struct"
+  }
+ }
+}

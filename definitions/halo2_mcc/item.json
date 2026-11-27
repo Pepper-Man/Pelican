@@ -1,0 +1,217 @@
+{
+ "name": "item",
+ "tag": "item",
+ "version": 2,
+ "flags": 9,
+ "parent_tag": "obje",
+ "block": "item_block",
+ "blocks": {
+  "predicted_bitmaps_block": {
+   "max_count": 8,
+   "struct": "predicted_bitmaps_block_struct",
+   "max_count_string": "8"
+  },
+  "item_block": {
+   "max_count": 1,
+   "struct": "item_block_struct",
+   "max_count_string": "1",
+   "display_name": "item"
+  }
+ },
+ "structs": {
+  "item_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 412,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "object",
+     "definition": "object_block_struct"
+    },
+    {
+     "type": "explanation",
+     "name": "$$$ ITEM $$$",
+     "definition": ""
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "short_integer",
+     "name": "OLD message index"
+    },
+    {
+     "type": "short_integer",
+     "name": "sort order"
+    },
+    {
+     "type": "real",
+     "name": "multiplayer on-ground scale"
+    },
+    {
+     "type": "real",
+     "name": "campaign on-ground scale"
+    },
+    {
+     "type": "explanation",
+     "name": "NEW hud messages",
+     "definition": "everything you need to display stuff"
+    },
+    {
+     "type": "string_id",
+     "name": "pickup message",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "string_id",
+     "name": "swap message",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "string_id",
+     "name": "pickup or dual msg",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "string_id",
+     "name": "swap or dual msg",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "string_id",
+     "name": "dual-only msg",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "string_id",
+     "name": "picked up msg",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "string_id",
+     "name": "singluar quantity msg",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "string_id",
+     "name": "plural quantity msg",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "string_id",
+     "name": "switch-to msg",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "string_id",
+     "name": "switch-to from ai msg",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 148
+    },
+    {
+     "type": "tag_reference",
+     "name": "UNUSED*",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "foot"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "collision sound",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "predicted bitmaps",
+     "definition": "predicted_bitmaps_block"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 92
+    },
+    {
+     "type": "tag_reference",
+     "name": "detonation damage effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "real_bounds",
+     "name": "detonation delay:seconds"
+    },
+    {
+     "type": "tag_reference",
+     "name": "detonating effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "detonation effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "predicted_bitmaps_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "bitmap^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "flags_3": {
+   "options": [
+    "always maintains z up",
+    "destroyed by explosions",
+    "unaffected by gravity"
+   ]
+  }
+ }
+}

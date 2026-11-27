@@ -1,0 +1,1074 @@
+{
+ "name": "new_hud_definition",
+ "tag": "nhdt",
+ "version": 1,
+ "flags": 8,
+ "block": "new_hud_definition_block",
+ "blocks": {
+  "real_block": {
+   "max_count": 64,
+   "struct": "real_block_struct",
+   "max_count_string": "64"
+  },
+  "byte_block": {
+   "max_count": 1024,
+   "struct": "byte_block_struct",
+   "max_count_string": "k_kilo"
+  },
+  "hud_widget_effect_block": {
+   "max_count": 1,
+   "struct": "hud_widget_effect_block_struct",
+   "max_count_string": "1"
+  },
+  "hud_bitmap_widgets": {
+   "max_count": 256,
+   "struct": "hud_bitmap_widgets_struct",
+   "max_count_string": "k_maximum_hud_bitmap_widgets_per_tag",
+   "element_label_callback": "halo2_mcc_tool.exe 0x909223",
+   "element_label": "decorator_classes"
+  },
+  "hud_text_widgets": {
+   "max_count": 256,
+   "struct": "hud_text_widgets_struct",
+   "max_count_string": "k_maximum_hud_text_widgets_per_tag",
+   "element_label_callback": "halo2_mcc_tool.exe 0x909253",
+   "element_label": "decorator_classes"
+  },
+  "hud_screen_effect_widgets": {
+   "max_count": 4,
+   "struct": "hud_screen_effect_widgets_struct",
+   "max_count_string": "k_maximum_hud_screen_effect_widgets_per_tag",
+   "element_label_callback": "halo2_mcc_tool.exe 0x909283",
+   "element_label": "decorator_classes"
+  },
+  "new_hud_definition_block": {
+   "max_count": 1,
+   "struct": "new_hud_definition_block_struct",
+   "max_count_string": "1",
+   "display_name": "new_hud_definition"
+  }
+ },
+ "structs": {
+  "new_hud_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 60,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "DO NOT USE",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "nhdt"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "bitmap widgets",
+     "definition": "hud_bitmap_widgets"
+    },
+    {
+     "type": "block",
+     "name": "text widgets",
+     "definition": "hud_text_widgets"
+    },
+    {
+     "type": "struct",
+     "name": "dashlight data",
+     "definition": "new_hud_dashlight_data_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "screen effect widgets",
+     "definition": "hud_screen_effect_widgets"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "hud_bitmap_widgets_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 120,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "hud_widget_inputs_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "hud_widget_state_definition_struct_2"
+    },
+    {
+     "type": "short_enum",
+     "name": "anchor",
+     "definition": "anchor"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "tag_reference",
+     "name": "bitmap",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "shader",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "char_integer",
+     "name": "fullscreen sequence index"
+    },
+    {
+     "type": "char_integer",
+     "name": "halfscreen sequence index"
+    },
+    {
+     "type": "char_integer",
+     "name": "quarterscreen sequence index"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(byte)",
+     "definition": 1
+    },
+    {
+     "type": "point_2d",
+     "name": "fullscreen offset"
+    },
+    {
+     "type": "point_2d",
+     "name": "halfscreen offset"
+    },
+    {
+     "type": "point_2d",
+     "name": "quarterscreen offset"
+    },
+    {
+     "type": "real_point_2d",
+     "name": "fullscreen registration point"
+    },
+    {
+     "type": "real_point_2d",
+     "name": "halfscreen registration point"
+    },
+    {
+     "type": "real_point_2d",
+     "name": "quarterscreen registration point"
+    },
+    {
+     "type": "block",
+     "name": "effect",
+     "definition": "hud_widget_effect_block"
+    },
+    {
+     "type": "short_enum",
+     "name": "special hud type",
+     "definition": "special hud type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "hud_widget_inputs_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "hwis"
+  },
+  "hud_widget_inputs_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "widget inputs",
+     "definition": ""
+    },
+    {
+     "type": "char_enum",
+     "name": "input 1",
+     "definition": "input 1"
+    },
+    {
+     "type": "char_enum",
+     "name": "input 2",
+     "definition": "input 1"
+    },
+    {
+     "type": "char_enum",
+     "name": "input 3",
+     "definition": "input 1"
+    },
+    {
+     "type": "char_enum",
+     "name": "input 4",
+     "definition": "input 1"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "hwis"
+  },
+  "hud_widget_state_definition_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "widget state",
+     "definition": "this section is split up into YES and NO flags.\na widget will draw if any of it's YES flags are true,\nbut it will NOT draw if any of it's NO flags are true.\n"
+    },
+    {
+     "type": "word_flags",
+     "name": "[Y] unit flags",
+     "definition": "[Y] unit flags"
+    },
+    {
+     "type": "word_flags",
+     "name": "[Y] extra flags",
+     "definition": "[Y] extra flags"
+    },
+    {
+     "type": "word_flags",
+     "name": "[Y] weapon flags",
+     "definition": "[Y] weapon flags"
+    },
+    {
+     "type": "word_flags",
+     "name": "[Y] game engine state flags",
+     "definition": "[Y] game engine state flags"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "word_flags",
+     "name": "[N] unit flags",
+     "definition": "[Y] unit flags"
+    },
+    {
+     "type": "word_flags",
+     "name": "[N] extra flags",
+     "definition": "[Y] extra flags"
+    },
+    {
+     "type": "word_flags",
+     "name": "[N] weapon flags",
+     "definition": "[Y] weapon flags"
+    },
+    {
+     "type": "word_flags",
+     "name": "[N] game engine state flags",
+     "definition": "[Y] game engine state flags"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "char_integer",
+     "name": "age cutoff"
+    },
+    {
+     "type": "char_integer",
+     "name": "clip cutoff"
+    },
+    {
+     "type": "char_integer",
+     "name": "total cutoff"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(byte)",
+     "definition": 1
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "hwsd"
+  },
+  "hud_widget_effect_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 124,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "WIDGET EFFECTS",
+     "definition": "allow the scaling, rotation, and offsetting of widgets"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "explanation",
+     "name": "horizontal and vertical scale",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": "your mom",
+     "definition": "hud_widget_effect_function_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "your mom",
+     "definition": "hud_widget_effect_function_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "theta",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": "your mom",
+     "definition": "hud_widget_effect_function_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "horizontal and vertical offset",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": "your mom",
+     "definition": "hud_widget_effect_function_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "your mom",
+     "definition": "hud_widget_effect_function_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "hud_widget_effect_function_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "input name"
+    },
+    {
+     "type": "string_id",
+     "name": "range name"
+    },
+    {
+     "type": "real",
+     "name": "time period in seconds"
+    },
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "scalar_function_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "hwef"
+  },
+  "scalar_function_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "function",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "SCFN"
+  },
+  "mapping_function__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function Type"
+    },
+    {
+     "type": "byte_flags",
+     "name": "Flags",
+     "definition": "Flags"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 1"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 0"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 1"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 3"
+    },
+    {
+     "type": "block",
+     "name": "Values",
+     "definition": "real_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "real_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "block",
+     "name": "data",
+     "definition": "byte_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "byte_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "hud_text_widgets_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 96,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "hud_widget_inputs_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "hud_widget_state_definition_struct_2"
+    },
+    {
+     "type": "short_enum",
+     "name": "anchor",
+     "definition": "anchor"
+    },
+    {
+     "type": "explanation",
+     "name": "FLAGS",
+     "definition": "string is a number: treats the inputted string id as a function name, not a string name\n\nforce 2-digit number: when used in combination with above, forces output to be a 2-digit numberwith leading zeros if necessary\n\nforce 3-digit number: same as above, but with 3 digits instead of 2\n\n"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "tag_reference",
+     "name": "shader",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "string_id",
+     "name": "string"
+    },
+    {
+     "type": "short_enum",
+     "name": "justification",
+     "definition": "justification"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "char_enum",
+     "name": "fullscreen font index",
+     "definition": "fullscreen font index"
+    },
+    {
+     "type": "char_enum",
+     "name": "halfscreen font index",
+     "definition": "fullscreen font index"
+    },
+    {
+     "type": "char_enum",
+     "name": "quarterscreen font index",
+     "definition": "fullscreen font index"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(byte)",
+     "definition": 1
+    },
+    {
+     "type": "real",
+     "name": "fullscreen scale"
+    },
+    {
+     "type": "real",
+     "name": "halfscreen scale"
+    },
+    {
+     "type": "real",
+     "name": "quarterscreen scale"
+    },
+    {
+     "type": "point_2d",
+     "name": "fullscreen offset"
+    },
+    {
+     "type": "point_2d",
+     "name": "halfscreen offset"
+    },
+    {
+     "type": "point_2d",
+     "name": "quarterscreen offset"
+    },
+    {
+     "type": "block",
+     "name": "effect",
+     "definition": "hud_widget_effect_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "new_hud_dashlight_data_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "dashlight data",
+     "definition": "only relevant to new hud tags for weapons"
+    },
+    {
+     "type": "short_integer",
+     "name": "low clip cutoff#the cutoff for showing the reload dashlight"
+    },
+    {
+     "type": "short_integer",
+     "name": "low ammo cutoff#the cutoff for showing the low ammo dashlight"
+    },
+    {
+     "type": "real",
+     "name": "age cutoff#the age cutoff for showing the low battery dashlight"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "nhd2"
+  },
+  "hud_screen_effect_widgets_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 112,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "hud_widget_inputs_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "hud_widget_state_definition_struct_2"
+    },
+    {
+     "type": "short_enum",
+     "name": "anchor",
+     "definition": "anchor"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "tag_reference",
+     "name": "bitmap",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "fullscreen screen effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "egor"
+      ]
+     }
+    },
+    {
+     "type": "struct",
+     "name": "waa",
+     "definition": "screen_effect_bonus_struct_2"
+    },
+    {
+     "type": "char_integer",
+     "name": "fullscreen sequence index"
+    },
+    {
+     "type": "char_integer",
+     "name": "halfscreen sequence index"
+    },
+    {
+     "type": "char_integer",
+     "name": "quarterscreen sequence index"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(byte)",
+     "definition": 1
+    },
+    {
+     "type": "point_2d",
+     "name": "fullscreen offset"
+    },
+    {
+     "type": "point_2d",
+     "name": "halfscreen offset"
+    },
+    {
+     "type": "point_2d",
+     "name": "quarterscreen offset"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "screen_effect_bonus_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "sebs"
+  },
+  "screen_effect_bonus_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "halfscreen screen effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "egor"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "quarterscreen screen effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "egor"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "sebs"
+  }
+ },
+ "enums_flags": {
+  "input 1": {
+   "options": [
+    "BASIC zero",
+    "BASIC one",
+    "BASIC time",
+    "BASIC global hud fade",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "UNIT shield",
+    "UNIT body",
+    "UNIT autoaimed",
+    "UNIT has no grenades",
+    "UNIT frag gren cnt",
+    "UNIT plasma gren cnt",
+    "UNIT time on dpl shld",
+    "UNIT zoom fraction",
+    "UNIT camo value",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "PARENT shield",
+    "PARENT body",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "WEAPON clip ammo",
+    "WEAPON heat",
+    "WEAPON battery",
+    "WEAPON total_ammo",
+    "WEAPON barrel spin",
+    "WEAPON overheated",
+    "WEAPON clip ammo fraction",
+    "WEAPON time on overheat",
+    "WEAPON battery fraction",
+    "WEAPON locking fraction",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "user score fraction",
+    "other user score fraction",
+    "user winning",
+    "bomb arming amount",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "..."
+   ]
+  },
+  "[Y] unit flags": {
+   "options": [
+    "default",
+    "grenade type is NONE",
+    "grenade type is frag",
+    "grenade type is plasma",
+    "unit is single wielding",
+    "unit is dual wielding",
+    "unit is unzoomed",
+    "unit is zoomed (level 1)",
+    "unit is zoomed (level 2)",
+    "grenades disabled",
+    "binoculars enabled",
+    "motion sensor enabled",
+    "shield enabled",
+    "dervish"
+   ]
+  },
+  "[Y] extra flags": {
+   "options": [
+    "autoaim-friendly",
+    "autoaim-plasma",
+    "autoaim-headshot",
+    "autoaim-vulnerable",
+    "autoaim-invincible"
+   ]
+  },
+  "[Y] weapon flags": {
+   "options": [
+    "primary weapon",
+    "secondary weapon",
+    "backpack weapon",
+    "age below cutoff",
+    "clip below cutoff",
+    "total below cutoff",
+    "overheated",
+    "out of ammo",
+    "lock target available",
+    "locking",
+    "locked"
+   ]
+  },
+  "[Y] game engine state flags": {
+   "options": [
+    "campaign solo",
+    "campaign coop",
+    "free-for-all",
+    "team game",
+    "user leading",
+    "user not leading",
+    "timed game",
+    "untimed game",
+    "other score valid",
+    "other score invalid",
+    "player is arming bomb",
+    "player talking"
+   ]
+  },
+  "anchor": {
+   "options": [
+    "health and shield",
+    "weapon hud",
+    "motion sensor",
+    "scoreboard",
+    "crosshair",
+    "lock-on target",
+    "top center",
+    "bottom center",
+    "left center",
+    "right center"
+   ]
+  },
+  "flags": {
+   "options": [
+    "flip horizontally",
+    "flip vertically",
+    "(scope) mirror horizontally",
+    "(scope) mirror vertically",
+    "(scope) stretch"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "apply scale",
+    "apply theta",
+    "apply offset"
+   ]
+  },
+  "Flags": {
+   "options": [
+    "Range",
+    "Unused 0",
+    "Unused 1",
+    "Unused 2",
+    "Color Bit 0",
+    "Color Bit 1",
+    "Color Bit 2",
+    "Color Bit 3"
+   ]
+  },
+  "special hud type": {
+   "options": [
+    "unspecial",
+    "s.b. player emblem",
+    "s.b. other player emblem",
+    "s.b. player score meter",
+    "s.b. other player score meter",
+    "unit shield meter",
+    "motion sensor",
+    "territory meter"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "string is a number",
+    "force 2-digit number",
+    "force 3-digit number",
+    "talking player hack"
+   ]
+  },
+  "justification": {
+   "options": [
+    "left",
+    "center",
+    "right"
+   ]
+  },
+  "fullscreen font index": {
+   "options": [
+    "default",
+    "number font"
+   ]
+  },
+  "flags_4": {
+   "options": [
+    "unused"
+   ]
+  }
+ },
+ "struct_versions": {
+  "hud_widget_inputs_struct_2": {
+   "0": "hud_widget_inputs_struct__v0",
+   "1": "hud_widget_inputs_struct_2"
+  },
+  "mapping_function_2": {
+   "0": "mapping_function__v0",
+   "1": "mapping_function_2"
+  },
+  "screen_effect_bonus_struct_2": {
+   "0": "screen_effect_bonus_struct__v0",
+   "1": "screen_effect_bonus_struct_2"
+  }
+ }
+}

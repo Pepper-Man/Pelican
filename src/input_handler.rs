@@ -1,4 +1,4 @@
-use std::io;
+use std::{io, path::Path};
 use blam_tags::{TagFile, TagReadError};
 
 pub fn get_path_from_user(message: &str) -> String {
@@ -13,11 +13,11 @@ pub fn get_path_from_user(message: &str) -> String {
     }
 }
 
-pub fn validate_tag_path(tag_path: &String) -> Result<TagFile, TagReadError> {
+pub fn validate_tag_path(tag_path: &Path) -> Result<TagFile, TagReadError> {
     match TagFile::read(tag_path) {
         Ok(tag) => Ok(tag),
         Err(e) => {
-            eprintln!("Tag could not be read at '{tag_path}'! Check that the path is valid. Error: {e}");
+            eprintln!("Tag could not be read at '{}'! Check that the path is valid. Error: {e}", tag_path.display());
             Err(e)
         }
     }

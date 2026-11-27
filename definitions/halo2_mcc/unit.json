@@ -1,0 +1,1561 @@
+{
+ "name": "unit",
+ "tag": "unit",
+ "version": 3,
+ "flags": 8,
+ "parent_tag": "obje",
+ "block": "unit_block",
+ "blocks": {
+  "unit_camera_track_block": {
+   "max_count": 2,
+   "struct": "unit_camera_track_block_struct",
+   "max_count_string": "MAXIMUM_NUMBER_OF_UNIT_CAMERA_TRACKS",
+   "element_label_callback": "halo2_mcc_tool.exe 0xA60750",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0xA60750",
+    "label": [
+     "{#|map:names}"
+    ],
+    "maps": {
+     "names": {
+      "names": [
+       "loose",
+       "tight"
+      ]
+     }
+    }
+   }
+  },
+  "unit_postures_block": {
+   "max_count": 20,
+   "struct": "unit_postures_block_struct",
+   "max_count_string": "MAXIMUM_POSTURES_PER_UNIT"
+  },
+  "unit_hud_reference_block": {
+   "max_count": 2,
+   "struct": "unit_hud_reference_block_struct",
+   "max_count_string": "NUMBER_OF_UNIT_HUD_TYPES",
+   "element_label_callback": "halo2_mcc_tool.exe 0xA60700",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0xA60700",
+    "label": [
+     "{#|map:names}"
+    ],
+    "maps": {
+     "names": {
+      "names": [
+       "default/solo player hud",
+       "multiplayer hud"
+      ]
+     }
+    }
+   }
+  },
+  "dialogue_variant_block": {
+   "max_count": 16,
+   "struct": "dialogue_variant_block_struct",
+   "max_count_string": "MAXIMUM_DIALOGUE_VARIANTS_PER_UNIT",
+   "element_label_callback": "halo2_mcc_tool.exe 0xA60CC0",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0xA60CC0",
+    "label": [
+     {
+      "when": "1",
+      "format": "{dialogue|path}"
+     }
+    ]
+   }
+  },
+  "powered_seat_block": {
+   "max_count": 2,
+   "struct": "powered_seat_block_struct",
+   "max_count_string": "k_powered_seats_count",
+   "element_label_callback": "halo2_mcc_tool.exe 0xA60C60",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0xA60C60",
+    "label": [
+     "{#|map:names}"
+    ],
+    "maps": {
+     "names": {
+      "names": [
+       "driver",
+       "gunner"
+      ]
+     }
+    }
+   }
+  },
+  "unit_weapon_block": {
+   "max_count": 4,
+   "struct": "unit_weapon_block_struct",
+   "max_count_string": "MAXIMUM_INITIAL_WEAPONS_PER_UNIT"
+  },
+  "unit_seat_block": {
+   "max_count": 32,
+   "struct": "unit_seat_block_struct",
+   "max_count_string": "MAXIMUM_SEATS_PER_UNIT_DEFINITION"
+  },
+  "unit_block": {
+   "max_count": 1,
+   "struct": "unit_block_struct",
+   "max_count_string": "1",
+   "display_name": "unit"
+  }
+ },
+ "structs": {
+  "unit_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 652,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "object",
+     "definition": "object_block_struct"
+    },
+    {
+     "type": "explanation",
+     "name": "$$$ UNIT $$$",
+     "definition": ""
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "short_enum",
+     "name": "default team",
+     "definition": "default team"
+    },
+    {
+     "type": "short_enum",
+     "name": "constant sound volume",
+     "definition": "constant sound volume"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "tag_reference",
+     "name": "integrated light toggle",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "angle",
+     "name": "camera field of view:degrees"
+    },
+    {
+     "type": "real",
+     "name": "camera stiffness"
+    },
+    {
+     "type": "struct",
+     "name": "unit camera",
+     "definition": "unit_camera_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "acceleration",
+     "definition": "unit_seat_acceleration_struct_2"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "soft ping threshold:[0,1]"
+    },
+    {
+     "type": "real",
+     "name": "soft ping interrupt time:seconds"
+    },
+    {
+     "type": "real",
+     "name": "hard ping threshold:[0,1]"
+    },
+    {
+     "type": "real",
+     "name": "hard ping interrupt time:seconds"
+    },
+    {
+     "type": "real",
+     "name": "hard death threshold:[0,1]"
+    },
+    {
+     "type": "real",
+     "name": "feign death threshold:[0,1]"
+    },
+    {
+     "type": "real",
+     "name": "feign death time:seconds"
+    },
+    {
+     "type": "real",
+     "name": "distance of evade anim:world units#this must be set to tell the AI how far it should expect our evade animation to move us"
+    },
+    {
+     "type": "real",
+     "name": "distance of dive anim:world units#this must be set to tell the AI how far it should expect our dive animation to move us"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "stunned movement threshold:[0,1]#if we take this much damage in a short space of time we will play our 'stunned movement' animations"
+    },
+    {
+     "type": "real",
+     "name": "feign death chance:[0,1]"
+    },
+    {
+     "type": "real",
+     "name": "feign repeat chance:[0,1]"
+    },
+    {
+     "type": "tag_reference",
+     "name": "spawned turret character#automatically created character when this unit is driven",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "char"
+      ]
+     }
+    },
+    {
+     "type": "short_bounds",
+     "name": "spawned actor count#number of actors which we spawn"
+    },
+    {
+     "type": "real",
+     "name": "spawned velocity#velocity at which we throw spawned actors"
+    },
+    {
+     "type": "angle",
+     "name": "aiming velocity maximum:degrees per second"
+    },
+    {
+     "type": "angle",
+     "name": "aiming acceleration maximum:degrees per second squared"
+    },
+    {
+     "type": "real_fraction",
+     "name": "casual aiming modifier:[0,1]"
+    },
+    {
+     "type": "angle",
+     "name": "looking velocity maximum:degrees per second"
+    },
+    {
+     "type": "angle",
+     "name": "looking acceleration maximum:degrees per second squared"
+    },
+    {
+     "type": "string_id",
+     "name": "right_hand_node#where the primary weapon is attached"
+    },
+    {
+     "type": "string_id",
+     "name": "left_hand_node#where the seconday weapon is attached (for dual-pistol modes)"
+    },
+    {
+     "type": "struct",
+     "name": "more damn nodes",
+     "definition": "unit_additional_node_names_struct_2"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "tag_reference",
+     "name": "melee damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "struct",
+     "name": "your momma",
+     "definition": "unit_boarding_melee_struct_2"
+    },
+    {
+     "type": "short_enum",
+     "name": "motion sensor blip size",
+     "definition": "motion sensor blip size"
+    },
+    {
+     "type": "struct",
+     "name": "campaign metagame bucket",
+     "definition": "campaign_metagame_bucket_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "postures",
+     "definition": "unit_postures_block"
+    },
+    {
+     "type": "block",
+     "name": "NEW HUD INTERFACES",
+     "definition": "unit_hud_reference_block"
+    },
+    {
+     "type": "block",
+     "name": "dialogue variants",
+     "definition": "dialogue_variant_block"
+    },
+    {
+     "type": "real",
+     "name": "grenade velocity:world units per second"
+    },
+    {
+     "type": "short_enum",
+     "name": "grenade type",
+     "definition": "grenade type"
+    },
+    {
+     "type": "short_integer",
+     "name": "grenade count"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "block",
+     "name": "powered seats",
+     "definition": "powered_seat_block"
+    },
+    {
+     "type": "block",
+     "name": "weapons",
+     "definition": "unit_weapon_block"
+    },
+    {
+     "type": "block",
+     "name": "seats",
+     "definition": "unit_seat_block"
+    },
+    {
+     "type": "explanation",
+     "name": "Boost",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": "boost",
+     "definition": "unit_boost_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "Lipsync",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": "lipsync",
+     "definition": "unit_lipsync_scales_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_camera_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "old_string_id",
+     "name": "camera marker name",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "old_string_id",
+     "name": "camera submerged marker name"
+    },
+    {
+     "type": "angle",
+     "name": "pitch auto-level"
+    },
+    {
+     "type": "angle_bounds",
+     "name": "pitch range"
+    },
+    {
+     "type": "block",
+     "name": "camera tracks",
+     "definition": "unit_camera_track_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "uncs"
+  },
+  "unit_camera_track_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "track",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "trak"
+      ]
+     }
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_seat_acceleration_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "real_vector_3d",
+     "name": "acceleration range:world units per second squared"
+    },
+    {
+     "type": "real",
+     "name": "accel action scale:actions fail [0,1+]"
+    },
+    {
+     "type": "real",
+     "name": "accel attach scale:detach unit [0,1+]"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "usas"
+  },
+  "unit_additional_node_names_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "uHnd"
+  },
+  "unit_additional_node_names_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "preferred_gun_node#if found, use this gun marker"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "uHnd"
+  },
+  "unit_boarding_melee_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "ubms"
+  },
+  "unit_boarding_melee_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "boarding melee damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "boarding melee response",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "landing melee damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "flurry melee damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "obstacle smash damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "ubms"
+  },
+  "campaign_metagame_bucket_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 2,
+   "fields": [
+    {
+     "type": "char_enum",
+     "name": "type",
+     "definition": "type_2"
+    },
+    {
+     "type": "char_enum",
+     "name": "class",
+     "definition": "class"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "cmtb"
+  },
+  "unit_postures_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "pill offset"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_hud_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "tag_reference",
+     "name": "new unit hud interface",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "nhdt"
+      ]
+     }
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "dialogue_variant_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "variant number#variant number to use this dialogue with (must match the suffix in the permutations on the unit's model)"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "tag_reference",
+     "name": "dialogue",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "udlg"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "powered_seat_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "driver powerup time:seconds"
+    },
+    {
+     "type": "real",
+     "name": "driver powerdown time:seconds"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 56
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_weapon_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "weapon^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "weap"
+      ]
+     }
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 20
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_seat_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 172,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "old_string_id",
+     "name": "label"
+    },
+    {
+     "type": "old_string_id",
+     "name": "marker name^"
+    },
+    {
+     "type": "pad",
+     "name": "8*sizeof(long)",
+     "definition": 32
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "acceleration scale"
+    },
+    {
+     "type": "real",
+     "name": "AI scariness"
+    },
+    {
+     "type": "short_enum",
+     "name": "ai seat type",
+     "definition": "ai seat type"
+    },
+    {
+     "type": "short_block_index",
+     "name": "boarding seat",
+     "definition": "unit_seat_block"
+    },
+    {
+     "type": "real_fraction",
+     "name": "listener interpolation factor#how far to interpolate listener position from camera to occupant's head"
+    },
+    {
+     "type": "real",
+     "name": "yaw rate:degrees per second"
+    },
+    {
+     "type": "real",
+     "name": "pitch rate:degrees per second"
+    },
+    {
+     "type": "struct",
+     "name": "unit camera",
+     "definition": "unit_camera_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "unit hud interface",
+     "definition": "unit_hud_reference_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "short_integer",
+     "name": "hud text message index"
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "angle",
+     "name": "yaw minimum"
+    },
+    {
+     "type": "angle",
+     "name": "yaw maximum"
+    },
+    {
+     "type": "tag_reference",
+     "name": "built-in gunner",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "char"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": "5*sizeof(long)",
+     "definition": 20
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_seat_block_struct__v1": {
+   "guid": "00000000000000000000000000000000",
+   "size": 188,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "old_string_id",
+     "name": "label"
+    },
+    {
+     "type": "old_string_id",
+     "name": "marker name^"
+    },
+    {
+     "type": "pad",
+     "name": "8*sizeof(long)",
+     "definition": 32
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "acceleration scale"
+    },
+    {
+     "type": "real",
+     "name": "AI scariness"
+    },
+    {
+     "type": "short_enum",
+     "name": "ai seat type",
+     "definition": "ai seat type"
+    },
+    {
+     "type": "short_block_index",
+     "name": "boarding seat",
+     "definition": "unit_seat_block"
+    },
+    {
+     "type": "real_fraction",
+     "name": "listener interpolation factor#how far to interpolate listener position from camera to occupant's head"
+    },
+    {
+     "type": "real_bounds",
+     "name": "yaw rate bounds:degrees per second"
+    },
+    {
+     "type": "real_bounds",
+     "name": "pitch rate bounds:degrees per second"
+    },
+    {
+     "type": "real",
+     "name": "max speed reference"
+    },
+    {
+     "type": "real",
+     "name": "speed exponent"
+    },
+    {
+     "type": "struct",
+     "name": "unit camera",
+     "definition": "unit_camera_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "unit hud interface",
+     "definition": "unit_hud_reference_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "short_integer",
+     "name": "hud text message index"
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "angle",
+     "name": "yaw minimum"
+    },
+    {
+     "type": "angle",
+     "name": "yaw maximum"
+    },
+    {
+     "type": "tag_reference",
+     "name": "built-in gunner",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "char"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": "5*sizeof(long)",
+     "definition": 20
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_seat_block_struct__v2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 240,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "old_string_id",
+     "name": "label^"
+    },
+    {
+     "type": "old_string_id",
+     "name": "marker name"
+    },
+    {
+     "type": "string_id",
+     "name": "entry marker(s) name"
+    },
+    {
+     "type": "string_id",
+     "name": "boarding grenade marker"
+    },
+    {
+     "type": "pad",
+     "name": "5*sizeof(long)",
+     "definition": 20
+    },
+    {
+     "type": "real",
+     "name": "turnover time:seconds#how much time it takes to evict a rider from a flipped vehicle"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "acceleration scale"
+    },
+    {
+     "type": "real",
+     "name": "AI scariness"
+    },
+    {
+     "type": "short_enum",
+     "name": "ai seat type",
+     "definition": "ai seat type"
+    },
+    {
+     "type": "short_block_index",
+     "name": "boarding seat",
+     "definition": "unit_seat_block"
+    },
+    {
+     "type": "real_fraction",
+     "name": "listener interpolation factor#how far to interpolate listener position from camera to occupant's head"
+    },
+    {
+     "type": "explanation",
+     "name": "speed dependant turn rates",
+     "definition": "when the unit velocity is 0, the yaw/pitch rates are the left values\nat [max speed reference], the yaw/pitch rates are the right values.\nthe max speed reference is what the code uses to generate a clamped speed from 0..1\nthe exponent controls how midrange speeds are interpreted."
+    },
+    {
+     "type": "real_bounds",
+     "name": "yaw rate bounds:degrees per second"
+    },
+    {
+     "type": "real_bounds",
+     "name": "pitch rate bounds:degrees per second"
+    },
+    {
+     "type": "real",
+     "name": "min speed reference"
+    },
+    {
+     "type": "real",
+     "name": "max speed reference"
+    },
+    {
+     "type": "real",
+     "name": "speed exponent"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)*3",
+     "definition": 12
+    },
+    {
+     "type": "explanation",
+     "name": "camera fields",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": "unit camera",
+     "definition": "unit_camera_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "unit hud interface",
+     "definition": "unit_hud_reference_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "short_integer",
+     "name": "hud text message index"
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "angle",
+     "name": "yaw minimum"
+    },
+    {
+     "type": "angle",
+     "name": "yaw maximum"
+    },
+    {
+     "type": "tag_reference",
+     "name": "built-in gunner",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "char"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": "5*sizeof(long)",
+     "definition": 20
+    },
+    {
+     "type": "explanation",
+     "name": "entry fields",
+     "definition": "note: the entry radius shouldn't exceed 3 world units, \nas that is as far as the player will search for a vehicle\nto enter."
+    },
+    {
+     "type": "real",
+     "name": "entry radius#how close to the entry marker a unit must be"
+    },
+    {
+     "type": "angle",
+     "name": "entry marker cone angle#angle from marker forward the unit must be"
+    },
+    {
+     "type": "angle",
+     "name": "entry marker facing angle#angle from unit facing the marker must be"
+    },
+    {
+     "type": "real",
+     "name": "maximum relative velocity"
+    },
+    {
+     "type": "pad",
+     "name": "5*sizeof(long)",
+     "definition": 20
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_seat_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 192,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "old_string_id",
+     "name": "label^"
+    },
+    {
+     "type": "old_string_id",
+     "name": "marker name",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "string_id",
+     "name": "entry marker(s) name",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "string_id",
+     "name": "boarding grenade marker",
+     "string_editor": "marker_names"
+    },
+    {
+     "type": "string_id",
+     "name": "boarding grenade string",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "string_id",
+     "name": "boarding melee string",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "real_fraction",
+     "name": "ping scale#nathan is too lazy to make pings for each seat."
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "real",
+     "name": "turnover time:seconds#how much time it takes to evict a rider from a flipped vehicle"
+    },
+    {
+     "type": "struct",
+     "name": "acceleration",
+     "definition": "unit_seat_acceleration_struct_2"
+    },
+    {
+     "type": "real",
+     "name": "AI scariness"
+    },
+    {
+     "type": "short_enum",
+     "name": "ai seat type",
+     "definition": "ai seat type"
+    },
+    {
+     "type": "short_block_index",
+     "name": "boarding seat",
+     "definition": "unit_seat_block"
+    },
+    {
+     "type": "real_fraction",
+     "name": "listener interpolation factor#how far to interpolate listener position from camera to occupant's head"
+    },
+    {
+     "type": "explanation",
+     "name": "speed dependant turn rates",
+     "definition": "when the unit velocity is 0, the yaw/pitch rates are the left values\nat [max speed reference], the yaw/pitch rates are the right values.\nthe max speed reference is what the code uses to generate a clamped speed from 0..1\nthe exponent controls how midrange speeds are interpreted."
+    },
+    {
+     "type": "real_bounds",
+     "name": "yaw rate bounds:degrees per second"
+    },
+    {
+     "type": "real_bounds",
+     "name": "pitch rate bounds:degrees per second"
+    },
+    {
+     "type": "real",
+     "name": "min speed reference"
+    },
+    {
+     "type": "real",
+     "name": "max speed reference"
+    },
+    {
+     "type": "real",
+     "name": "speed exponent"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "explanation",
+     "name": "camera fields",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": "unit camera",
+     "definition": "unit_camera_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "unit hud interface",
+     "definition": "unit_hud_reference_block"
+    },
+    {
+     "type": "string_id",
+     "name": "enter seat string",
+     "string_editor": "hud_message"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "angle",
+     "name": "yaw minimum"
+    },
+    {
+     "type": "angle",
+     "name": "yaw maximum"
+    },
+    {
+     "type": "tag_reference",
+     "name": "built-in gunner",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "char"
+      ]
+     }
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 20
+    },
+    {
+     "type": "explanation",
+     "name": "entry fields",
+     "definition": "note: the entry radius shouldn't exceed 3 world units, \nas that is as far as the player will search for a vehicle\nto enter."
+    },
+    {
+     "type": "real",
+     "name": "entry radius#how close to the entry marker a unit must be"
+    },
+    {
+     "type": "angle",
+     "name": "entry marker cone angle#angle from marker forward the unit must be"
+    },
+    {
+     "type": "angle",
+     "name": "entry marker facing angle#angle from unit facing the marker must be"
+    },
+    {
+     "type": "real",
+     "name": "maximum relative velocity"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 20
+    },
+    {
+     "type": "string_id",
+     "name": "invisible seat region"
+    },
+    {
+     "type": "long_integer",
+     "name": "runtime invisible seat region index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_boost_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "real",
+     "name": "boost peak power"
+    },
+    {
+     "type": "real",
+     "name": "boost rise power"
+    },
+    {
+     "type": "real",
+     "name": "boost peak time"
+    },
+    {
+     "type": "real",
+     "name": "boost fall power"
+    },
+    {
+     "type": "real",
+     "name": "dead time"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "!@#$"
+  },
+  "unit_lipsync_scales_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "ulYc"
+  },
+  "unit_lipsync_scales_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "real_fraction",
+     "name": "attack weight"
+    },
+    {
+     "type": "real_fraction",
+     "name": "decay weight"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "ulYc"
+  }
+ },
+ "enums_flags": {
+  "flags_3": {
+   "options": [
+    "circular aiming",
+    "destroyed after dying",
+    "half-speed interpolation",
+    "fires from camera",
+    "entrance inside bounding sphere",
+    "doesn't show readied weapon",
+    "causes passenger dialogue",
+    "resists pings",
+    "melee attack is fatal",
+    "don't reface during pings",
+    "has no aiming",
+    "simple creature",
+    "impact melee attaches to unit",
+    "impact melee dies on shields",
+    "cannot open doors automatically",
+    "melee attackers cannot attach",
+    "not instantly killed by melee",
+    "unused17!",
+    "runs around flaming",
+    "inconsequential",
+    "special cinematic unit",
+    "ignored by autoaiming",
+    "shields fry infection forms",
+    "unused23!",
+    "unused24!",
+    "acts as gunner for parent",
+    "controlled by parent gunner",
+    "parent's primary weapon",
+    "unit has boost"
+   ]
+  },
+  "default team": {
+   "options": [
+    "default",
+    "player",
+    "human",
+    "covenant",
+    "flood",
+    "sentinel",
+    "heretic",
+    "prophet",
+    "unused8",
+    "unused9",
+    "unused10",
+    "unused11",
+    "unused12",
+    "unused13",
+    "unused14",
+    "unused15"
+   ]
+  },
+  "constant sound volume": {
+   "options": [
+    "silent",
+    "medium",
+    "loud",
+    "shout",
+    "quiet"
+   ]
+  },
+  "motion sensor blip size": {
+   "options": [
+    "medium",
+    "small",
+    "large"
+   ]
+  },
+  "type_2": {
+   "options": [
+    "brute",
+    "grunt",
+    "jackal",
+    "skirmisher",
+    "marine",
+    "spartan",
+    "bugger",
+    "hunter",
+    "flood_infection",
+    "flood_carrier",
+    "flood_combat",
+    "flood_pure",
+    "sentinel",
+    "elite",
+    "engineer",
+    "mule",
+    "turret",
+    "mongoose",
+    "warthog",
+    "scorpion",
+    "hornet",
+    "pelican",
+    "revenant",
+    "seraph",
+    "shade",
+    "watchtower",
+    "ghost",
+    "chopper",
+    "mauler",
+    "wraith",
+    "banshee",
+    "phantom",
+    "scarab",
+    "guntower",
+    "tuning_fork",
+    "broadsword",
+    "mammoth",
+    "lich",
+    "mantis",
+    "wasp",
+    "phaeton",
+    "bishop",
+    "knight",
+    "pawn",
+    "engineer_recharge_station"
+   ]
+  },
+  "class": {
+   "options": [
+    "infantry",
+    "leader",
+    "hero",
+    "specialist",
+    "light vehicle",
+    "heavy vehicle",
+    "giant vehicle",
+    "standard vehicle"
+   ]
+  },
+  "grenade type": {
+   "options": [
+    "human fragmentation",
+    "covenant plasma"
+   ]
+  },
+  "flags_4": {
+   "options": [
+    "invisible",
+    "unused1!",
+    "driver",
+    "gunner",
+    "third person camera",
+    "allows weapons",
+    "third person on enter",
+    "first person camera slaved to gun.",
+    "unused8!",
+    "not valid without driver",
+    "allow AI noncombatants",
+    "boarding seat",
+    "ai firing disabled by max acceleration",
+    "boarding enters seat",
+    "boarding need any passenger",
+    "controls open and close",
+    "invalid for player",
+    "invalid for non-player",
+    "gunner (player only)",
+    "invisible under major damage"
+   ]
+  },
+  "ai seat type": {
+   "options": [
+    "NONE",
+    "passenger",
+    "gunner",
+    "small cargo",
+    "large cargo",
+    "driver"
+   ]
+  }
+ },
+ "struct_versions": {
+  "unit_additional_node_names_struct_2": {
+   "0": "unit_additional_node_names_struct__v0",
+   "1": "unit_additional_node_names_struct_2"
+  },
+  "unit_boarding_melee_struct_2": {
+   "0": "unit_boarding_melee_struct__v0",
+   "1": "unit_boarding_melee_struct_2"
+  },
+  "unit_seat_block_struct": {
+   "0": "unit_seat_block_struct__v0",
+   "1": "unit_seat_block_struct__v1",
+   "2": "unit_seat_block_struct__v2",
+   "3": "unit_seat_block_struct"
+  },
+  "unit_lipsync_scales_struct_2": {
+   "0": "unit_lipsync_scales_struct__v0",
+   "1": "unit_lipsync_scales_struct_2"
+  }
+ }
+}

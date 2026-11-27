@@ -1,0 +1,71 @@
+{
+ "name": "scenario_comments_resource",
+ "tag": "/**/",
+ "version": 1,
+ "flags": 56,
+ "block": "scenario_comments_resource_block",
+ "blocks": {
+  "editor_comment_block": {
+   "max_count": 65536,
+   "struct": "editor_comment_block_struct",
+   "max_count_string": "MAXIMUM_EDITOR_COMMENTS"
+  },
+  "scenario_comments_resource_block": {
+   "max_count": 1,
+   "struct": "scenario_comments_resource_block_struct",
+   "max_count_string": "1",
+   "display_name": "scenario_comments_resource"
+  }
+ },
+ "structs": {
+  "scenario_comments_resource_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "block",
+     "name": "comments",
+     "definition": "editor_comment_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "editor_comment_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 304,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position"
+    },
+    {
+     "type": "long_enum",
+     "name": "type!",
+     "definition": "type"
+    },
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "long_string",
+     "name": "comment"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "type": {
+   "options": [
+    "generic"
+   ]
+  }
+ }
+}

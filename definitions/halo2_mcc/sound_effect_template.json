@@ -1,0 +1,494 @@
+{
+ "name": "sound_effect_template",
+ "tag": "<fx>",
+ "version": 1,
+ "flags": 8,
+ "block": "sound_effect_template_block",
+ "blocks": {
+  "real_block": {
+   "max_count": 64,
+   "struct": "real_block_struct",
+   "max_count_string": "64"
+  },
+  "byte_block": {
+   "max_count": 1024,
+   "struct": "byte_block_struct",
+   "max_count_string": "k_kilo"
+  },
+  "sound_effect_template_parameter_block": {
+   "max_count": 128,
+   "struct": "sound_effect_template_parameter_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_parameters"
+  },
+  "sound_effect_templates_block": {
+   "max_count": 8,
+   "struct": "sound_effect_templates_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_templates"
+  },
+  "sound_effect_template_additional_sound_input_block": {
+   "max_count": 1,
+   "struct": "sound_effect_template_additional_sound_input_block_struct",
+   "max_count_string": "1"
+  },
+  "platform_sound_effect_template_component_block": {
+   "max_count": 16,
+   "struct": "platform_sound_effect_template_component_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_components"
+  },
+  "platform_sound_effect_template_block": {
+   "max_count": 8,
+   "struct": "platform_sound_effect_template_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_templates"
+  },
+  "platform_sound_effect_template_collection_block": {
+   "max_count": 1,
+   "struct": "platform_sound_effect_template_collection_block_struct",
+   "max_count_string": "1"
+  },
+  "sound_effect_template_block": {
+   "max_count": 1,
+   "struct": "sound_effect_template_block_struct",
+   "max_count_string": "1",
+   "display_name": "sound_effect_template"
+  }
+ },
+ "structs": {
+  "sound_effect_template_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 44,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "dsp effect"
+    },
+    {
+     "type": "explanation",
+     "name": "WARNING",
+     "definition": "DON'T MODIFY THIS TAG UNLESS YOU KNOW WHAT YOU ARE DOING"
+    },
+    {
+     "type": "data",
+     "name": "explanation",
+     "definition": "sound_effect_template_explanation"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "block",
+     "name": "parameters",
+     "definition": "sound_effect_template_parameter_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_template_parameter_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "long_integer",
+     "name": "hardware offset"
+    },
+    {
+     "type": "long_integer",
+     "name": "default enum integer value"
+    },
+    {
+     "type": "real",
+     "name": "default scalar value"
+    },
+    {
+     "type": "custom",
+     "name": "default function",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "default function",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "real",
+     "name": "minimum scalar value"
+    },
+    {
+     "type": "real",
+     "name": "maximum scalar value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function Type"
+    },
+    {
+     "type": "byte_flags",
+     "name": "Flags",
+     "definition": "Flags"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 1"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 0"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 1"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 3"
+    },
+    {
+     "type": "block",
+     "name": "Values",
+     "definition": "real_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "real_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "block",
+     "name": "data",
+     "definition": "byte_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "byte_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_template_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "block",
+     "name": "template collection",
+     "definition": "sound_effect_templates_block"
+    },
+    {
+     "type": "string_id",
+     "name": "input effect name"
+    },
+    {
+     "type": "block",
+     "name": "additional sound inputs",
+     "definition": "sound_effect_template_additional_sound_input_block"
+    },
+    {
+     "type": "block",
+     "name": null,
+     "definition": "platform_sound_effect_template_collection_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_templates_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 44,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "dsp effect"
+    },
+    {
+     "type": "explanation",
+     "name": "WARNING",
+     "definition": "DON'T MODIFY THIS TAG UNLESS YOU KNOW WHAT YOU ARE DOING"
+    },
+    {
+     "type": "data",
+     "name": "explanation",
+     "definition": "sound_effect_template_explanation"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "block",
+     "name": "parameters",
+     "definition": "sound_effect_template_parameter_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_template_additional_sound_input_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "dsp effect"
+    },
+    {
+     "type": "custom",
+     "name": "low frequency sound",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "low frequency sound",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "real",
+     "name": "time period: seconds",
+     "group_tag": "fn**"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_template_collection_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "block",
+     "name": "platform effect templates",
+     "definition": "platform_sound_effect_template_block"
+    },
+    {
+     "type": "string_id",
+     "name": "input dsp effect name"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_template_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "input dsp effect name"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(s_platform_sound_effect_header)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "components",
+     "definition": "platform_sound_effect_template_component_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_template_component_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "long_enum",
+     "name": "value type",
+     "definition": "value type"
+    },
+    {
+     "type": "real",
+     "name": "default value"
+    },
+    {
+     "type": "real",
+     "name": "minimum value"
+    },
+    {
+     "type": "real",
+     "name": "maximum value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "use high level parameters",
+    "custom parameters"
+   ]
+  },
+  "type": {
+   "options": [
+    "integer",
+    "real",
+    "filter type"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "expose as function"
+   ]
+  },
+  "Flags": {
+   "options": [
+    "Range",
+    "Unused 0",
+    "Unused 1",
+    "Unused 2",
+    "Color Bit 0",
+    "Color Bit 1",
+    "Color Bit 2",
+    "Color Bit 3"
+   ]
+  },
+  "value type": {
+   "options": [
+    "zero",
+    "time",
+    "scale",
+    "rolloff"
+   ]
+  }
+ },
+ "datas": {
+  "sound_effect_template_explanation": {
+   "flags": 6,
+   "alignment_bits": 0,
+   "max_size": 65536,
+   "max_size_string": "64*k_kilo"
+  }
+ },
+ "struct_versions": {
+  "mapping_function_2": {
+   "0": "mapping_function__v0",
+   "1": "mapping_function_2"
+  },
+  "sound_effect_template_block_struct": {
+   "0": "sound_effect_template_block_struct__v0",
+   "1": "sound_effect_template_block_struct"
+  }
+ }
+}

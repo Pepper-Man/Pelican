@@ -1,0 +1,2598 @@
+{
+ "name": "ai_dialogue_globals",
+ "tag": "adlg",
+ "version": 1,
+ "flags": 8,
+ "block": "ai_dialogue_globals_block",
+ "blocks": {
+  "response_block": {
+   "max_count": 20,
+   "struct": "response_block_struct",
+   "max_count_string": "20"
+  },
+  "g_null_block": {
+   "max_count": 0,
+   "struct": "g_null_block_struct",
+   "max_count_string": "0"
+  },
+  "vocalization_definitions_block_5": {
+   "max_count": 500,
+   "struct": "vocalization_definitions_block_5_struct",
+   "max_count_string": "500"
+  },
+  "vocalization_definitions_block_4": {
+   "max_count": 500,
+   "struct": "vocalization_definitions_block_4_struct",
+   "max_count_string": "500"
+  },
+  "vocalization_definitions_block_3": {
+   "max_count": 500,
+   "struct": "vocalization_definitions_block_3_struct",
+   "max_count_string": "500"
+  },
+  "vocalization_definitions_block_2": {
+   "max_count": 500,
+   "struct": "vocalization_definitions_block_2_struct",
+   "max_count_string": "500"
+  },
+  "vocalization_definitions_block_1": {
+   "max_count": 500,
+   "struct": "vocalization_definitions_block_1_struct",
+   "max_count_string": "500"
+  },
+  "vocalization_definitions_block_0": {
+   "max_count": 500,
+   "struct": "vocalization_definitions_block_0_struct",
+   "max_count_string": "500"
+  },
+  "vocalization_patterns_block": {
+   "max_count": 1000,
+   "struct": "vocalization_patterns_block_struct",
+   "max_count_string": "1000",
+   "element_label_callback": "halo2_mcc_tool.exe 0x56CAB0",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0x56CAB0",
+    "label": [
+     {
+      "when": "{dialogue type} < 0 || {dialogue type} >= 200",
+      "format": "Invalid"
+     },
+     {
+      "when": "{vocalization name} == \"\"",
+      "format": "{dialogue type}/NONE"
+     },
+     {
+      "when": "1",
+      "format": "{dialogue type}/{vocalization name}"
+     }
+    ]
+   }
+  },
+  "dialogue_data_block": {
+   "max_count": 200,
+   "struct": "dialogue_data_block_struct",
+   "max_count_string": "k_dialogue_type_count"
+  },
+  "involuntary_data_block": {
+   "max_count": 100,
+   "struct": "involuntary_data_block_struct",
+   "max_count_string": "100"
+  },
+  "ai_dialogue_globals_block": {
+   "max_count": 1,
+   "struct": "ai_dialogue_globals_block_struct",
+   "max_count_string": "1",
+   "display_name": "ai_dialogue_globals"
+  }
+ },
+ "structs": {
+  "ai_dialogue_globals_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 60,
+   "fields": [
+    {
+     "type": "block",
+     "name": "vocalizations",
+     "definition": "vocalization_definitions_block_0"
+    },
+    {
+     "type": "block",
+     "name": "patterns",
+     "definition": "vocalization_patterns_block"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "dialogue data",
+     "definition": "dialogue_data_block"
+    },
+    {
+     "type": "block",
+     "name": "involuntary data",
+     "definition": "involuntary_data_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_0_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 404,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "long_string",
+     "name": "Sample line"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "children",
+     "definition": "vocalization_definitions_block_1"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "response_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization name",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "short_integer",
+     "name": "vocalization index (post process)*"
+    },
+    {
+     "type": "short_enum",
+     "name": "response type",
+     "definition": "response type"
+    },
+    {
+     "type": "short_integer",
+     "name": "dialogue index (import)*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_1_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 404,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "long_string",
+     "name": "Sample line"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "children",
+     "definition": "vocalization_definitions_block_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_2_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 404,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "long_string",
+     "name": "Sample line"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "children",
+     "definition": "vocalization_definitions_block_3"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_3_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 404,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "long_string",
+     "name": "Sample line"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "children",
+     "definition": "vocalization_definitions_block_4"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_4_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 404,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "long_string",
+     "name": "Sample line"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "children",
+     "definition": "vocalization_definitions_block_5"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_5_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 404,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "long_string",
+     "name": "Sample line"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(struct tag_block)",
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_5_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "string_id",
+     "name": "Sample line"
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "block",
+     "name": null,
+     "definition": "g_null_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "g_null_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "-1"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_4_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "string_id",
+     "name": "Sample line"
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "block",
+     "name": "children",
+     "definition": "vocalization_definitions_block_5"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_3_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "string_id",
+     "name": "Sample line"
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "block",
+     "name": "children",
+     "definition": "vocalization_definitions_block_4"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_2_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "string_id",
+     "name": "Sample line"
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "block",
+     "name": "children",
+     "definition": "vocalization_definitions_block_3"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_1_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "string_id",
+     "name": "Sample line"
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "block",
+     "name": "children",
+     "definition": "vocalization_definitions_block_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_definitions_block_0_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "vocalization^"
+    },
+    {
+     "type": "string_id",
+     "name": "parent vocalization",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent index*"
+    },
+    {
+     "type": "short_enum",
+     "name": "priority",
+     "definition": "priority"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance behavior#how does the speaker of this vocalization direct his gaze?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "glance recipient behavior#how does someone who hears me behave?",
+     "definition": "glance behavior"
+    },
+    {
+     "type": "short_enum",
+     "name": "perception type",
+     "definition": "perception type"
+    },
+    {
+     "type": "short_enum",
+     "name": "max combat status",
+     "definition": "max combat status"
+    },
+    {
+     "type": "short_enum",
+     "name": "animation impulse",
+     "definition": "animation impulse"
+    },
+    {
+     "type": "short_enum",
+     "name": "overlap priority",
+     "definition": "priority"
+    },
+    {
+     "type": "real",
+     "name": "sound repetition delay:minutes#Minimum delay time between playing the same permutation"
+    },
+    {
+     "type": "real",
+     "name": "allowable queue delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "pre voc. delay:seconds#How long to wait to actually start the vocalization"
+    },
+    {
+     "type": "real",
+     "name": "notification delay:seconds#How long into the vocalization the AI should be notified"
+    },
+    {
+     "type": "real",
+     "name": "post voc. delay:seconds#How long speech is suppressed in the speaking unit after vocalizing"
+    },
+    {
+     "type": "real",
+     "name": "repeat delay:seconds#How long before the same vocalization can be repeated"
+    },
+    {
+     "type": "real",
+     "name": "weight:[0-1]#Inherent weight of this vocalization"
+    },
+    {
+     "type": "real",
+     "name": "speaker freeze time#speaker won't move for the given amount of time"
+    },
+    {
+     "type": "real",
+     "name": "listener freeze time#listener won't move for the given amount of time (from start of vocalization)"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener emotion",
+     "definition": "speaker emotion"
+    },
+    {
+     "type": "real",
+     "name": "player skip fraction"
+    },
+    {
+     "type": "real",
+     "name": "skip fraction"
+    },
+    {
+     "type": "string_id",
+     "name": "Sample line"
+    },
+    {
+     "type": "block",
+     "name": "reponses",
+     "definition": "response_block"
+    },
+    {
+     "type": "block",
+     "name": "children",
+     "definition": "vocalization_definitions_block_1"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vocalization_patterns_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "dialogue type",
+     "definition": "dialogue type"
+    },
+    {
+     "type": "short_integer",
+     "name": "vocalization index"
+    },
+    {
+     "type": "string_id",
+     "name": "vocalization name",
+     "group_tag": "sted",
+     "string_editor": "ai_dialogue_vocalization"
+    },
+    {
+     "type": "short_enum",
+     "name": "speaker type",
+     "definition": "speaker type"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "short_enum",
+     "name": "listener/target#who/what am I speaking to/of?",
+     "definition": "speaker type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "short_enum",
+     "name": "hostility#The relationship between the subject and the cause",
+     "definition": "hostility"
+    },
+    {
+     "type": "short_enum",
+     "name": "damage type",
+     "definition": "damage type"
+    },
+    {
+     "type": "short_enum",
+     "name": "danger level#Speaker must have danger level of at least this much",
+     "definition": "danger level"
+    },
+    {
+     "type": "short_enum",
+     "name": "attitude",
+     "definition": "attitude"
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "short_enum",
+     "name": "subject actor type",
+     "definition": "subject actor type"
+    },
+    {
+     "type": "short_enum",
+     "name": "cause actor type",
+     "definition": "subject actor type"
+    },
+    {
+     "type": "short_enum",
+     "name": "cause type",
+     "definition": "cause type"
+    },
+    {
+     "type": "short_enum",
+     "name": "subject type",
+     "definition": "cause type"
+    },
+    {
+     "type": "string_id",
+     "name": "cause ai type name"
+    },
+    {
+     "type": "short_enum",
+     "name": "spatial relation#with respect to the subject, the cause is ...",
+     "definition": "spatial relation"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "string_id",
+     "name": "subject ai type name"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "long_flags",
+     "name": "Conditions",
+     "definition": "Conditions"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "dialogue_data_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "start index (postprocess)*"
+    },
+    {
+     "type": "short_integer",
+     "name": "length (postprocess)*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "involuntary_data_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "involuntary vocalization index*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "priority": {
+   "options": [
+    "none",
+    "recall",
+    "idle",
+    "comment",
+    "idle_response",
+    "postcombat",
+    "combat",
+    "status",
+    "respond",
+    "warn",
+    "act",
+    "react",
+    "involuntary",
+    "scream",
+    "scripted",
+    "death"
+   ]
+  },
+  "flags": {
+   "options": [
+    "immediate",
+    "interrupt",
+    "cancel low priority"
+   ]
+  },
+  "glance behavior": {
+   "options": [
+    "NONE",
+    "glance subject short",
+    "glance subject long",
+    "glance cause short",
+    "glance cause long",
+    "glance friend short",
+    "glance friend long"
+   ]
+  },
+  "perception type": {
+   "options": [
+    "none",
+    "speaker",
+    "listener"
+   ]
+  },
+  "animation impulse": {
+   "options": [
+    "none",
+    "shakefist",
+    "cheer",
+    "surprise-front",
+    "surprise-back",
+    "taunt",
+    "brace",
+    "point",
+    "hold",
+    "wave",
+    "advance",
+    "fallback"
+   ]
+  },
+  "max combat status": {
+   "options": [
+    "asleep",
+    "idle",
+    "alert",
+    "active",
+    "uninspected",
+    "definite",
+    "certain",
+    "visible",
+    "clear_los",
+    "dangerous"
+   ]
+  },
+  "speaker emotion": {
+   "options": [
+    "none",
+    "asleep",
+    "amorous",
+    "happy",
+    "inquisitive",
+    "repulsed",
+    "disappointed",
+    "shocked",
+    "scared",
+    "arrogant",
+    "annoyed",
+    "angry",
+    "pensive",
+    "pain"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "nonexclusive",
+    "trigger response"
+   ]
+  },
+  "response type": {
+   "options": [
+    "friend",
+    "enemy",
+    "listener",
+    "joint",
+    "peer"
+   ]
+  },
+  "dialogue type": {
+   "options": [
+    "death",
+    "unused",
+    "unused",
+    "damage",
+    "damage unused 1",
+    "damage unused 2",
+    "sighted_new",
+    "sighted_new major",
+    "unused",
+    "sighted_old",
+    "sighted_first",
+    "sighted_special",
+    "unused",
+    "heard_new",
+    "unused",
+    "heard_old",
+    "unused",
+    "unused",
+    "unused",
+    "acknowledge_multiple",
+    "unused",
+    "unused",
+    "unused",
+    "found_unit",
+    "found_unit_presearch",
+    "found_unit_pursuit",
+    "found_unit_self_preserving",
+    "found_unit_retreating",
+    "throwing_grenade",
+    "noticed_grenade",
+    "fighting",
+    "charging",
+    "suppressing_fire",
+    "grenade_uncover",
+    "unused",
+    "unused",
+    "dive",
+    "evade",
+    "avoid",
+    "surprised",
+    "unused",
+    "unused",
+    "presearch",
+    "presearch_start",
+    "search",
+    "search_start",
+    "investigate_failed",
+    "uncover_failed",
+    "pursuit_failed",
+    "investigate_start",
+    "abandoned_search_space",
+    "abandoned_search_time",
+    "presearch_failed",
+    "abandoned_search_restricted",
+    "investigate_pursuit_start",
+    "postcombat_inspect_body",
+    "vehicle_slow_down",
+    "vehicle_get_in",
+    "idle",
+    "taunt",
+    "taunt_reply",
+    "retreat",
+    "retreat_from_scary_target",
+    "retreat_from_dead_leader",
+    "retreat_from_proximity",
+    "retreat_from_low_shield",
+    "flee",
+    "cowering",
+    "unused",
+    "unused",
+    "unused",
+    "cover",
+    "covered",
+    "unused",
+    "unused",
+    "unused",
+    "pursuit_start",
+    "pursuit_sync_start",
+    "pursuit_sync_join",
+    "pursuit_sync_quorum",
+    "melee",
+    "unused",
+    "unused",
+    "unused",
+    "vehicle_falling",
+    "vehicle_woohoo",
+    "vehicle_scared",
+    "vehicle_crazy",
+    "unused",
+    "unused",
+    "leap",
+    "unused",
+    "unused",
+    "postcombat_win",
+    "postcombat_lose",
+    "postcombat_neutral",
+    "shoot_corpse",
+    "postcombat start",
+    "inspect_body_start",
+    "postcombat_status",
+    "unused",
+    "vehicle_entry_start_driver",
+    "vehicle_enter",
+    "vehicle_entry_start_gun",
+    "vehicle_entry_start_passenger",
+    "vehicle_exit",
+    "evict_driver",
+    "evict_gunner",
+    "evict_passenger",
+    "unused",
+    "unused",
+    "new_order_advance",
+    "new_order_charge",
+    "new_order_fallback",
+    "new_order_retreat",
+    "new_order_moveon",
+    "new_order_arrival",
+    "new_order_entervcl",
+    "new_order_exitvcl",
+    "new_order_fllplr",
+    "new_order_leaveplr",
+    "new_order_support",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "emerge",
+    "unused",
+    "unused",
+    "unused",
+    "curse",
+    "unused",
+    "unused",
+    "unused",
+    "threaten",
+    "unused",
+    "unused",
+    "unused",
+    "cover_friend",
+    "unused",
+    "unused",
+    "unused",
+    "strike",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "gloat",
+    "unused",
+    "unused",
+    "unused",
+    "greet",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "player_look",
+    "player_look_longtime",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "panic_grenade_attached",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "help response",
+    "unused",
+    "unused",
+    "unused",
+    "remind",
+    "unused",
+    "unused",
+    "unused",
+    "unused",
+    "weapon_trade_better",
+    "weapon_trade_worse",
+    "weapon_reade_equal",
+    "unused",
+    "unused",
+    "unused",
+    "betray",
+    "unused",
+    "forgive",
+    "unused",
+    "reanimate",
+    "unused"
+   ]
+  },
+  "speaker type": {
+   "options": [
+    "subject",
+    "cause",
+    "friend",
+    "target",
+    "enemy",
+    "vehicle",
+    "joint",
+    "squad",
+    "leader",
+    "joint_leader",
+    "clump",
+    "peer"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "subject visible",
+    "cause visible",
+    "friends present",
+    "subject is speaker's target",
+    "cause is speaker's target",
+    "cause is player or speaker is player ally",
+    "speaker is searching",
+    "speaker is following player",
+    "cause is primary player ally"
+   ]
+  },
+  "hostility": {
+   "options": [
+    "NONE",
+    "self",
+    "neutral",
+    "friend",
+    "enemy",
+    "traitor"
+   ]
+  },
+  "damage type": {
+   "options": [
+    "NONE",
+    "falling",
+    "bullet",
+    "grenade",
+    "explosive",
+    "sniper",
+    "melee",
+    "flame",
+    "mounted weapon",
+    "vehicle",
+    "plasma",
+    "needle",
+    "shotgun"
+   ]
+  },
+  "danger level": {
+   "options": [
+    "NONE",
+    "broadly facing",
+    "shooting near",
+    "shooting at",
+    "extremely close",
+    "shield damage",
+    "shield extended damage",
+    "body damage",
+    "body extended damage"
+   ]
+  },
+  "attitude": {
+   "options": [
+    "Normal",
+    "Timid",
+    "Aggressive"
+   ]
+  },
+  "subject actor type": {
+   "options": [
+    "NONE",
+    "elite",
+    "jackal",
+    "grunt",
+    "hunter",
+    "engineer",
+    "assassin",
+    "player",
+    "marine",
+    "crew",
+    "combat form",
+    "infection form",
+    "carrier form",
+    "monitor",
+    "sentinel",
+    "none",
+    "mounted weapon",
+    "brute",
+    "prophet",
+    "bugger",
+    "juggernaut"
+   ]
+  },
+  "cause type": {
+   "options": [
+    "NONE",
+    "player",
+    "actor",
+    "biped",
+    "body",
+    "vehicle",
+    "projectile",
+    "actor or player",
+    "turret",
+    "unit in vehicle",
+    "unit in turret",
+    "driver",
+    "gunner",
+    "passenger",
+    "postcombat",
+    "postcombat_won",
+    "postcombat_lost",
+    "player masterchief",
+    "player dervish",
+    "heretic",
+    "majorly scary",
+    "last man in vehicle",
+    "male",
+    "female",
+    "grenade"
+   ]
+  },
+  "spatial relation": {
+   "options": [
+    "none",
+    "very near (<1wu)",
+    "near (<2.5wus)",
+    "medium range (<5wus)",
+    "far (<10wus)",
+    "very far (>10wus)",
+    "in front of",
+    "behind",
+    "above (delta>1 wu)",
+    "below (delta>1 wu)"
+   ]
+  },
+  "Conditions": {
+   "options": [
+    "asleep",
+    "idle",
+    "alert",
+    "active",
+    "uninspected orphan",
+    "definite orphan",
+    "certain orphan",
+    "visible enemy",
+    "clear los enemy",
+    "dangerous enemy",
+    "no vehicle",
+    "vehicle driver",
+    "vehicle passenger"
+   ]
+  }
+ },
+ "struct_versions": {
+  "vocalization_definitions_block_5_struct": {
+   "0": "vocalization_definitions_block_5_struct__v0",
+   "1": "vocalization_definitions_block_5_struct"
+  },
+  "vocalization_definitions_block_4_struct": {
+   "0": "vocalization_definitions_block_4_struct__v0",
+   "1": "vocalization_definitions_block_4_struct"
+  },
+  "vocalization_definitions_block_3_struct": {
+   "0": "vocalization_definitions_block_3_struct__v0",
+   "1": "vocalization_definitions_block_3_struct"
+  },
+  "vocalization_definitions_block_2_struct": {
+   "0": "vocalization_definitions_block_2_struct__v0",
+   "1": "vocalization_definitions_block_2_struct"
+  },
+  "vocalization_definitions_block_1_struct": {
+   "0": "vocalization_definitions_block_1_struct__v0",
+   "1": "vocalization_definitions_block_1_struct"
+  },
+  "vocalization_definitions_block_0_struct": {
+   "0": "vocalization_definitions_block_0_struct__v0",
+   "1": "vocalization_definitions_block_0_struct"
+  }
+ }
+}

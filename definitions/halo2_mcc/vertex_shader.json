@@ -1,0 +1,123 @@
+{
+ "name": "vertex_shader",
+ "tag": "vrtx",
+ "version": 1,
+ "flags": 8,
+ "block": "vertex_shader_block",
+ "blocks": {
+  "vertex_shader_classification_block": {
+   "max_count": 12,
+   "struct": "vertex_shader_classification_block_struct",
+   "max_count_string": "c_vertex_shader_definition::k_vertex_shader_classification_count",
+   "display_name": "classification",
+   "element_label_callback": "halo2_mcc_tool.exe 0xB0FA70",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0xB0FA70",
+    "label": [
+     "{#|map:names}"
+    ],
+    "maps": {
+     "names": {
+      "names": [
+       "world",
+       "rigid",
+       "rigid boned",
+       "skinned 1 bone",
+       "skinned 2 bone",
+       "skinned 3 bone",
+       "skinned 4 bone",
+       "screen",
+       "parallel",
+       "perpendicular",
+       "vertical",
+       "horizontal"
+      ]
+     }
+    }
+   }
+  },
+  "vertex_shader_block": {
+   "max_count": 1,
+   "struct": "vertex_shader_block_struct",
+   "max_count_string": "1",
+   "display_name": "vertex_shader"
+  }
+ },
+ "structs": {
+  "vertex_shader_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "block",
+     "name": "geometry classifications dx11",
+     "definition": "vertex_shader_classification_block"
+    },
+    {
+     "type": "block",
+     "name": "geometry classifications dx9",
+     "definition": "vertex_shader_classification_block"
+    },
+    {
+     "type": "block",
+     "name": "geometry classifications xbox1",
+     "definition": "vertex_shader_classification_block"
+    },
+    {
+     "type": "long_integer",
+     "name": "output swizzles dx11"
+    },
+    {
+     "type": "long_integer",
+     "name": "output swizzles dx9"
+    },
+    {
+     "type": "long_integer",
+     "name": "output swizzles xbox1"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vertex_shader_classification_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 44,
+   "fields": [
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "data",
+     "name": "compiled shader",
+     "definition": "compiled_shader_block"
+    },
+    {
+     "type": "data",
+     "name": "code",
+     "definition": "code_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "datas": {
+  "compiled_shader_block": {
+   "flags": 0,
+   "alignment_bits": 0,
+   "max_size": 131072,
+   "max_size_string": "c_vertex_shader_classification::k_maximum_vertex_shader_size"
+  },
+  "code_block": {
+   "flags": 6,
+   "alignment_bits": 0,
+   "max_size": 65535,
+   "max_size_string": "UNSIGNED_SHORT_MAX"
+  }
+ }
+}

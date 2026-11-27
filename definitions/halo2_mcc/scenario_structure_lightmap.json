@@ -1,0 +1,2392 @@
+{
+ "name": "scenario_structure_lightmap",
+ "tag": "ltmp",
+ "version": 1,
+ "flags": 17,
+ "block": "scenario_structure_lightmap_block",
+ "blocks": {
+  "structure_lightmap_palette_color_block": {
+   "max_count": 128,
+   "struct": "structure_lightmap_palette_color_block_struct",
+   "max_count_string": "k_maximum_palettes_per_lightmap_group"
+  },
+  "global_geometry_compression_info_block": {
+   "max_count": 1,
+   "struct": "global_geometry_compression_info_block_struct",
+   "max_count_string": "1",
+   "display_name": "compression info"
+  },
+  "global_geometry_block_resource_block": {
+   "max_count": 1024,
+   "struct": "global_geometry_block_resource_block_struct",
+   "max_count_string": "MAXIMUM_RESOURCES_PER_GEOMETRY_BLOCK",
+   "display_name": "block resources"
+  },
+  "global_geometry_section_raw_vertex_block": {
+   "max_count": 32767,
+   "struct": "global_geometry_section_raw_vertex_block_struct",
+   "max_count_string": "MAXIMUM_VERTICES_PER_GEOMETRY_SECTION",
+   "display_name": "vertex"
+  },
+  "global_geometry_section_vertex_buffer_block": {
+   "max_count": 512,
+   "struct": "global_geometry_section_vertex_buffer_block_struct",
+   "max_count_string": "MAXIMUM_VERTEX_BUFFERS_PER_GEOMETRY_SECTION",
+   "display_name": "vertex buffer"
+  },
+  "global_geometry_section_strip_index_block": {
+   "max_count": 65535,
+   "struct": "global_geometry_section_strip_index_block_struct",
+   "max_count_string": "MAXIMUM_STRIP_INDICES_PER_GEOMETRY_SECTION",
+   "display_name": "index"
+  },
+  "global_geometry_material_property_block": {
+   "max_count": 16,
+   "struct": "global_geometry_material_property_block_struct",
+   "max_count_string": "MAXIMUM_PROPERTIES_PER_MATERIAL",
+   "display_name": "material property"
+  },
+  "global_geometry_material_block": {
+   "max_count": 1024,
+   "struct": "global_geometry_material_block_struct",
+   "max_count_string": "MAXIMUM_MATERIALS_PER_GEOMETRY",
+   "display_name": "material"
+  },
+  "global_geometry_part_block": {
+   "max_count": 255,
+   "struct": "global_geometry_part_block_struct",
+   "max_count_string": "MAXIMUM_PARTS_PER_GEOMETRY_SECTION",
+   "display_name": "part"
+  },
+  "global_geometry_part_block_new": {
+   "max_count": 255,
+   "struct": "global_geometry_part_block_new_struct",
+   "max_count_string": "MAXIMUM_PARTS_PER_GEOMETRY_SECTION",
+   "display_name": "part"
+  },
+  "global_subparts_block": {
+   "max_count": 32768,
+   "struct": "global_subparts_block_struct",
+   "max_count_string": "MAXIMUM_SUBPARTS_PER_SECTION",
+   "display_name": "subparts"
+  },
+  "global_visibility_bounds_block": {
+   "max_count": 32768,
+   "struct": "global_visibility_bounds_block_struct",
+   "max_count_string": "MAXIMUM_SUBPARTS_PER_SECTION",
+   "display_name": "visibility bounds"
+  },
+  "lightmap_geometry_section_cache_data_block": {
+   "max_count": 1,
+   "struct": "lightmap_geometry_section_cache_data_block_struct",
+   "max_count_string": "1"
+  },
+  "lightmap_geometry_section_block": {
+   "max_count": 512,
+   "struct": "lightmap_geometry_section_block_struct",
+   "max_count_string": "k_maximum_lightmap_geometry_sections_per_lightmap_group"
+  },
+  "lightmap_geometry_render_info_block": {
+   "max_count": 1024,
+   "struct": "lightmap_geometry_render_info_block_struct",
+   "max_count_string": "k_maximum_lightmap_geometry_render_infos_per_lightmap_group"
+  },
+  "structure_lightmap_lighting_environment_block": {
+   "max_count": 1024,
+   "struct": "structure_lightmap_lighting_environment_block_struct",
+   "max_count_string": "k_maximum_lighting_environments_per_lightmap_group"
+  },
+  "lightmap_bucket_raw_vertex_block": {
+   "max_count": 32767,
+   "struct": "lightmap_bucket_raw_vertex_block_struct",
+   "max_count_string": "MAXIMUM_VERTICES_PER_GEOMETRY_SECTION",
+   "display_name": "vertex"
+  },
+  "lightmap_vertex_buffer_bucket_cache_data_block": {
+   "max_count": 1,
+   "struct": "lightmap_vertex_buffer_bucket_cache_data_block_struct",
+   "max_count_string": "1"
+  },
+  "lightmap_vertex_buffer_bucket_block": {
+   "max_count": 1024,
+   "struct": "lightmap_vertex_buffer_bucket_block_struct",
+   "max_count_string": "k_maximum_vertex_buffer_buckets_per_lightmap_group"
+  },
+  "lightmap_instance_bucket_section_offset_block": {
+   "max_count": 255,
+   "struct": "lightmap_instance_bucket_section_offset_block_struct",
+   "max_count_string": "k_maximum_section_offsets_per_bucket_reference"
+  },
+  "lightmap_instance_bucket_reference_block": {
+   "max_count": 2000,
+   "struct": "lightmap_instance_bucket_reference_block_struct",
+   "max_count_string": "k_maximum_vertex_buffer_bucket_references_per_lightmap_group"
+  },
+  "lightmap_scenery_object_info_block": {
+   "max_count": 2000,
+   "struct": "lightmap_scenery_object_info_block_struct",
+   "max_count_string": "k_maximum_lightmap_objects_per_lightmap_group"
+  },
+  "structure_lightmap_group_block": {
+   "max_count": 256,
+   "struct": "structure_lightmap_group_block_struct",
+   "max_count_string": "k_maximum_lightmap_groups_per_scenario"
+  },
+  "error_report_vertices_block": {
+   "max_count": 1048576,
+   "struct": "error_report_vertices_block_struct",
+   "max_count_string": "MAXIMUM_VERTICES_PER_ERROR_REPORT",
+   "display_name": "error report vertex"
+  },
+  "error_report_vectors_block": {
+   "max_count": 1048576,
+   "struct": "error_report_vectors_block_struct",
+   "max_count_string": "MAXIMUM_VECTORS_PER_ERROR_REPORT",
+   "display_name": "error report vector"
+  },
+  "error_report_lines_block": {
+   "max_count": 1048576,
+   "struct": "error_report_lines_block_struct",
+   "max_count_string": "MAXIMUM_LINES_PER_ERROR_REPORT",
+   "display_name": "error report line"
+  },
+  "error_report_triangles_block": {
+   "max_count": 1048576,
+   "struct": "error_report_triangles_block_struct",
+   "max_count_string": "MAXIMUM_TRIANGLES_PER_ERROR_REPORT",
+   "display_name": "error report triangle"
+  },
+  "error_report_quads_block": {
+   "max_count": 1048576,
+   "struct": "error_report_quads_block_struct",
+   "max_count_string": "MAXIMUM_QUADS_PER_ERROR_REPORT",
+   "display_name": "error report quad"
+  },
+  "error_report_comments_block": {
+   "max_count": 1048576,
+   "struct": "error_report_comments_block_struct",
+   "max_count_string": "MAXIMUM_COMMENTS_PER_ERROR_REPORT",
+   "display_name": "error report comment"
+  },
+  "error_reports_block": {
+   "max_count": 1048576,
+   "struct": "error_reports_block_struct",
+   "max_count_string": "MAXIMUM_REPORTS_PER_ERROR_REPORT_CATEGORY",
+   "display_name": "error report"
+  },
+  "global_error_report_categories_block": {
+   "max_count": 64,
+   "struct": "global_error_report_categories_block_struct",
+   "max_count_string": "MAXIMUM_ERROR_REPORT_CATEGORIES",
+   "display_name": "error report category"
+  },
+  "scenario_structure_lightmap_block": {
+   "max_count": 1,
+   "struct": "scenario_structure_lightmap_block_struct",
+   "max_count_string": "1",
+   "display_name": "scenario_structure_lightmap"
+  }
+ },
+ "structs": {
+  "scenario_structure_lightmap_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 268,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "lightmap options",
+     "definition": "The following fields control the behavior of the lightmapper\n\nRADIANCE ESTIMATE SEARCH DISTANCE UPPER BOUND: the largest distance the code will look for photons. bigger levels need a bigger search radius.  Measured, in world units, 0.0 defaults to 1.0\n\nRADIANCE ESTIMATE SEARCH DISTANCE LOWER BOUND: the smallest distance the code will look for photons. bigger levels need a bigger search radius.  Measured, in world units, 0.0 defaults to 1.0\n\nLUMINELS PER WORLD UNIT: how many lightmap pixels there should be per world unit.  0.0 defaults to 3.0\n\nOUTPUT WHITE REFERENCE: for experimentation - what wattage the lightmapper considers \"white\" to be for output.  0.0 defaults to 1.0\n\nOUTPUT BLACK REFERENCE: for experimentation - what wattage the lightmapper considers \"black\" to be for output.  0.0 defaults to 0.0\n\nOUTPUT SCHLICK PARAMETER: controls the way midtones are mapped.  0.0 defaults to 4.5\n\nDIFFUSE MAP SCALE: controls how diffuse maps are scaled.  0.0 defaults to 1.5\n\nPRT SUN SCALE: 0.0 defaults to 100.0\n\nPRT SKY SCALE: 0.0 defaults to 1.0\n\nPRT INDIRECT SCALE: 0.0 defaults to 1.0\n\nPRT SCALE: you must set this value.\n\nPRT SURFACE LIGHT SCALE: 0.0 defaults to 1.0\n\nPRT SCENARIO LIGHT SCALE: 0.0 defaults to 1.0\n\nLIGHTPROBE INTERPOLATION OVERIDE(speed): overide the default sampling behavior"
+    },
+    {
+     "type": "real",
+     "name": "search distance lower bound"
+    },
+    {
+     "type": "real",
+     "name": "search distance upper bound"
+    },
+    {
+     "type": "real",
+     "name": "luminels per world unit"
+    },
+    {
+     "type": "real",
+     "name": "output white reference"
+    },
+    {
+     "type": "real",
+     "name": "output black reference"
+    },
+    {
+     "type": "real",
+     "name": "output schlick parameter"
+    },
+    {
+     "type": "real",
+     "name": "diffuse map scale"
+    },
+    {
+     "type": "real",
+     "name": "sun scale"
+    },
+    {
+     "type": "real",
+     "name": "sky scale"
+    },
+    {
+     "type": "real",
+     "name": "indirect scale"
+    },
+    {
+     "type": "real",
+     "name": "prt scale"
+    },
+    {
+     "type": "real",
+     "name": "surface light scale"
+    },
+    {
+     "type": "real",
+     "name": "scenario light scale"
+    },
+    {
+     "type": "real",
+     "name": "lightprobe interpolation override"
+    },
+    {
+     "type": "pad",
+     "name": "18*sizeof(long)",
+     "definition": 72
+    },
+    {
+     "type": "block",
+     "name": "lightmap groups",
+     "definition": "structure_lightmap_group_block"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "errors*",
+     "definition": "global_error_report_categories_block"
+    },
+    {
+     "type": "pad",
+     "name": "26*sizeof(long)",
+     "definition": 104
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_lightmap_group_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 156,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "long_integer",
+     "name": "structure checksum"
+    },
+    {
+     "type": "block",
+     "name": "section palette",
+     "definition": "structure_lightmap_palette_color_block"
+    },
+    {
+     "type": "block",
+     "name": "writable palettes",
+     "definition": "structure_lightmap_palette_color_block"
+    },
+    {
+     "type": "tag_reference",
+     "name": "bitmap group",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "clusters",
+     "definition": "lightmap_geometry_section_block"
+    },
+    {
+     "type": "block",
+     "name": "cluster render info",
+     "definition": "lightmap_geometry_render_info_block"
+    },
+    {
+     "type": "block",
+     "name": "poop definitions",
+     "definition": "lightmap_geometry_section_block"
+    },
+    {
+     "type": "block",
+     "name": "lighting environments*",
+     "definition": "structure_lightmap_lighting_environment_block"
+    },
+    {
+     "type": "block",
+     "name": "geometry buckets",
+     "definition": "lightmap_vertex_buffer_bucket_block"
+    },
+    {
+     "type": "block",
+     "name": "instance render info",
+     "definition": "lightmap_geometry_render_info_block"
+    },
+    {
+     "type": "block",
+     "name": "instance bucket refs",
+     "definition": "lightmap_instance_bucket_reference_block"
+    },
+    {
+     "type": "block",
+     "name": "scenery object info",
+     "definition": "lightmap_scenery_object_info_block"
+    },
+    {
+     "type": "block",
+     "name": "scenery object bucket refs",
+     "definition": "lightmap_instance_bucket_reference_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_lightmap_palette_color_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1024,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "FIRST palette color*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(long)*255",
+     "definition": 1020
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lightmap_geometry_section_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 96,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "geometry info",
+     "definition": "global_geometry_section_info_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "geometry block info",
+     "definition": "global_geometry_block_info_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "cache data",
+     "definition": "lightmap_geometry_section_cache_data_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_section_info_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 44,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "SECTION INFO",
+     "definition": ""
+    },
+    {
+     "type": "short_integer",
+     "name": "total vertex count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "total triangle count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "total part count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "shadow-casting triangle count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "shadow-casting part count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "opaque point count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "opaque vertex count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "opaque part count*"
+    },
+    {
+     "type": "char_integer",
+     "name": "opaque max nodes/vertex*"
+    },
+    {
+     "type": "char_integer",
+     "name": "transparent max nodes/vertex*"
+    },
+    {
+     "type": "short_integer",
+     "name": "shadow-casting rigid triangle count*"
+    },
+    {
+     "type": "short_enum",
+     "name": "geometry classification*",
+     "definition": "geometry classification"
+    },
+    {
+     "type": "word_flags",
+     "name": "geometry compression flags*",
+     "definition": "geometry compression flags"
+    },
+    {
+     "type": "block",
+     "name": null,
+     "definition": "global_geometry_compression_info_block"
+    },
+    {
+     "type": "char_integer",
+     "name": "hardware node count*"
+    },
+    {
+     "type": "char_integer",
+     "name": "node map size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "software plane count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "total subpart_cont*"
+    },
+    {
+     "type": "word_flags",
+     "name": "section lighting flags*",
+     "definition": "section lighting flags"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "SINF"
+  },
+  "global_geometry_compression_info_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 56,
+   "fields": [
+    {
+     "type": "real_bounds",
+     "name": "position bounds x*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "position bounds y*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "position bounds z*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "texcoord bounds x*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "texcoord bounds y*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "secondary texcoord bounds x*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "secondary texcoord bounds y*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_block_info_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "BLOCK INFO",
+     "definition": ""
+    },
+    {
+     "type": "long_integer",
+     "name": "block offset*"
+    },
+    {
+     "type": "long_integer",
+     "name": "block size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "section data size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data size*"
+    },
+    {
+     "type": "block",
+     "name": "resources*",
+     "definition": "global_geometry_block_resource_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "short_integer",
+     "name": "owner tag section offset*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "BLOK"
+  },
+  "global_geometry_block_resource_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "char_enum",
+     "name": "type*",
+     "definition": "type_2"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(byte)",
+     "definition": 3
+    },
+    {
+     "type": "short_integer",
+     "name": "primary locator*"
+    },
+    {
+     "type": "short_integer",
+     "name": "secondary locator*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data offset*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lightmap_geometry_section_cache_data_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 108,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "geometry",
+     "definition": "global_geometry_section_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_section_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 272,
+   "fields": [
+    {
+     "type": "block",
+     "name": "raw vertices*",
+     "definition": "global_geometry_section_raw_vertex_block"
+    },
+    {
+     "type": "array",
+     "name": "old vertex buffers*",
+     "definition": "old vertex buffers_array"
+    },
+    {
+     "type": "vertex_buffer",
+     "name": "transparent position*"
+    },
+    {
+     "type": "block",
+     "name": "vertex buffers*",
+     "definition": "global_geometry_section_vertex_buffer_block"
+    },
+    {
+     "type": "block",
+     "name": "strip indices*",
+     "definition": "global_geometry_section_strip_index_block"
+    },
+    {
+     "type": "block",
+     "name": "parts*",
+     "definition": "global_geometry_part_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(struct rasterizer_vertex_buffer)*3",
+     "definition": 96
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "SECT"
+  },
+  "global_geometry_section_raw_vertex_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 196,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices (OLD)*",
+     "definition": "node indices (OLD)_array"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array"
+    },
+    {
+     "type": "array",
+     "name": "node indices (NEW)*",
+     "definition": "node indices (NEW)_array"
+    },
+    {
+     "type": "long_integer",
+     "name": "use new node indices*"
+    },
+    {
+     "type": "long_integer",
+     "name": "adjusted compound node index*"
+    },
+    {
+     "type": "real_point_2d",
+     "name": "texcoord*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "normal*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "binormal*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "tangent*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "anisotropic binormal*"
+    },
+    {
+     "type": "real_point_2d",
+     "name": "secondary texcoord*"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "primary lightmap color"
+    },
+    {
+     "type": "real_point_2d",
+     "name": "primary lightmap texcoord"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "primary lightmap incident direction"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real_rgb_color)",
+     "definition": 12
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real_point2d)",
+     "definition": 8
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real_vector3d)",
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices (OLD)_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "node index (OLD)*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node_weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices (NEW)_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "node index (NEW)*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "old vertex buffers_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "vertex_buffer",
+     "name": "vertex buffer*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_section_vertex_buffer_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "vertex_buffer",
+     "name": "vertex buffer*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_section_strip_index_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 2,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_part_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 100,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type*",
+     "definition": "type_3"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags*",
+     "definition": "flags_2"
+    },
+    {
+     "type": "short_block_index",
+     "name": "material*",
+     "definition": "global_geometry_material_block"
+    },
+    {
+     "type": "short_enum",
+     "name": "geometry subclassification*",
+     "definition": "geometry subclassification"
+    },
+    {
+     "type": "short_integer",
+     "name": "strip start index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "strip length*"
+    },
+    {
+     "type": "short_integer",
+     "name": "first strip segment index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "strip segment count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "first vertex index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "vertex count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "first triangle index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "triangle count*"
+    },
+    {
+     "type": "char_integer",
+     "name": "max nodes/vertex*"
+    },
+    {
+     "type": "char_integer",
+     "name": "contributing compound node count*"
+    },
+    {
+     "type": "word_flags",
+     "name": "vertex usage flags*",
+     "definition": "vertex usage flags"
+    },
+    {
+     "type": "pad",
+     "name": "MAXIMUM_VERTEX_BUFFERS_PER_GEOMETRY_PART*sizeof(word)",
+     "definition": 12
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(byte)",
+     "definition": 1
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(byte)",
+     "definition": 3
+    },
+    {
+     "type": "explanation",
+     "name": "CENTROID",
+     "definition": ""
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_2"
+    },
+    {
+     "type": "real",
+     "name": "lod mipmap magic number*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real_rectangle3d)",
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_material_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 52,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "old shader*",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "shader^*",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "properties*",
+     "definition": "global_geometry_material_property_block"
+    },
+    {
+     "type": "pad",
+     "name": "4",
+     "definition": 4
+    },
+    {
+     "type": "char_integer",
+     "name": "breakable surface index*"
+    },
+    {
+     "type": "pad",
+     "name": "3",
+     "definition": 3
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_material_property_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type*",
+     "definition": "type_4"
+    },
+    {
+     "type": "short_integer",
+     "name": "int-value*"
+    },
+    {
+     "type": "real",
+     "name": "real-value*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_section_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 108,
+   "fields": [
+    {
+     "type": "block",
+     "name": "parts*",
+     "definition": "global_geometry_part_block_new"
+    },
+    {
+     "type": "block",
+     "name": "subparts*",
+     "definition": "global_subparts_block"
+    },
+    {
+     "type": "block",
+     "name": "visibility bounds*",
+     "definition": "global_visibility_bounds_block"
+    },
+    {
+     "type": "block",
+     "name": "raw vertices*",
+     "definition": "global_geometry_section_raw_vertex_block"
+    },
+    {
+     "type": "block",
+     "name": "strip indices*",
+     "definition": "global_geometry_section_strip_index_block"
+    },
+    {
+     "type": "data",
+     "name": "visibility mopp code*",
+     "definition": "global_section_mopp_code_data"
+    },
+    {
+     "type": "block",
+     "name": "mopp reorder table*",
+     "definition": "global_geometry_section_strip_index_block"
+    },
+    {
+     "type": "block",
+     "name": "vertex buffers*",
+     "definition": "global_geometry_section_vertex_buffer_block"
+    },
+    {
+     "type": "pointer",
+     "name": "index_buffer\u0001",
+     "group_tag": "nuke"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "SECT"
+  },
+  "global_geometry_part_block_new_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type*",
+     "definition": "type_3"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags*",
+     "definition": "flags_2"
+    },
+    {
+     "type": "short_block_index",
+     "name": "material*",
+     "definition": "global_geometry_material_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "strip start index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "strip length*"
+    },
+    {
+     "type": "short_integer",
+     "name": "first subpart index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "subpart count*"
+    },
+    {
+     "type": "char_integer",
+     "name": "max nodes/vertex*"
+    },
+    {
+     "type": "char_integer",
+     "name": "contributing compound node count*"
+    },
+    {
+     "type": "explanation",
+     "name": "CENTROID",
+     "definition": ""
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_2"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_3"
+    },
+    {
+     "type": "real",
+     "name": "lod mipmap magic number*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real_rectangle3d)",
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_3": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_subparts_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "indices_start_index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "indices_length*"
+    },
+    {
+     "type": "short_integer",
+     "name": "visibility_bounds_index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "part index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_visibility_bounds_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "real",
+     "name": "position x*"
+    },
+    {
+     "type": "real",
+     "name": "position y*"
+    },
+    {
+     "type": "real",
+     "name": "position z*"
+    },
+    {
+     "type": "real",
+     "name": "radius*"
+    },
+    {
+     "type": "char_integer",
+     "name": "node 0*"
+    },
+    {
+     "type": "pad",
+     "name": "3",
+     "definition": 3
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lightmap_geometry_render_info_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "bitmap index"
+    },
+    {
+     "type": "char_integer",
+     "name": "palette index"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(byte)",
+     "definition": 1
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_lightmap_lighting_environment_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 220,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "sample_point*"
+    },
+    {
+     "type": "array",
+     "name": "red coefficients*",
+     "definition": "red coefficients_array"
+    },
+    {
+     "type": "array",
+     "name": "green coefficients*",
+     "definition": "green coefficients_array"
+    },
+    {
+     "type": "array",
+     "name": "blue coefficients*",
+     "definition": "blue coefficients_array"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "mean incoming light direction"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "incoming light intensity"
+    },
+    {
+     "type": "long_integer",
+     "name": "specular bitmap index"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "rotation axis"
+    },
+    {
+     "type": "real",
+     "name": "rotation speed"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "bump direction"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "color tint"
+    },
+    {
+     "type": "short_enum",
+     "name": "procedural override",
+     "definition": "procedural override"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "procedural param0"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "procedural param1.xyz"
+    },
+    {
+     "type": "real",
+     "name": "procedural param1.w"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "red coefficients_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "red coefficient*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "green coefficients_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "green coefficient*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "blue coefficients_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "blue coefficient*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lightmap_vertex_buffer_bucket_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "block",
+     "name": "raw vertices",
+     "definition": "lightmap_bucket_raw_vertex_block"
+    },
+    {
+     "type": "struct",
+     "name": "geometry block info",
+     "definition": "global_geometry_block_info_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "cache data",
+     "definition": "lightmap_vertex_buffer_bucket_cache_data_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lightmap_bucket_raw_vertex_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "real_rgb_color",
+     "name": "primary lightmap color"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "primary lightmap incident direction"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lightmap_vertex_buffer_bucket_cache_data_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "block",
+     "name": "vertex buffers*",
+     "definition": "global_geometry_section_vertex_buffer_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lightmap_instance_bucket_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "flags"
+    },
+    {
+     "type": "short_integer",
+     "name": "bucket index"
+    },
+    {
+     "type": "block",
+     "name": "section offsets",
+     "definition": "lightmap_instance_bucket_section_offset_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lightmap_instance_bucket_section_offset_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 2,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "section offset*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lightmap_scenery_object_info_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "unique ID"
+    },
+    {
+     "type": "short_integer",
+     "name": "origin BSP index"
+    },
+    {
+     "type": "char_integer",
+     "name": "type"
+    },
+    {
+     "type": "char_integer",
+     "name": "source"
+    },
+    {
+     "type": "long_integer",
+     "name": "render model checksum"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_error_report_categories_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 680,
+   "fields": [
+    {
+     "type": "long_string",
+     "name": "name^*"
+    },
+    {
+     "type": "short_enum",
+     "name": "report type*",
+     "definition": "report type"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags*",
+     "definition": "flags_5"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "101*sizeof(long)",
+     "definition": 404
+    },
+    {
+     "type": "block",
+     "name": "reports*",
+     "definition": "error_reports_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_reports_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 644,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type*",
+     "definition": "report type"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags*",
+     "definition": "flags_5"
+    },
+    {
+     "type": "data",
+     "name": "text*",
+     "definition": "error_report_string_data"
+    },
+    {
+     "type": "string",
+     "name": "source filename*"
+    },
+    {
+     "type": "long_integer",
+     "name": "source line number*"
+    },
+    {
+     "type": "block",
+     "name": "vertices*",
+     "definition": "error_report_vertices_block"
+    },
+    {
+     "type": "block",
+     "name": "vectors*",
+     "definition": "error_report_vectors_block"
+    },
+    {
+     "type": "block",
+     "name": "lines*",
+     "definition": "error_report_lines_block"
+    },
+    {
+     "type": "block",
+     "name": "triangles*",
+     "definition": "error_report_triangles_block"
+    },
+    {
+     "type": "block",
+     "name": "quads*",
+     "definition": "error_report_quads_block"
+    },
+    {
+     "type": "block",
+     "name": "comments*",
+     "definition": "error_report_comments_block"
+    },
+    {
+     "type": "pad",
+     "name": "95*sizeof(long)",
+     "definition": 380
+    },
+    {
+     "type": "long_integer",
+     "name": "report key*"
+    },
+    {
+     "type": "long_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "bounds x*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "bounds y*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "bounds z*"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "pad",
+     "name": "21*sizeof(long)",
+     "definition": 84
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_vertices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 52,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_3"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_4"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "real",
+     "name": "screen size*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_3": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_4": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_vectors_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_4"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_5"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "normal*"
+    },
+    {
+     "type": "real",
+     "name": "screen length*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_4": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_5": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_lines_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "array",
+     "name": "points*",
+     "definition": "points_array"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_5": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_6": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "points_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_5"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_6"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_triangles_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 112,
+   "fields": [
+    {
+     "type": "array",
+     "name": "points*",
+     "definition": "points_array_2"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_6": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_7": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "points_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_6"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_7"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_quads_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 144,
+   "fields": [
+    {
+     "type": "array",
+     "name": "points*",
+     "definition": "points_array_3"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_7": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_8": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "points_struct_3": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_7"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_8"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_comments_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "data",
+     "name": "text*",
+     "definition": "error_report_string_data"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_8"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_9"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_8": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_9": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {
+  "node indices (OLD)_array": {
+   "count": 4,
+   "struct": "node indices (OLD)_struct"
+  },
+  "node weights_array": {
+   "count": 4,
+   "struct": "node weights_struct"
+  },
+  "node indices (NEW)_array": {
+   "count": 4,
+   "struct": "node indices (NEW)_struct"
+  },
+  "old vertex buffers_array": {
+   "count": 3,
+   "struct": "old vertex buffers_struct"
+  },
+  "node indices_array": {
+   "count": 4,
+   "struct": "node indices_struct"
+  },
+  "node weights_array_2": {
+   "count": 3,
+   "struct": "node weights_struct_2"
+  },
+  "node indices_array_2": {
+   "count": 4,
+   "struct": "node indices_struct_2"
+  },
+  "node weights_array_3": {
+   "count": 3,
+   "struct": "node weights_struct_3"
+  },
+  "red coefficients_array": {
+   "count": 9,
+   "struct": "red coefficients_struct"
+  },
+  "green coefficients_array": {
+   "count": 9,
+   "struct": "green coefficients_struct"
+  },
+  "blue coefficients_array": {
+   "count": 9,
+   "struct": "blue coefficients_struct"
+  },
+  "node indices_array_3": {
+   "count": 4,
+   "struct": "node indices_struct_3"
+  },
+  "node weights_array_4": {
+   "count": 4,
+   "struct": "node weights_struct_4"
+  },
+  "node indices_array_4": {
+   "count": 4,
+   "struct": "node indices_struct_4"
+  },
+  "node weights_array_5": {
+   "count": 4,
+   "struct": "node weights_struct_5"
+  },
+  "node indices_array_5": {
+   "count": 4,
+   "struct": "node indices_struct_5"
+  },
+  "node weights_array_6": {
+   "count": 4,
+   "struct": "node weights_struct_6"
+  },
+  "points_array": {
+   "count": 2,
+   "struct": "points_struct"
+  },
+  "node indices_array_6": {
+   "count": 4,
+   "struct": "node indices_struct_6"
+  },
+  "node weights_array_7": {
+   "count": 4,
+   "struct": "node weights_struct_7"
+  },
+  "points_array_2": {
+   "count": 3,
+   "struct": "points_struct_2"
+  },
+  "node indices_array_7": {
+   "count": 4,
+   "struct": "node indices_struct_7"
+  },
+  "node weights_array_8": {
+   "count": 4,
+   "struct": "node weights_struct_8"
+  },
+  "points_array_3": {
+   "count": 4,
+   "struct": "points_struct_3"
+  },
+  "node indices_array_8": {
+   "count": 4,
+   "struct": "node indices_struct_8"
+  },
+  "node weights_array_9": {
+   "count": 4,
+   "struct": "node weights_struct_9"
+  }
+ },
+ "enums_flags": {
+  "type": {
+   "options": [
+    "normal"
+   ]
+  },
+  "flags": {
+   "options": [
+    "unused"
+   ]
+  },
+  "geometry classification": {
+   "options": [
+    "worldspace",
+    "rigid",
+    "rigid boned",
+    "skinned",
+    "unsupported (reimport)"
+   ]
+  },
+  "geometry compression flags": {
+   "options": [
+    "compressed position",
+    "compressed texcoord",
+    "compressed secondary texcoord"
+   ]
+  },
+  "section lighting flags": {
+   "options": [
+    "has lm texcoords",
+    "has lm inc. rad.",
+    "has lm colors",
+    "has lm prt"
+   ]
+  },
+  "type_2": {
+   "options": [
+    "tag block",
+    "tag data",
+    "vertex buffer"
+   ]
+  },
+  "type_3": {
+   "options": [
+    "not drawn",
+    "opaque shadow-only",
+    "opaque shadow-casting",
+    "opaque non-shadowing",
+    "transparent",
+    "lightmap only"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "decalable",
+    "new part types",
+    "dislikes photons",
+    "override triangle list",
+    "ignored by lightmapper"
+   ]
+  },
+  "type_4": {
+   "options": [
+    "lightmap resolution",
+    "lightmap power",
+    "lightmap half life",
+    "lightmap diffuse scale"
+   ]
+  },
+  "geometry subclassification": {
+   "options": [
+    "default (opaque)",
+    "faceted (opaque)",
+    "simple (transparent)",
+    "normal (transparent)",
+    "tangent-space (transparent)"
+   ]
+  },
+  "vertex usage flags": {
+   "options": [
+    "position software transformed",
+    "texcoord",
+    "normal",
+    "binormal/tangent",
+    "anisotropic binormal",
+    "secondary texcoord"
+   ]
+  },
+  "procedural override": {
+   "options": [
+    "no override",
+    "CIE clear sky",
+    "CIE partly cloudy",
+    "CIE cloudy",
+    "directional light",
+    "cone light",
+    "sphere light",
+    "hemisphere light"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "lock values"
+   ]
+  },
+  "flags_4": {
+   "options": [
+    "incident direction",
+    "color"
+   ]
+  },
+  "report type": {
+   "options": [
+    "silent",
+    "comment",
+    "warning",
+    "error"
+   ]
+  },
+  "flags_5": {
+   "options": [
+    "rendered",
+    "tangent-space",
+    "non-critical",
+    "lightmap light",
+    "report key is valid"
+   ]
+  }
+ },
+ "datas": {
+  "global_section_mopp_code_data": {
+   "flags": 0,
+   "alignment_bits": 4,
+   "max_size": 393216,
+   "max_size_string": "k_maximum_structure_bsp_cluster_visibility_mopp_size"
+  },
+  "error_report_string_data": {
+   "flags": 2,
+   "alignment_bits": 0,
+   "max_size": 8192,
+   "max_size_string": "MAXIMUM_ERROR_REPORT_STRING_LENGTH+1"
+  }
+ },
+ "struct_versions": {
+  "global_geometry_section_struct_2": {
+   "0": "global_geometry_section_struct__v0",
+   "1": "global_geometry_section_struct_2"
+  }
+ }
+}

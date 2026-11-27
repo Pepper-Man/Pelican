@@ -1,0 +1,1204 @@
+{
+ "name": "creature",
+ "tag": "crea",
+ "version": 1,
+ "flags": 9,
+ "parent_tag": "obje",
+ "block": "creature_block",
+ "blocks": {
+  "phantom_types_block": {
+   "max_count": 16,
+   "struct": "phantom_types_block_struct",
+   "max_count_string": "k_maximum_phantom_types_per_physics_model"
+  },
+  "materials_block": {
+   "max_count": 64,
+   "struct": "materials_block_struct",
+   "max_count_string": "k_maximum_materials_per_physics_model",
+   "element_label_callback": "halo2_mcc_tool.exe 0x6999A0",
+   "element_label": "materials"
+  },
+  "phantoms_block": {
+   "max_count": 1024,
+   "struct": "phantoms_block_struct",
+   "max_count_string": "k_maximum_phantoms_per_physics_model"
+  },
+  "spheres_block": {
+   "max_count": 1024,
+   "struct": "spheres_block_struct",
+   "max_count_string": "k_maximum_shapes_per_physics_model"
+  },
+  "pills_block": {
+   "max_count": 1024,
+   "struct": "pills_block_struct",
+   "max_count_string": "k_maximum_shapes_per_physics_model"
+  },
+  "creature_block": {
+   "max_count": 1,
+   "struct": "creature_block_struct",
+   "max_count_string": "1",
+   "display_name": "creature"
+  }
+ },
+ "structs": {
+  "creature_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 480,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "object",
+     "definition": "object_block_struct"
+    },
+    {
+     "type": "explanation",
+     "name": "$$$ CREATURE $$$",
+     "definition": ""
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "struct",
+     "name": "campaign metagame bucket",
+     "definition": "campaign_metagame_bucket_struct_2"
+    },
+    {
+     "type": "short_enum",
+     "name": "default team",
+     "definition": "default team"
+    },
+    {
+     "type": "short_enum",
+     "name": "motion sensor blip size",
+     "definition": "motion sensor blip size"
+    },
+    {
+     "type": "angle",
+     "name": "turning velocity maximum:degrees per second"
+    },
+    {
+     "type": "angle",
+     "name": "turning acceleration maximum:degrees per second squared"
+    },
+    {
+     "type": "real_fraction",
+     "name": "casual turning modifier:[0,1]"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "autoaim width:world units"
+    },
+    {
+     "type": "struct",
+     "name": "physics",
+     "definition": "character_physics_struct_2"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 64
+    },
+    {
+     "type": "tag_reference",
+     "name": "impact damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "impact shield damage#if not specified, uses 'impact damage'",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 32
+    },
+    {
+     "type": "explanation",
+     "name": "death and destruction",
+     "definition": ""
+    },
+    {
+     "type": "real_bounds",
+     "name": "destroy after death time:seconds#if non-zero, the creature will destroy itself upon death after this much time"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "campaign_metagame_bucket_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 2,
+   "fields": [
+    {
+     "type": "char_enum",
+     "name": "type",
+     "definition": "type_2"
+    },
+    {
+     "type": "char_enum",
+     "name": "class",
+     "definition": "class"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "cmtb"
+  },
+  "character_physics_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 160,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "real",
+     "name": "height standing"
+    },
+    {
+     "type": "real",
+     "name": "height crouching"
+    },
+    {
+     "type": "real",
+     "name": "radius"
+    },
+    {
+     "type": "real",
+     "name": "mass"
+    },
+    {
+     "type": "string_id",
+     "name": "living material name#collision material used when character is alive",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "string_id",
+     "name": "dead material name#collision material used when character is dead",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(c_global_material_type)",
+     "definition": 4
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 20
+    },
+    {
+     "type": "block",
+     "name": "dead sphere shapes",
+     "definition": "spheres_block"
+    },
+    {
+     "type": "block",
+     "name": "pill shapes",
+     "definition": "pills_block"
+    },
+    {
+     "type": "block",
+     "name": "sphere shapes",
+     "definition": "spheres_block"
+    },
+    {
+     "type": "explanation",
+     "name": "ground",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": "ground physics",
+     "definition": "character_physics_ground_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "flying",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": "flying physics",
+     "definition": "character_physics_flying_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "dead",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": "dead physics",
+     "definition": "character_physics_dead_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "sentinel",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": "sentinel physics",
+     "definition": "character_physics_sentinel_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "chpy"
+  },
+  "spheres_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "material*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_8"
+    },
+    {
+     "type": "real",
+     "name": "relative mass scale"
+    },
+    {
+     "type": "real_fraction",
+     "name": "friction"
+    },
+    {
+     "type": "real_fraction",
+     "name": "restitution"
+    },
+    {
+     "type": "real",
+     "name": "volume *"
+    },
+    {
+     "type": "real",
+     "name": "mass*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "phantom*",
+     "definition": "phantoms_block"
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real",
+     "name": "radius*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "rotation i*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "rotation j*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "rotation k*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "translation*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "materials_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "string_id",
+     "name": "global material name",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "short_block_index",
+     "name": "phantom type",
+     "definition": "phantom_types_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_7"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "phantom_types_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_5"
+    },
+    {
+     "type": "char_enum",
+     "name": "minimum size",
+     "definition": "minimum size"
+    },
+    {
+     "type": "char_enum",
+     "name": "maximum size",
+     "definition": "minimum size"
+    },
+    {
+     "type": "string_id",
+     "name": "marker name#you don't need this if you're just generating effects.  If empty it defaults to the up of the object"
+    },
+    {
+     "type": "string_id",
+     "name": "alignment marker name#you don't need this if you're just generating effects.  If empty it defaults to \"marker name\""
+    },
+    {
+     "type": "pad",
+     "name": "4*sizeof(real)",
+     "definition": 16
+    },
+    {
+     "type": "real",
+     "name": "linear dead radius#radius from linear motion origin in which acceleration is dead."
+    },
+    {
+     "type": "explanation",
+     "name": "Linear Motion",
+     "definition": "0 - means do nothing\nCENTER: motion towards marker position \nAXIS: motion towards marker axis, such that object is on the axis\nDIRECTION: motion along marker direction"
+    },
+    {
+     "type": "real",
+     "name": "center acc"
+    },
+    {
+     "type": "real",
+     "name": "center max vel"
+    },
+    {
+     "type": "real",
+     "name": "axis acc"
+    },
+    {
+     "type": "real",
+     "name": "axis max vel"
+    },
+    {
+     "type": "real",
+     "name": "direction acc"
+    },
+    {
+     "type": "real",
+     "name": "direction max vel"
+    },
+    {
+     "type": "pad",
+     "name": "8*sizeof(real)",
+     "definition": 32
+    },
+    {
+     "type": "explanation",
+     "name": "Angular Motion",
+     "definition": "0 - means do nothing\nALIGNMENT: algin objects in the phantom with the marker\nSPIN: spin the object about the marker axis"
+    },
+    {
+     "type": "explanation",
+     "name": "ANGULAR ACC NOT YET IMPLEMENTED",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "alignment acc"
+    },
+    {
+     "type": "real",
+     "name": "alignment max vel"
+    },
+    {
+     "type": "real",
+     "name": "spin acc"
+    },
+    {
+     "type": "real",
+     "name": "spin max vel"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "phantom_types_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_6"
+    },
+    {
+     "type": "char_enum",
+     "name": "minimum size",
+     "definition": "minimum size"
+    },
+    {
+     "type": "char_enum",
+     "name": "maximum size",
+     "definition": "minimum size"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "string_id",
+     "name": "marker name#you don't need this if you're just generating effects.  If empty it defaults to the up of the object"
+    },
+    {
+     "type": "string_id",
+     "name": "alignment marker name#you don't need this if you're just generating effects.  If empty it defaults to \"marker name\""
+    },
+    {
+     "type": "explanation",
+     "name": "Linear Motion",
+     "definition": "0 - means do nothing\nCENTER: motion towards marker position \nAXIS: motion towards marker axis, such that object is on the axis\nDIRECTION: motion along marker direction"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(real)",
+     "definition": 8
+    },
+    {
+     "type": "real",
+     "name": "hookes law e#0 if you don't want this to behave like spring.  1 is a good starting point if you do."
+    },
+    {
+     "type": "real",
+     "name": "linear dead radius#radius from linear motion origin in which acceleration is dead."
+    },
+    {
+     "type": "real",
+     "name": "center acc"
+    },
+    {
+     "type": "real",
+     "name": "center max vel"
+    },
+    {
+     "type": "real",
+     "name": "axis acc"
+    },
+    {
+     "type": "real",
+     "name": "axis max vel"
+    },
+    {
+     "type": "real",
+     "name": "direction acc"
+    },
+    {
+     "type": "real",
+     "name": "direction max vel"
+    },
+    {
+     "type": "pad",
+     "name": "7*sizeof(real)",
+     "definition": 28
+    },
+    {
+     "type": "explanation",
+     "name": "Angular Motion",
+     "definition": "0 - means do nothing\nALIGNMENT: algin objects in the phantom with the marker\nSPIN: spin the object about the marker axis"
+    },
+    {
+     "type": "real",
+     "name": "alignment hookes law e#0 if you don't want this to behave like spring.  1 is a good starting point if you do."
+    },
+    {
+     "type": "real",
+     "name": "alignment acc"
+    },
+    {
+     "type": "real",
+     "name": "alignment max vel"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(real)",
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "phantoms_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "pills_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "material*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_8"
+    },
+    {
+     "type": "real",
+     "name": "relative mass scale"
+    },
+    {
+     "type": "real_fraction",
+     "name": "friction"
+    },
+    {
+     "type": "real_fraction",
+     "name": "restitution"
+    },
+    {
+     "type": "real",
+     "name": "volume *"
+    },
+    {
+     "type": "real",
+     "name": "mass*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "phantom*",
+     "definition": "phantoms_block"
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real",
+     "name": "radius*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "bottom*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "top*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "character_physics_ground_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "angle",
+     "name": "maximum slope angle:degrees"
+    },
+    {
+     "type": "angle",
+     "name": "downhill falloff angle:degrees"
+    },
+    {
+     "type": "angle",
+     "name": "downhill cutoff angle:degrees"
+    },
+    {
+     "type": "angle",
+     "name": "uphill falloff angle:degrees"
+    },
+    {
+     "type": "angle",
+     "name": "uphill cutoff angle:degrees"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "real",
+     "name": "downhill velocity scale"
+    },
+    {
+     "type": "real",
+     "name": "uphill velocity scale"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "pad",
+     "name": "5*sizeof(real)",
+     "definition": 20
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "chgr"
+  },
+  "character_physics_flying_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 44,
+   "fields": [
+    {
+     "type": "angle",
+     "name": "bank angle:degrees#angle at which we bank left/right when sidestepping or turning while moving forwards"
+    },
+    {
+     "type": "real",
+     "name": "bank apply time:seconds#time it takes us to apply a bank"
+    },
+    {
+     "type": "real",
+     "name": "bank decay time:seconds#time it takes us to recover from a bank"
+    },
+    {
+     "type": "real",
+     "name": "pitch ratio#amount that we pitch up/down when moving up or down"
+    },
+    {
+     "type": "real",
+     "name": "max velocity:world units per second#max velocity when not crouching"
+    },
+    {
+     "type": "real",
+     "name": "max sidestep velocity:world units per second#max sideways or up/down velocity when not crouching"
+    },
+    {
+     "type": "real",
+     "name": "acceleration:world units per second squared"
+    },
+    {
+     "type": "real",
+     "name": "deceleration:world units per second squared"
+    },
+    {
+     "type": "angle",
+     "name": "angular velocity maximum:degrees per second#turn rate"
+    },
+    {
+     "type": "angle",
+     "name": "angular acceleration maximum:degrees per second squared#turn acceleration rate"
+    },
+    {
+     "type": "real",
+     "name": "crouch velocity modifier:[0,1]#how much slower we fly if crouching (zero = same speed)"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "chfl"
+  },
+  "character_physics_dead_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "chdd"
+  },
+  "character_physics_sentinel_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "chsn"
+  }
+ },
+ "enums_flags": {
+  "flags_3": {
+   "options": [
+    "unused",
+    "infection form",
+    "immune to falling damage",
+    "rotate while airborne",
+    "zapped by shields",
+    "attach upon impact",
+    "not on motion sensor"
+   ]
+  },
+  "type_2": {
+   "options": [
+    "brute",
+    "grunt",
+    "jackal",
+    "skirmisher",
+    "marine",
+    "spartan",
+    "bugger",
+    "hunter",
+    "flood_infection",
+    "flood_carrier",
+    "flood_combat",
+    "flood_pure",
+    "sentinel",
+    "elite",
+    "engineer",
+    "mule",
+    "turret",
+    "mongoose",
+    "warthog",
+    "scorpion",
+    "hornet",
+    "pelican",
+    "revenant",
+    "seraph",
+    "shade",
+    "watchtower",
+    "ghost",
+    "chopper",
+    "mauler",
+    "wraith",
+    "banshee",
+    "phantom",
+    "scarab",
+    "guntower",
+    "tuning_fork",
+    "broadsword",
+    "mammoth",
+    "lich",
+    "mantis",
+    "wasp",
+    "phaeton",
+    "bishop",
+    "knight",
+    "pawn",
+    "engineer_recharge_station"
+   ]
+  },
+  "class": {
+   "options": [
+    "infantry",
+    "leader",
+    "hero",
+    "specialist",
+    "light vehicle",
+    "heavy vehicle",
+    "giant vehicle",
+    "standard vehicle"
+   ]
+  },
+  "default team": {
+   "options": [
+    "default",
+    "player",
+    "human",
+    "covenant",
+    "flood",
+    "sentinel",
+    "heretic",
+    "prophet",
+    "unused8",
+    "unused9",
+    "unused10",
+    "unused11",
+    "unused12",
+    "unused13",
+    "unused14",
+    "unused15"
+   ]
+  },
+  "motion sensor blip size": {
+   "options": [
+    "medium",
+    "small",
+    "large"
+   ]
+  },
+  "flags_4": {
+   "options": [
+    "centered_at_origin",
+    "shape spherical",
+    "use player physics",
+    "climb any surface",
+    "flying",
+    "not physical",
+    "dead character collision group"
+   ]
+  },
+  "flags_5": {
+   "options": [
+    "generates effects",
+    "use acc as force",
+    "negates gravity",
+    "ignores players",
+    "ignores bipeds"
+   ]
+  },
+  "minimum size": {
+   "options": [
+    "default",
+    "tiny",
+    "small",
+    "medium",
+    "large",
+    "huge",
+    "extra huge"
+   ]
+  },
+  "flags_6": {
+   "options": [
+    "generates effects",
+    "use acc as force",
+    "negates gravity",
+    "ignores players",
+    "ignores nonplayers",
+    "ignores bipeds",
+    "ignores vehicles",
+    "ignores weapons",
+    "ignores equipment",
+    "ignores garbage",
+    "ignores projectiles",
+    "ignores scenery",
+    "ignores machines",
+    "ignores controls",
+    "ignores light fixtures",
+    "ignores sound scenery",
+    "ignores crates",
+    "ignores creatures",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "localizes physics",
+    "disable linear damping",
+    "disable angular damping",
+    "ignores dead bipeds"
+   ]
+  },
+  "flags_7": {
+   "options": [
+    "does not collide with fixed bodies"
+   ]
+  },
+  "flags_8": {
+   "options": [
+    "unused"
+   ]
+  }
+ },
+ "struct_versions": {
+  "phantom_types_block_struct": {
+   "0": "phantom_types_block_struct__v0",
+   "1": "phantom_types_block_struct"
+  }
+ }
+}

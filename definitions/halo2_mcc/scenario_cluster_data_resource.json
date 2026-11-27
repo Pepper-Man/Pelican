@@ -1,0 +1,654 @@
+{
+ "name": "scenario_cluster_data_resource",
+ "tag": "clu*",
+ "version": 1,
+ "flags": 56,
+ "block": "scenario_cluster_data_resource_block",
+ "blocks": {
+  "structure_bsp_background_sound_palette_block": {
+   "max_count": 64,
+   "struct": "structure_bsp_background_sound_palette_block_struct",
+   "max_count_string": "k_maximum_cluster_sound_palette_entries_per_structure"
+  },
+  "scenario_cluster_background_sounds_block": {
+   "max_count": 512,
+   "struct": "scenario_cluster_background_sounds_block_struct",
+   "max_count_string": "MAXIMUM_CLUSTERS_PER_STRUCTURE"
+  },
+  "structure_bsp_sound_environment_palette_block": {
+   "max_count": 64,
+   "struct": "structure_bsp_sound_environment_palette_block_struct",
+   "max_count_string": "k_maximum_cluster_sound_palette_entries_per_structure"
+  },
+  "scenario_cluster_sound_environments_block": {
+   "max_count": 512,
+   "struct": "scenario_cluster_sound_environments_block_struct",
+   "max_count_string": "MAXIMUM_CLUSTERS_PER_STRUCTURE"
+  },
+  "scenario_cluster_points_block": {
+   "max_count": 512,
+   "struct": "scenario_cluster_points_block_struct",
+   "max_count_string": "MAXIMUM_CLUSTERS_PER_STRUCTURE"
+  },
+  "structure_bsp_weather_palette_block": {
+   "max_count": 32,
+   "struct": "structure_bsp_weather_palette_block_struct",
+   "max_count_string": "MAXIMUM_WEATHER_PALETTE_ENTRIES_PER_STRUCTURE"
+  },
+  "scenario_cluster_weather_properties_block": {
+   "max_count": 512,
+   "struct": "scenario_cluster_weather_properties_block_struct",
+   "max_count_string": "MAXIMUM_CLUSTERS_PER_STRUCTURE"
+  },
+  "scenario_atmospheric_fog_mixer_block": {
+   "max_count": 2,
+   "struct": "scenario_atmospheric_fog_mixer_block_struct",
+   "max_count_string": "k_maximum_mixers_per_scenario_atmospheric_fog_palette_entry",
+   "display_name": "mixers"
+  },
+  "scenario_atmospheric_fog_palette": {
+   "max_count": 127,
+   "struct": "scenario_atmospheric_fog_palette_struct",
+   "max_count_string": "MAXIMUM_ATMOSPHERIC_FOG_PALETTE_ENTRIES_PER_SCENARIO"
+  },
+  "scenario_cluster_atmospheric_fog_properties_block": {
+   "max_count": 512,
+   "struct": "scenario_cluster_atmospheric_fog_properties_block_struct",
+   "max_count_string": "MAXIMUM_CLUSTERS_PER_STRUCTURE"
+  },
+  "scenario_cluster_data_block": {
+   "max_count": 16,
+   "struct": "scenario_cluster_data_block_struct",
+   "max_count_string": "MAXIMUM_STRUCTURE_BSPS_PER_SCENARIO"
+  },
+  "scenario_cluster_data_resource_block": {
+   "max_count": 1,
+   "struct": "scenario_cluster_data_resource_block_struct",
+   "max_count_string": "1",
+   "display_name": "scenario_cluster_data_resource"
+  }
+ },
+ "structs": {
+  "scenario_cluster_data_resource_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 60,
+   "fields": [
+    {
+     "type": "block",
+     "name": "cluster data",
+     "definition": "scenario_cluster_data_block"
+    },
+    {
+     "type": "block",
+     "name": "background sound palette",
+     "definition": "structure_bsp_background_sound_palette_block"
+    },
+    {
+     "type": "block",
+     "name": "sound environment palette",
+     "definition": "structure_bsp_sound_environment_palette_block"
+    },
+    {
+     "type": "block",
+     "name": "weather palette",
+     "definition": "structure_bsp_weather_palette_block"
+    },
+    {
+     "type": "block",
+     "name": "atmospheric fog palette",
+     "definition": "scenario_atmospheric_fog_palette"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_cluster_data_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "bsp*^",
+     "definition": {
+      "flags": 2,
+      "allowed": [
+       "sbsp"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "background sounds*",
+     "definition": "scenario_cluster_background_sounds_block"
+    },
+    {
+     "type": "block",
+     "name": "sound environments*",
+     "definition": "scenario_cluster_sound_environments_block"
+    },
+    {
+     "type": "long_integer",
+     "name": "bsp checksum*"
+    },
+    {
+     "type": "block",
+     "name": "cluster centroids*",
+     "definition": "scenario_cluster_points_block"
+    },
+    {
+     "type": "block",
+     "name": "weather properties*",
+     "definition": "scenario_cluster_weather_properties_block"
+    },
+    {
+     "type": "block",
+     "name": "atmospheric fog properties*",
+     "definition": "scenario_cluster_atmospheric_fog_properties_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_cluster_background_sounds_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "type^",
+     "definition": "structure_bsp_background_sound_palette_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_bsp_background_sound_palette_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 116,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "tag_reference",
+     "name": "background sound",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "lsnd"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "inside cluster sound#play this only when the player is inside the cluster",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "lsnd"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": "5*sizeof(long)",
+     "definition": 20
+    },
+    {
+     "type": "real",
+     "name": "cutoff distance"
+    },
+    {
+     "type": "long_flags",
+     "name": "scale flags",
+     "definition": "scale flags"
+    },
+    {
+     "type": "real_fraction",
+     "name": "interior scale"
+    },
+    {
+     "type": "real_fraction",
+     "name": "portal scale"
+    },
+    {
+     "type": "real_fraction",
+     "name": "exterior scale"
+    },
+    {
+     "type": "real",
+     "name": "interpolation speed:1/sec"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_cluster_sound_environments_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "type^",
+     "definition": "structure_bsp_sound_environment_palette_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_bsp_sound_environment_palette_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "tag_reference",
+     "name": "sound environment",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "snde"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "cutoff distance"
+    },
+    {
+     "type": "real",
+     "name": "interpolation speed:1/sec"
+    },
+    {
+     "type": "pad",
+     "name": "6*sizeof(long)",
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_cluster_points_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "centroid*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_cluster_weather_properties_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "type^",
+     "definition": "structure_bsp_weather_palette_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_bsp_weather_palette_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 152,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "tag_reference",
+     "name": "weather system",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "weat"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "k_tag_string_length",
+     "definition": 32
+    },
+    {
+     "type": "tag_reference",
+     "name": "wind",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "wind"
+      ]
+     }
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "wind direction"
+    },
+    {
+     "type": "real",
+     "name": "wind magnitude"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(word)",
+     "definition": 4
+    },
+    {
+     "type": "string",
+     "name": "wind scale function"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_cluster_atmospheric_fog_properties_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "type^",
+     "definition": "scenario_atmospheric_fog_palette"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_atmospheric_fog_palette_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 256,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^"
+    },
+    {
+     "type": "explanation",
+     "name": "ATMOSPHERIC FOG",
+     "definition": ""
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "color"
+    },
+    {
+     "type": "real",
+     "name": "spread distance:world units#how far fog spreads into adjacent clusters - 0 defaults to 1"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "real_fraction",
+     "name": "maximum density:[0,1]#fog density is clamped to this value"
+    },
+    {
+     "type": "real",
+     "name": "start distance:world units#before this distance there is no fog"
+    },
+    {
+     "type": "real",
+     "name": "opaque distance:world units#the fog becomes opaque (maximum density) at this distance from the viewer"
+    },
+    {
+     "type": "explanation",
+     "name": "SECONDARY FOG",
+     "definition": ""
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "color"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "real_fraction",
+     "name": "maximum density:[0,1]#fog density is clamped to this value"
+    },
+    {
+     "type": "real",
+     "name": "start distance:world units#before this distance there is no fog"
+    },
+    {
+     "type": "real",
+     "name": "opaque distance:world units#the fog becomes opaque (maximum density) at this distance from the viewer"
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "explanation",
+     "name": "PLANAR FOG OVERRIDE",
+     "definition": "Planar fog, if present, is interpolated towards these values."
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "planar color"
+    },
+    {
+     "type": "real_fraction",
+     "name": "planar max density:[0,1]"
+    },
+    {
+     "type": "real_fraction",
+     "name": "planar override amount:[0,1]"
+    },
+    {
+     "type": "real",
+     "name": "planar min distance bias:world units#don't ask"
+    },
+    {
+     "type": "pad",
+     "name": "11*sizeof(long)",
+     "definition": 44
+    },
+    {
+     "type": "explanation",
+     "name": "PATCHY FOG",
+     "definition": ""
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "patchy color"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real_rgb_color)",
+     "definition": 12
+    },
+    {
+     "type": "fraction_bounds",
+     "name": "patchy density:[0,1]"
+    },
+    {
+     "type": "real_bounds",
+     "name": "patchy distance:world units"
+    },
+    {
+     "type": "pad",
+     "name": "8*sizeof(long)",
+     "definition": 32
+    },
+    {
+     "type": "tag_reference",
+     "name": "patchy fog",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "fpch"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "mixers",
+     "definition": "scenario_atmospheric_fog_mixer_block"
+    },
+    {
+     "type": "explanation",
+     "name": "BLOOM OVERRIDE",
+     "definition": ""
+    },
+    {
+     "type": "real_fraction",
+     "name": "amount:[0,1]"
+    },
+    {
+     "type": "real_fraction",
+     "name": "threshold:[0,1]"
+    },
+    {
+     "type": "real_fraction",
+     "name": "brightness:[0,1]"
+    },
+    {
+     "type": "real",
+     "name": "gamma power"
+    },
+    {
+     "type": "explanation",
+     "name": "CAMERA IMMERSION OVERRIDE",
+     "definition": ""
+    },
+    {
+     "type": "word_flags",
+     "name": "camera immersion flags",
+     "definition": "camera immersion flags"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_atmospheric_fog_mixer_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "pad",
+     "name": "sizeof(dword)",
+     "definition": 4
+    },
+    {
+     "type": "string_id",
+     "name": "atmospheric fog source:from scenario atmospheric fog palette"
+    },
+    {
+     "type": "string_id",
+     "name": "interpolator:from scenario interpolators"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "scale flags": {
+   "options": [
+    "override default scale",
+    "use adjacent cluster as portal scale",
+    "use adjacent cluster as exterior scale",
+    "scale with weather intensity"
+   ]
+  },
+  "camera immersion flags": {
+   "options": [
+    "disable atmospheric fog",
+    "disable secondary fog",
+    "disable planar fog",
+    "invert planar fog priorities",
+    "disable water"
+   ]
+  }
+ }
+}

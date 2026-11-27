@@ -1,0 +1,82 @@
+{
+ "name": "colony",
+ "tag": "coln",
+ "version": 4,
+ "flags": 8,
+ "block": "colony_block",
+ "blocks": {
+  "colony_block": {
+   "max_count": 1,
+   "struct": "colony_block_struct",
+   "max_count_string": "1",
+   "display_name": "colony"
+  }
+ },
+ "structs": {
+  "colony_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 76,
+   "fields": [
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "real_bounds",
+     "name": "radius"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "real_argb_color",
+     "name": "debug color"
+    },
+    {
+     "type": "tag_reference",
+     "name": "base map",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "detail map",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "unused"
+   ]
+  }
+ }
+}

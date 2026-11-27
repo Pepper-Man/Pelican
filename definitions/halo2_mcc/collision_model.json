@@ -1,0 +1,2027 @@
+{
+ "name": "collision_model",
+ "tag": "coll",
+ "version": 10,
+ "flags": 9,
+ "block": "collision_model_block",
+ "blocks": {
+  "error_report_vertices_block": {
+   "max_count": 1048576,
+   "struct": "error_report_vertices_block_struct",
+   "max_count_string": "MAXIMUM_VERTICES_PER_ERROR_REPORT",
+   "display_name": "error report vertex"
+  },
+  "error_report_vectors_block": {
+   "max_count": 1048576,
+   "struct": "error_report_vectors_block_struct",
+   "max_count_string": "MAXIMUM_VECTORS_PER_ERROR_REPORT",
+   "display_name": "error report vector"
+  },
+  "error_report_lines_block": {
+   "max_count": 1048576,
+   "struct": "error_report_lines_block_struct",
+   "max_count_string": "MAXIMUM_LINES_PER_ERROR_REPORT",
+   "display_name": "error report line"
+  },
+  "error_report_triangles_block": {
+   "max_count": 1048576,
+   "struct": "error_report_triangles_block_struct",
+   "max_count_string": "MAXIMUM_TRIANGLES_PER_ERROR_REPORT",
+   "display_name": "error report triangle"
+  },
+  "error_report_quads_block": {
+   "max_count": 1048576,
+   "struct": "error_report_quads_block_struct",
+   "max_count_string": "MAXIMUM_QUADS_PER_ERROR_REPORT",
+   "display_name": "error report quad"
+  },
+  "error_report_comments_block": {
+   "max_count": 1048576,
+   "struct": "error_report_comments_block_struct",
+   "max_count_string": "MAXIMUM_COMMENTS_PER_ERROR_REPORT",
+   "display_name": "error report comment"
+  },
+  "error_reports_block": {
+   "max_count": 1048576,
+   "struct": "error_reports_block_struct",
+   "max_count_string": "MAXIMUM_REPORTS_PER_ERROR_REPORT_CATEGORY",
+   "display_name": "error report"
+  },
+  "global_error_report_categories_block": {
+   "max_count": 64,
+   "struct": "global_error_report_categories_block_struct",
+   "max_count_string": "MAXIMUM_ERROR_REPORT_CATEGORIES",
+   "display_name": "error report category"
+  },
+  "collision_model_material_block": {
+   "max_count": 32,
+   "struct": "collision_model_material_block_struct",
+   "max_count_string": "MAXIMUM_MATERIALS_PER_MODEL",
+   "display_name": "material"
+  },
+  "large_bsp3d_nodes_block": {
+   "max_count": 131072,
+   "struct": "large_bsp3d_nodes_block_struct",
+   "max_count_string": "MAXIMUM_NODES_PER_BSP3D",
+   "display_name": "bsp3d node"
+  },
+  "planes_block": {
+   "max_count": 65536,
+   "struct": "planes_block_struct",
+   "max_count_string": "MAXIMUM_PLANES_PER_BSP3D"
+  },
+  "large_leaves_block": {
+   "max_count": 65536,
+   "struct": "large_leaves_block_struct",
+   "max_count_string": "MAXIMUM_LEAVES_PER_BSP3D",
+   "display_name": "leaf"
+  },
+  "large_bsp2d_references_block": {
+   "max_count": 131072,
+   "struct": "large_bsp2d_references_block_struct",
+   "max_count_string": "MAXIMUM_BSP2D_REFERENCES_PER_COLLISION_BSP",
+   "display_name": "bsp2d reference"
+  },
+  "large_bsp2d_nodes_block": {
+   "max_count": 131072,
+   "struct": "large_bsp2d_nodes_block_struct",
+   "max_count_string": "MAXIMUM_NODES_PER_BSP2D",
+   "display_name": "bsp2d node"
+  },
+  "large_surfaces_block": {
+   "max_count": 131072,
+   "struct": "large_surfaces_block_struct",
+   "max_count_string": "MAXIMUM_SURFACES_PER_COLLISION_BSP",
+   "display_name": "surface"
+  },
+  "large_edges_block": {
+   "max_count": 262144,
+   "struct": "large_edges_block_struct",
+   "max_count_string": "MAXIMUM_EDGES_PER_COLLISION_BSP",
+   "display_name": "edge"
+  },
+  "large_vertices_block": {
+   "max_count": 131072,
+   "struct": "large_vertices_block_struct",
+   "max_count_string": "MAXIMUM_VERTICES_PER_COLLISION_BSP",
+   "display_name": "vertex"
+  },
+  "small_bsp3d_nodes_block": {
+   "max_count": 131072,
+   "struct": "small_bsp3d_nodes_block_struct",
+   "max_count_string": "MAXIMUM_NODES_PER_BSP3D"
+  },
+  "leaves_block": {
+   "max_count": 65536,
+   "struct": "leaves_block_struct",
+   "max_count_string": "MAXIMUM_LEAVES_PER_BSP3D"
+  },
+  "bsp2d_references_block": {
+   "max_count": 131072,
+   "struct": "bsp2d_references_block_struct",
+   "max_count_string": "MAXIMUM_BSP2D_REFERENCES_PER_COLLISION_BSP"
+  },
+  "bsp2d_nodes_block": {
+   "max_count": 131072,
+   "struct": "bsp2d_nodes_block_struct",
+   "max_count_string": "MAXIMUM_NODES_PER_BSP2D"
+  },
+  "surfaces_block": {
+   "max_count": 131072,
+   "struct": "surfaces_block_struct",
+   "max_count_string": "MAXIMUM_SURFACES_PER_COLLISION_BSP"
+  },
+  "edges_block": {
+   "max_count": 262144,
+   "struct": "edges_block_struct",
+   "max_count_string": "MAXIMUM_EDGES_PER_COLLISION_BSP"
+  },
+  "vertices_block": {
+   "max_count": 131072,
+   "struct": "vertices_block_struct",
+   "max_count_string": "MAXIMUM_VERTICES_PER_COLLISION_BSP"
+  },
+  "bsp3d_nodes_block": {
+   "max_count": 131072,
+   "struct": "bsp3d_nodes_block_struct",
+   "max_count_string": "MAXIMUM_NODES_PER_BSP3D"
+  },
+  "collision_model_bsp_block": {
+   "max_count": 64,
+   "struct": "collision_model_bsp_block_struct",
+   "max_count_string": "MAXIMUM_BSPS_PER_COLLISION_REGION",
+   "display_name": "bsp"
+  },
+  "collision_bsp_physics_block": {
+   "max_count": 1024,
+   "struct": "collision_bsp_physics_block_struct",
+   "max_count_string": "(1024)"
+  },
+  "collision_model_permutation_block": {
+   "max_count": 32,
+   "struct": "collision_model_permutation_block_struct",
+   "max_count_string": "MAXIMUM_PERMUTATIONS_PER_MODEL_REGION"
+  },
+  "collision_model_region_block": {
+   "max_count": 16,
+   "struct": "collision_model_region_block_struct",
+   "max_count_string": "MAXIMUM_REGIONS_PER_MODEL",
+   "display_name": "region"
+  },
+  "collision_model_node_block": {
+   "max_count": 255,
+   "struct": "collision_model_node_block_struct",
+   "max_count_string": "MAXIMUM_NODES_PER_MODEL"
+  },
+  "collision_model_pathfinding_sphere_block": {
+   "max_count": 32,
+   "struct": "collision_model_pathfinding_sphere_block_struct",
+   "max_count_string": "MAXIMUM_PATHFINDING_SPHERES_PER_COLLISION_MODEL",
+   "display_name": "sphere"
+  },
+  "tag_import_file_block": {
+   "max_count": 1024,
+   "struct": "tag_import_file_block_struct",
+   "max_count_string": "MAXIMUM_FILES_PER_TAG_IMPORT_INFO",
+   "display_name": "import file"
+  },
+  "global_tag_import_info_block": {
+   "max_count": 1,
+   "struct": "global_tag_import_info_block_struct",
+   "max_count_string": "1",
+   "display_name": "import info"
+  },
+  "collision_model_block": {
+   "max_count": 1,
+   "struct": "collision_model_block_struct",
+   "max_count_string": "1",
+   "display_name": "collision_model"
+  }
+ },
+ "structs": {
+  "collision_model_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 664,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "OLD damage resistance",
+     "definition": "OLD_global_damage_resistance_struct_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "block",
+     "name": "errors*",
+     "definition": "global_error_report_categories_block"
+    },
+    {
+     "type": "block",
+     "name": "materials*",
+     "definition": "collision_model_material_block"
+    },
+    {
+     "type": "block",
+     "name": "regions*",
+     "definition": "collision_model_region_block"
+    },
+    {
+     "type": "block",
+     "name": "pathfinding spheres*",
+     "definition": "collision_model_pathfinding_sphere_block"
+    },
+    {
+     "type": "block",
+     "name": "nodes*",
+     "definition": "collision_model_node_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "OLD_global_damage_resistance_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 600,
+   "fields": [
+    {
+     "type": "pad",
+     "name": "150*sizeof(long)",
+     "definition": 600
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "DREZ"
+  },
+  "global_error_report_categories_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 680,
+   "fields": [
+    {
+     "type": "long_string",
+     "name": "name^*"
+    },
+    {
+     "type": "short_enum",
+     "name": "report type*",
+     "definition": "report type"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags*",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "101*sizeof(long)",
+     "definition": 404
+    },
+    {
+     "type": "block",
+     "name": "reports*",
+     "definition": "error_reports_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_reports_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 644,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type*",
+     "definition": "report type"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags*",
+     "definition": "flags"
+    },
+    {
+     "type": "data",
+     "name": "text*",
+     "definition": "error_report_string_data"
+    },
+    {
+     "type": "string",
+     "name": "source filename*"
+    },
+    {
+     "type": "long_integer",
+     "name": "source line number*"
+    },
+    {
+     "type": "block",
+     "name": "vertices*",
+     "definition": "error_report_vertices_block"
+    },
+    {
+     "type": "block",
+     "name": "vectors*",
+     "definition": "error_report_vectors_block"
+    },
+    {
+     "type": "block",
+     "name": "lines*",
+     "definition": "error_report_lines_block"
+    },
+    {
+     "type": "block",
+     "name": "triangles*",
+     "definition": "error_report_triangles_block"
+    },
+    {
+     "type": "block",
+     "name": "quads*",
+     "definition": "error_report_quads_block"
+    },
+    {
+     "type": "block",
+     "name": "comments*",
+     "definition": "error_report_comments_block"
+    },
+    {
+     "type": "pad",
+     "name": "95*sizeof(long)",
+     "definition": 380
+    },
+    {
+     "type": "long_integer",
+     "name": "report key*"
+    },
+    {
+     "type": "long_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "bounds x*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "bounds y*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "bounds z*"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "pad",
+     "name": "21*sizeof(long)",
+     "definition": 84
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_vertices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 52,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "real",
+     "name": "screen size*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_vectors_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_2"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_2"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "normal*"
+    },
+    {
+     "type": "real",
+     "name": "screen length*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_lines_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "array",
+     "name": "points*",
+     "definition": "points_array"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_3": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_3": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "points_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_3"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_3"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_triangles_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 112,
+   "fields": [
+    {
+     "type": "array",
+     "name": "points*",
+     "definition": "points_array_2"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_4": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_4": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "points_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_4"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_4"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_quads_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 144,
+   "fields": [
+    {
+     "type": "array",
+     "name": "points*",
+     "definition": "points_array_3"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_5": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_5": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "points_struct_3": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_5"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_5"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_comments_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "data",
+     "name": "text*",
+     "definition": "error_report_string_data"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_6"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_6"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_6": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_6": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision_model_material_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision_model_region_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "block",
+     "name": "permutations*",
+     "definition": "collision_model_permutation_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision_model_permutation_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 96,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "pad",
+     "name": "6*sizeof(long)",
+     "definition": 24
+    },
+    {
+     "type": "block",
+     "name": "bsps*",
+     "definition": "collision_model_bsp_block"
+    },
+    {
+     "type": "block",
+     "name": "bsp_physics*",
+     "definition": "collision_bsp_physics_block"
+    },
+    {
+     "type": "pad",
+     "name": "11*sizeof(long)",
+     "definition": 44
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision_model_bsp_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 100,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "struct",
+     "name": "bsp*",
+     "definition": "global_collision_bsp_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_collision_bsp_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 96,
+   "fields": [
+    {
+     "type": "block",
+     "name": "bsp3d nodes*",
+     "definition": "large_bsp3d_nodes_block"
+    },
+    {
+     "type": "block",
+     "name": "planes*",
+     "definition": "planes_block"
+    },
+    {
+     "type": "block",
+     "name": "leaves*",
+     "definition": "large_leaves_block"
+    },
+    {
+     "type": "block",
+     "name": "bsp2d references*",
+     "definition": "large_bsp2d_references_block"
+    },
+    {
+     "type": "block",
+     "name": "bsp2d nodes*",
+     "definition": "large_bsp2d_nodes_block"
+    },
+    {
+     "type": "block",
+     "name": "surfaces*",
+     "definition": "large_surfaces_block"
+    },
+    {
+     "type": "block",
+     "name": "edges*",
+     "definition": "large_edges_block"
+    },
+    {
+     "type": "block",
+     "name": "vertices*",
+     "definition": "large_vertices_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "cbsp"
+  },
+  "large_bsp3d_nodes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "plane*"
+    },
+    {
+     "type": "long_integer",
+     "name": "back child*"
+    },
+    {
+     "type": "long_integer",
+     "name": "front child*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "planes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "real_plane_3d",
+     "name": "plane*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "large_leaves_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "word_flags",
+     "name": "flags*",
+     "definition": "flags_2"
+    },
+    {
+     "type": "short_integer",
+     "name": "bsp2d reference count*"
+    },
+    {
+     "type": "long_integer",
+     "name": "first bsp2d reference*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "large_bsp2d_references_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "plane*"
+    },
+    {
+     "type": "long_integer",
+     "name": "bsp2d node*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "large_bsp2d_nodes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "real_plane_2d",
+     "name": "plane*"
+    },
+    {
+     "type": "long_integer",
+     "name": "left child*"
+    },
+    {
+     "type": "long_integer",
+     "name": "right child*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "large_surfaces_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "plane*"
+    },
+    {
+     "type": "long_integer",
+     "name": "first edge*"
+    },
+    {
+     "type": "byte_flags",
+     "name": "flags*",
+     "definition": "flags_3"
+    },
+    {
+     "type": "char_integer",
+     "name": "breakable surface*"
+    },
+    {
+     "type": "short_integer",
+     "name": "material*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "large_edges_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "start vertex*"
+    },
+    {
+     "type": "long_integer",
+     "name": "end vertex*"
+    },
+    {
+     "type": "long_integer",
+     "name": "forward edge*"
+    },
+    {
+     "type": "long_integer",
+     "name": "reverse edge*"
+    },
+    {
+     "type": "long_integer",
+     "name": "left surface*"
+    },
+    {
+     "type": "long_integer",
+     "name": "right surface*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "large_vertices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "point*"
+    },
+    {
+     "type": "long_integer",
+     "name": "first edge*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_collision_bsp_struct__v1": {
+   "guid": "00000000000000000000000000000000",
+   "size": 96,
+   "fields": [
+    {
+     "type": "block",
+     "name": "bsp3d nodes*",
+     "definition": "small_bsp3d_nodes_block"
+    },
+    {
+     "type": "block",
+     "name": "planes*",
+     "definition": "planes_block"
+    },
+    {
+     "type": "block",
+     "name": "leaves*",
+     "definition": "leaves_block"
+    },
+    {
+     "type": "block",
+     "name": "bsp2d references*",
+     "definition": "bsp2d_references_block"
+    },
+    {
+     "type": "block",
+     "name": "bsp2d nodes*",
+     "definition": "bsp2d_nodes_block"
+    },
+    {
+     "type": "block",
+     "name": "surfaces*",
+     "definition": "surfaces_block"
+    },
+    {
+     "type": "block",
+     "name": "edges*",
+     "definition": "edges_block"
+    },
+    {
+     "type": "block",
+     "name": "vertices*",
+     "definition": "vertices_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "cbsp"
+  },
+  "small_bsp3d_nodes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "plane*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_integer",
+     "name": "back child*"
+    },
+    {
+     "type": "short_integer",
+     "name": "front child*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "leaves_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "byte_flags",
+     "name": "flags*",
+     "definition": "flags_2"
+    },
+    {
+     "type": "char_integer",
+     "name": "bsp2d reference count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "first bsp2d reference*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "bsp2d_references_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "plane*"
+    },
+    {
+     "type": "short_integer",
+     "name": "bsp2d node*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "bsp2d_nodes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "real_plane_2d",
+     "name": "plane*"
+    },
+    {
+     "type": "short_integer",
+     "name": "left child*"
+    },
+    {
+     "type": "short_integer",
+     "name": "right child*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "surfaces_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "plane*"
+    },
+    {
+     "type": "short_integer",
+     "name": "first edge*"
+    },
+    {
+     "type": "byte_flags",
+     "name": "flags*",
+     "definition": "flags_3"
+    },
+    {
+     "type": "char_integer",
+     "name": "breakable surface*"
+    },
+    {
+     "type": "short_integer",
+     "name": "material*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "edges_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "start vertex*"
+    },
+    {
+     "type": "short_integer",
+     "name": "end vertex*"
+    },
+    {
+     "type": "short_integer",
+     "name": "forward edge*"
+    },
+    {
+     "type": "short_integer",
+     "name": "reverse edge*"
+    },
+    {
+     "type": "short_integer",
+     "name": "left surface*"
+    },
+    {
+     "type": "short_integer",
+     "name": "right surface*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "edges_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "start vertex*"
+    },
+    {
+     "type": "short_integer",
+     "name": "end vertex*"
+    },
+    {
+     "type": "short_integer",
+     "name": "forward edge*"
+    },
+    {
+     "type": "short_integer",
+     "name": "reverse edge*"
+    },
+    {
+     "type": "short_integer",
+     "name": "left surface*"
+    },
+    {
+     "type": "short_integer",
+     "name": "right surface*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "vertices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "point*"
+    },
+    {
+     "type": "short_integer",
+     "name": "first edge*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_collision_bsp_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 96,
+   "fields": [
+    {
+     "type": "block",
+     "name": "bsp3d nodes*",
+     "definition": "bsp3d_nodes_block"
+    },
+    {
+     "type": "block",
+     "name": "planes*",
+     "definition": "planes_block"
+    },
+    {
+     "type": "block",
+     "name": "leaves*",
+     "definition": "leaves_block"
+    },
+    {
+     "type": "block",
+     "name": "bsp2d references*",
+     "definition": "bsp2d_references_block"
+    },
+    {
+     "type": "block",
+     "name": "bsp2d nodes*",
+     "definition": "bsp2d_nodes_block"
+    },
+    {
+     "type": "block",
+     "name": "surfaces*",
+     "definition": "surfaces_block"
+    },
+    {
+     "type": "block",
+     "name": "edges*",
+     "definition": "edges_block"
+    },
+    {
+     "type": "block",
+     "name": "vertices*",
+     "definition": "vertices_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "cbsp"
+  },
+  "bsp3d_nodes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "skip",
+     "name": "sizeof(struct bsp3d_node)",
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision_bsp_physics_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "skip",
+     "name": "2*sizeof(hkVector4)",
+     "definition": 32
+    },
+    {
+     "type": "pad",
+     "name": "16",
+     "definition": 16
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "data",
+     "name": "mopp code data*",
+     "definition": "mopp_codes_data"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "algn",
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision_model_permutation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "block",
+     "name": "bsps*",
+     "definition": "collision_model_bsp_block"
+    },
+    {
+     "type": "block",
+     "name": "bsp_physics*",
+     "definition": "collision_bsp_physics_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision_model_pathfinding_sphere_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "node*",
+     "definition": "collision_model_node_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "real_point_3d",
+     "name": "center*"
+    },
+    {
+     "type": "real",
+     "name": "radius*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision_model_node_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "old_string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "parent node*",
+     "definition": "collision_model_node_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "next sibling node*",
+     "definition": "collision_model_node_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "first child node*",
+     "definition": "collision_model_node_block"
+    },
+    {
+     "type": "pad",
+     "name": "6*sizeof(long)",
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision_model_node_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "parent node*",
+     "definition": "collision_model_node_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "next sibling node*",
+     "definition": "collision_model_node_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "first child node*",
+     "definition": "collision_model_node_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision_model_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 76,
+   "fields": [
+    {
+     "type": "block",
+     "name": "import info*",
+     "definition": "global_tag_import_info_block"
+    },
+    {
+     "type": "block",
+     "name": "errors*",
+     "definition": "global_error_report_categories_block"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags*",
+     "definition": "flags_5"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 124
+    },
+    {
+     "type": "block",
+     "name": "materials*",
+     "definition": "collision_model_material_block"
+    },
+    {
+     "type": "block",
+     "name": "regions*",
+     "definition": "collision_model_region_block"
+    },
+    {
+     "type": "block",
+     "name": "pathfinding spheres*",
+     "definition": "collision_model_pathfinding_sphere_block"
+    },
+    {
+     "type": "block",
+     "name": "nodes*",
+     "definition": "collision_model_node_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_tag_import_info_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 596,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "build*"
+    },
+    {
+     "type": "long_string",
+     "name": "version*"
+    },
+    {
+     "type": "string",
+     "name": "import date*^"
+    },
+    {
+     "type": "string",
+     "name": "culprit*"
+    },
+    {
+     "type": "pad",
+     "name": "24*sizeof(long)",
+     "definition": 96
+    },
+    {
+     "type": "string",
+     "name": "import time*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "block",
+     "name": "files*",
+     "definition": "tag_import_file_block"
+    },
+    {
+     "type": "pad",
+     "name": "32*sizeof(long)",
+     "definition": 128
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "tag_import_file_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 540,
+   "fields": [
+    {
+     "type": "long_string",
+     "name": "path*^"
+    },
+    {
+     "type": "string",
+     "name": "modification date*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(file_last_modification_date)",
+     "definition": 8
+    },
+    {
+     "type": "pad",
+     "name": "22*sizeof(long)",
+     "definition": 88
+    },
+    {
+     "type": "long_integer",
+     "name": "checksum*:crc32"
+    },
+    {
+     "type": "long_integer",
+     "name": "size*:bytes"
+    },
+    {
+     "type": "data",
+     "name": "zipped data*",
+     "definition": "tag_import_file_zipped_data_definition"
+    },
+    {
+     "type": "pad",
+     "name": "32*sizeof(long)",
+     "definition": 128
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {
+  "node indices_array": {
+   "count": 4,
+   "struct": "node indices_struct"
+  },
+  "node weights_array": {
+   "count": 4,
+   "struct": "node weights_struct"
+  },
+  "node indices_array_2": {
+   "count": 4,
+   "struct": "node indices_struct_2"
+  },
+  "node weights_array_2": {
+   "count": 4,
+   "struct": "node weights_struct_2"
+  },
+  "node indices_array_3": {
+   "count": 4,
+   "struct": "node indices_struct_3"
+  },
+  "node weights_array_3": {
+   "count": 4,
+   "struct": "node weights_struct_3"
+  },
+  "points_array": {
+   "count": 2,
+   "struct": "points_struct"
+  },
+  "node indices_array_4": {
+   "count": 4,
+   "struct": "node indices_struct_4"
+  },
+  "node weights_array_4": {
+   "count": 4,
+   "struct": "node weights_struct_4"
+  },
+  "points_array_2": {
+   "count": 3,
+   "struct": "points_struct_2"
+  },
+  "node indices_array_5": {
+   "count": 4,
+   "struct": "node indices_struct_5"
+  },
+  "node weights_array_5": {
+   "count": 4,
+   "struct": "node weights_struct_5"
+  },
+  "points_array_3": {
+   "count": 4,
+   "struct": "points_struct_3"
+  },
+  "node indices_array_6": {
+   "count": 4,
+   "struct": "node indices_struct_6"
+  },
+  "node weights_array_6": {
+   "count": 4,
+   "struct": "node weights_struct_6"
+  }
+ },
+ "enums_flags": {
+  "report type": {
+   "options": [
+    "silent",
+    "comment",
+    "warning",
+    "error"
+   ]
+  },
+  "flags": {
+   "options": [
+    "rendered",
+    "tangent-space",
+    "non-critical",
+    "lightmap light",
+    "report key is valid"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "contains double-sided surfaces"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "two sided",
+    "invisible",
+    "climbable",
+    "breakable",
+    "invalid",
+    "conveyor"
+   ]
+  },
+  "flags_4": {
+   "options": [
+    "remains when open",
+    "vehicle only",
+    "with sectors"
+   ]
+  },
+  "flags_5": {
+   "options": [
+    "contains open edges"
+   ]
+  }
+ },
+ "datas": {
+  "error_report_string_data": {
+   "flags": 2,
+   "alignment_bits": 0,
+   "max_size": 8192,
+   "max_size_string": "MAXIMUM_ERROR_REPORT_STRING_LENGTH+1"
+  },
+  "mopp_codes_data": {
+   "flags": 0,
+   "alignment_bits": 4,
+   "max_size": 1048576,
+   "max_size_string": "k_maximum_mopp_codes_size"
+  },
+  "tag_import_file_zipped_data_definition": {
+   "flags": 5,
+   "alignment_bits": 0,
+   "max_size": 167772160,
+   "max_size_string": "MAXIMUM_TAG_IMPORT_FILE_ZIPPED_DATA_SIZE_IN_BYTES"
+  }
+ },
+ "struct_versions": {
+  "edges_block_struct": {
+   "0": "edges_block_struct__v0",
+   "1": "edges_block_struct"
+  },
+  "global_collision_bsp_struct_2": {
+   "0": "global_collision_bsp_struct__v0",
+   "1": "global_collision_bsp_struct__v1",
+   "2": "global_collision_bsp_struct_2"
+  },
+  "collision_model_permutation_block_struct": {
+   "0": "collision_model_permutation_block_struct__v0",
+   "1": "collision_model_permutation_block_struct"
+  },
+  "collision_model_node_block_struct": {
+   "0": "collision_model_node_block_struct__v0",
+   "1": "collision_model_node_block_struct"
+  },
+  "collision_model_block_struct": {
+   "0": "collision_model_block_struct__v0",
+   "1": "collision_model_block_struct"
+  }
+ }
+}

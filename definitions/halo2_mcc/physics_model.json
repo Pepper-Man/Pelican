@@ -1,0 +1,3801 @@
+{
+ "name": "physics_model",
+ "tag": "phmo",
+ "version": 2,
+ "flags": 8,
+ "block": "physics_model_block",
+ "blocks": {
+  "nodes_block": {
+   "max_count": 255,
+   "struct": "nodes_block_struct",
+   "max_count_string": "MAXIMUM_NODES_PER_MODEL"
+  },
+  "rigid_body_indices_block": {
+   "max_count": 64,
+   "struct": "rigid_body_indices_block_struct",
+   "max_count_string": "k_maximum_rigid_bodies_per_physics_model"
+  },
+  "permutations_block": {
+   "max_count": 32,
+   "struct": "permutations_block_struct",
+   "max_count_string": "MAXIMUM_PERMUTATIONS_PER_MODEL_REGION"
+  },
+  "regions_block": {
+   "max_count": 16,
+   "struct": "regions_block_struct",
+   "max_count_string": "MAXIMUM_REGIONS_PER_MODEL"
+  },
+  "rigid_bodies_block": {
+   "max_count": 64,
+   "struct": "rigid_bodies_block_struct",
+   "max_count_string": "k_maximum_rigid_bodies_per_physics_model",
+   "element_label_callback": "halo2_mcc_tool.exe 0x699810",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0x699810",
+    "label": [
+     {
+      "when": "{node|index} >= 0 && {node|index} < {/nodes|count} && {region|index} >= 0 && {region|index} < {/regions|count} && {permutattion|index} >= 0 && {permutattion|index} < {/regions[{region|index}]/permutations|count}",
+      "format": "{/nodes[{node|index}]/name} ({/regions[{region|index}]/name} {/regions[{region|index}]/permutations[{permutattion|index}]/name})"
+     },
+     {
+      "when": "{node|index} >= 0 && {node|index} < {/nodes|count} && {region|index} >= 0 && {region|index} < {/regions|count}",
+      "format": "{/nodes[{node|index}]/name} ({/regions[{region|index}]/name} NONE)"
+     },
+     {
+      "when": "{node|index} >= 0 && {node|index} < {/nodes|count}",
+      "format": "{/nodes[{node|index}]/name} (NONE NONE)"
+     },
+     {
+      "when": "{region|index} >= 0 && {region|index} < {/regions|count} && {permutattion|index} >= 0 && {permutattion|index} < {/regions[{region|index}]/permutations|count}",
+      "format": "NONE ({/regions[{region|index}]/name} {/regions[{region|index}]/permutations[{permutattion|index}]/name})"
+     },
+     {
+      "when": "{region|index} >= 0 && {region|index} < {/regions|count}",
+      "format": "NONE ({/regions[{region|index}]/name} NONE)"
+     },
+     {
+      "when": "1",
+      "format": "NONE (NONE NONE)"
+     }
+    ]
+   }
+  },
+  "phantom_types_block": {
+   "max_count": 16,
+   "struct": "phantom_types_block_struct",
+   "max_count_string": "k_maximum_phantom_types_per_physics_model"
+  },
+  "materials_block": {
+   "max_count": 64,
+   "struct": "materials_block_struct",
+   "max_count_string": "k_maximum_materials_per_physics_model",
+   "element_label_callback": "halo2_mcc_tool.exe 0x6999A0",
+   "element_label": "materials"
+  },
+  "phantoms_block": {
+   "max_count": 1024,
+   "struct": "phantoms_block_struct",
+   "max_count_string": "k_maximum_phantoms_per_physics_model"
+  },
+  "spheres_block": {
+   "max_count": 1024,
+   "struct": "spheres_block_struct",
+   "max_count_string": "k_maximum_shapes_per_physics_model"
+  },
+  "pills_block": {
+   "max_count": 1024,
+   "struct": "pills_block_struct",
+   "max_count_string": "k_maximum_shapes_per_physics_model"
+  },
+  "boxes_block": {
+   "max_count": 1024,
+   "struct": "boxes_block_struct",
+   "max_count_string": "k_maximum_shapes_per_physics_model"
+  },
+  "triangles_block": {
+   "max_count": 1024,
+   "struct": "triangles_block_struct",
+   "max_count_string": "k_maximum_shapes_per_physics_model"
+  },
+  "polyhedra_block": {
+   "max_count": 1024,
+   "struct": "polyhedra_block_struct",
+   "max_count_string": "k_maximum_shapes_per_physics_model"
+  },
+  "polyhedron_four_vectors_block": {
+   "max_count": 4096,
+   "struct": "polyhedron_four_vectors_block_struct",
+   "max_count_string": "k_maximum_four_vectors_per_physics_model"
+  },
+  "polyhedron_plane_equations_block": {
+   "max_count": 1024,
+   "struct": "polyhedron_plane_equations_block_struct",
+   "max_count_string": "k_maximum_plane_equations_per_physics_model"
+  },
+  "mass_distributions_block": {
+   "max_count": 256,
+   "struct": "mass_distributions_block_struct",
+   "max_count_string": "k_maximum_inertia_tensors_per_physics_model"
+  },
+  "lists_block": {
+   "max_count": 64,
+   "struct": "lists_block_struct",
+   "max_count_string": "k_maximum_rigid_bodies_per_physics_model"
+  },
+  "list_shapes_block": {
+   "max_count": 256,
+   "struct": "list_shapes_block_struct",
+   "max_count_string": "k_maximum_list_shapes_per_physics_model"
+  },
+  "mopps_block": {
+   "max_count": 64,
+   "struct": "mopps_block_struct",
+   "max_count_string": "k_maximum_rigid_bodies_per_physics_model"
+  },
+  "physics_model_constraint_edge_constraint_block": {
+   "max_count": 64,
+   "struct": "physics_model_constraint_edge_constraint_block_struct",
+   "max_count_string": "k_maximum_constraints_per_physics_model"
+  },
+  "physics_model_node_constraint_edge_block": {
+   "max_count": 4096,
+   "struct": "physics_model_node_constraint_edge_block_struct",
+   "max_count_string": "k_maximum_node_constraint_edges_per_physics_model",
+   "element_label_callback": "halo2_mcc_tool.exe 0x699A10",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0x699A10",
+    "label": [
+     {
+      "when": "({constraints|count} == 0 || any(constraints[*], flags & 1)) && {node a|index} != -1 && {node b|index} != -1",
+      "format": "*{/nodes[{node a|index}]/name}:{/nodes[{node b|index}]/name}"
+     },
+     {
+      "when": "({constraints|count} == 0 || any(constraints[*], flags & 1)) && {node a|index} != -1 && {node b|index} == -1",
+      "format": "*{/nodes[{node a|index}]/name}:parent"
+     },
+     {
+      "when": "({constraints|count} == 0 || any(constraints[*], flags & 1)) && {node a|index} == -1 && {node b|index} != -1",
+      "format": "*parent:{/nodes[{node b|index}]/name}"
+     },
+     {
+      "when": "({constraints|count} == 0 || any(constraints[*], flags & 1)) && {node a|index} == -1 && {node b|index} == -1",
+      "format": "*parent:parent"
+     },
+     {
+      "when": "(!({constraints|count} == 0 || any(constraints[*], flags & 1))) && {node a|index} != -1 && {node b|index} != -1",
+      "format": " {/nodes[{node a|index}]/name}:{/nodes[{node b|index}]/name}"
+     },
+     {
+      "when": "(!({constraints|count} == 0 || any(constraints[*], flags & 1))) && {node a|index} != -1 && {node b|index} == -1",
+      "format": " {/nodes[{node a|index}]/name}:parent"
+     },
+     {
+      "when": "(!({constraints|count} == 0 || any(constraints[*], flags & 1))) && {node a|index} == -1 && {node b|index} != -1",
+      "format": " parent:{/nodes[{node b|index}]/name}"
+     },
+     {
+      "when": "(!({constraints|count} == 0 || any(constraints[*], flags & 1))) && {node a|index} == -1 && {node b|index} == -1",
+      "format": " parent:parent"
+     }
+    ]
+   }
+  },
+  "hinge_constraints_block": {
+   "max_count": 64,
+   "struct": "hinge_constraints_block_struct",
+   "max_count_string": "k_maximum_constraints_per_physics_model"
+  },
+  "ragdoll_constraints_block": {
+   "max_count": 64,
+   "struct": "ragdoll_constraints_block_struct",
+   "max_count_string": "k_maximum_constraints_per_physics_model"
+  },
+  "tag_import_file_block": {
+   "max_count": 1024,
+   "struct": "tag_import_file_block_struct",
+   "max_count_string": "MAXIMUM_FILES_PER_TAG_IMPORT_INFO",
+   "display_name": "import file"
+  },
+  "global_tag_import_info_block": {
+   "max_count": 1,
+   "struct": "global_tag_import_info_block_struct",
+   "max_count_string": "1",
+   "display_name": "import info"
+  },
+  "error_report_vertices_block": {
+   "max_count": 1048576,
+   "struct": "error_report_vertices_block_struct",
+   "max_count_string": "MAXIMUM_VERTICES_PER_ERROR_REPORT",
+   "display_name": "error report vertex"
+  },
+  "error_report_vectors_block": {
+   "max_count": 1048576,
+   "struct": "error_report_vectors_block_struct",
+   "max_count_string": "MAXIMUM_VECTORS_PER_ERROR_REPORT",
+   "display_name": "error report vector"
+  },
+  "error_report_lines_block": {
+   "max_count": 1048576,
+   "struct": "error_report_lines_block_struct",
+   "max_count_string": "MAXIMUM_LINES_PER_ERROR_REPORT",
+   "display_name": "error report line"
+  },
+  "error_report_triangles_block": {
+   "max_count": 1048576,
+   "struct": "error_report_triangles_block_struct",
+   "max_count_string": "MAXIMUM_TRIANGLES_PER_ERROR_REPORT",
+   "display_name": "error report triangle"
+  },
+  "error_report_quads_block": {
+   "max_count": 1048576,
+   "struct": "error_report_quads_block_struct",
+   "max_count_string": "MAXIMUM_QUADS_PER_ERROR_REPORT",
+   "display_name": "error report quad"
+  },
+  "error_report_comments_block": {
+   "max_count": 1048576,
+   "struct": "error_report_comments_block_struct",
+   "max_count_string": "MAXIMUM_COMMENTS_PER_ERROR_REPORT",
+   "display_name": "error report comment"
+  },
+  "error_reports_block": {
+   "max_count": 1048576,
+   "struct": "error_reports_block_struct",
+   "max_count_string": "MAXIMUM_REPORTS_PER_ERROR_REPORT_CATEGORY",
+   "display_name": "error report"
+  },
+  "global_error_report_categories_block": {
+   "max_count": 64,
+   "struct": "global_error_report_categories_block_struct",
+   "max_count_string": "MAXIMUM_ERROR_REPORT_CATEGORIES",
+   "display_name": "error report category"
+  },
+  "multi_spheres_block": {
+   "max_count": 1024,
+   "struct": "multi_spheres_block_struct",
+   "max_count_string": "k_maximum_shapes_per_physics_model"
+  },
+  "point_to_path_curve_point_block": {
+   "max_count": 1024,
+   "struct": "point_to_path_curve_point_block_struct",
+   "max_count_string": "1024"
+  },
+  "point_to_path_curve_block": {
+   "max_count": 64,
+   "struct": "point_to_path_curve_block_struct",
+   "max_count_string": "k_maximum_rigid_bodies_per_physics_model"
+  },
+  "limited_hinge_constraints_block": {
+   "max_count": 64,
+   "struct": "limited_hinge_constraints_block_struct",
+   "max_count_string": "k_maximum_constraints_per_physics_model"
+  },
+  "ball_and_socket_constraints_block": {
+   "max_count": 64,
+   "struct": "ball_and_socket_constraints_block_struct",
+   "max_count_string": "k_maximum_constraints_per_physics_model"
+  },
+  "stiff_spring_constraints_block": {
+   "max_count": 64,
+   "struct": "stiff_spring_constraints_block_struct",
+   "max_count_string": "k_maximum_constraints_per_physics_model"
+  },
+  "prismatic_constraints_block": {
+   "max_count": 64,
+   "struct": "prismatic_constraints_block_struct",
+   "max_count_string": "k_maximum_constraints_per_physics_model"
+  },
+  "physics_model_block": {
+   "max_count": 1,
+   "struct": "physics_model_block_struct",
+   "max_count_string": "1",
+   "display_name": "physics_model"
+  }
+ },
+ "structs": {
+  "physics_model_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 312,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "real",
+     "name": "mass"
+    },
+    {
+     "type": "pad",
+     "name": "14*sizeof(real)",
+     "definition": 56
+    },
+    {
+     "type": "block",
+     "name": "rigid bodies*",
+     "definition": "rigid_bodies_block"
+    },
+    {
+     "type": "block",
+     "name": "materials*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "block",
+     "name": "spheres*",
+     "definition": "spheres_block"
+    },
+    {
+     "type": "block",
+     "name": "pills*",
+     "definition": "pills_block"
+    },
+    {
+     "type": "block",
+     "name": "boxes*",
+     "definition": "boxes_block"
+    },
+    {
+     "type": "block",
+     "name": "triangles*",
+     "definition": "triangles_block"
+    },
+    {
+     "type": "block",
+     "name": "polyhedra*",
+     "definition": "polyhedra_block"
+    },
+    {
+     "type": "explanation",
+     "name": "ALL THESE WORLDS ARE YOURS, EXCEPT EUROPA...",
+     "definition": "Attempt no landings there.  And you can't edit anything below this point, so why even look at it?"
+    },
+    {
+     "type": "block",
+     "name": "polyhedron four vectors*",
+     "definition": "polyhedron_four_vectors_block"
+    },
+    {
+     "type": "block",
+     "name": "polyhedron plane equations*",
+     "definition": "polyhedron_plane_equations_block"
+    },
+    {
+     "type": "block",
+     "name": "mass distributions*",
+     "definition": "mass_distributions_block"
+    },
+    {
+     "type": "block",
+     "name": "lists*",
+     "definition": "lists_block"
+    },
+    {
+     "type": "block",
+     "name": "list shapes*",
+     "definition": "list_shapes_block"
+    },
+    {
+     "type": "block",
+     "name": "mopps*",
+     "definition": "mopps_block"
+    },
+    {
+     "type": "data",
+     "name": "mopp codes*",
+     "definition": "mopp_codes_data"
+    },
+    {
+     "type": "block",
+     "name": "hinge constraints*",
+     "definition": "hinge_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "ragdoll constraints*",
+     "definition": "ragdoll_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "regions*",
+     "definition": "regions_block"
+    },
+    {
+     "type": "block",
+     "name": "nodes*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "block",
+     "name": "import info*",
+     "definition": "global_tag_import_info_block"
+    },
+    {
+     "type": "block",
+     "name": "errors*",
+     "definition": "global_error_report_categories_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "rigid_bodies_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 112,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "node*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "region*",
+     "definition": "regions_block"
+    },
+    {
+     "type": "custom_short_block_index",
+     "name": "permutation*",
+     "index_target": {"selector": "region", "child": "permutations"}
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "short_enum",
+     "name": "motion type",
+     "definition": "motion type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "linear damping#this goes from 0-10 (10 is really, really high)"
+    },
+    {
+     "type": "real",
+     "name": "angular damping#this goes from 0-10 (10 is really, really high)"
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "real",
+     "name": "mass:kg*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "center of mass*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "intertia tensor x*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "intertia tensor y*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "intertia tensor z*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "center off mass offset"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "nodes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "short_block_index",
+     "name": "parent*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "sibling*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "child*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "regions_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "block",
+     "name": "permutations",
+     "definition": "permutations_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "permutations_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "block",
+     "name": "rigid bodies",
+     "definition": "rigid_body_indices_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "rigid_body_indices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 2,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "rigid body^*",
+     "definition": "rigid_bodies_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "rigid_bodies_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 144,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "node*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "region*",
+     "definition": "regions_block"
+    },
+    {
+     "type": "custom_short_block_index",
+     "name": "permutattion*",
+     "index_target": {"selector": "region", "child": "permutations"}
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "real_point_3d",
+     "name": "bouding sphere offset*"
+    },
+    {
+     "type": "real",
+     "name": "bounding sphere radius*"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "short_enum",
+     "name": "motion type",
+     "definition": "motion type"
+    },
+    {
+     "type": "short_block_index",
+     "name": "no phantom power alt",
+     "definition": "rigid_bodies_block"
+    },
+    {
+     "type": "short_enum",
+     "name": "size",
+     "definition": "size"
+    },
+    {
+     "type": "real",
+     "name": "inertia tensor scale#0.0 defaults to 1.0"
+    },
+    {
+     "type": "real",
+     "name": "linear damping#this goes from 0-10 (10 is really, really high)"
+    },
+    {
+     "type": "real",
+     "name": "angular damping#this goes from 0-10 (10 is really, really high)"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "center off mass offset"
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "real",
+     "name": "mass:kg*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "center of mass*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "intertia tensor x*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "intertia tensor y*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "intertia tensor z*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "bounding sphere pad#the bounding sphere for this rigid body will be outset by this much"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(real)",
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "materials_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "string_id",
+     "name": "global material name",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "short_block_index",
+     "name": "phantom type",
+     "definition": "phantom_types_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_6"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "phantom_types_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "char_enum",
+     "name": "minimum size",
+     "definition": "size"
+    },
+    {
+     "type": "char_enum",
+     "name": "maximum size",
+     "definition": "size"
+    },
+    {
+     "type": "string_id",
+     "name": "marker name#you don't need this if you're just generating effects.  If empty it defaults to the up of the object"
+    },
+    {
+     "type": "string_id",
+     "name": "alignment marker name#you don't need this if you're just generating effects.  If empty it defaults to \"marker name\""
+    },
+    {
+     "type": "pad",
+     "name": "4*sizeof(real)",
+     "definition": 16
+    },
+    {
+     "type": "real",
+     "name": "linear dead radius#radius from linear motion origin in which acceleration is dead."
+    },
+    {
+     "type": "explanation",
+     "name": "Linear Motion",
+     "definition": "0 - means do nothing\nCENTER: motion towards marker position \nAXIS: motion towards marker axis, such that object is on the axis\nDIRECTION: motion along marker direction"
+    },
+    {
+     "type": "real",
+     "name": "center acc"
+    },
+    {
+     "type": "real",
+     "name": "center max vel"
+    },
+    {
+     "type": "real",
+     "name": "axis acc"
+    },
+    {
+     "type": "real",
+     "name": "axis max vel"
+    },
+    {
+     "type": "real",
+     "name": "direction acc"
+    },
+    {
+     "type": "real",
+     "name": "direction max vel"
+    },
+    {
+     "type": "pad",
+     "name": "8*sizeof(real)",
+     "definition": 32
+    },
+    {
+     "type": "explanation",
+     "name": "Angular Motion",
+     "definition": "0 - means do nothing\nALIGNMENT: algin objects in the phantom with the marker\nSPIN: spin the object about the marker axis"
+    },
+    {
+     "type": "explanation",
+     "name": "ANGULAR ACC NOT YET IMPLEMENTED",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "alignment acc"
+    },
+    {
+     "type": "real",
+     "name": "alignment max vel"
+    },
+    {
+     "type": "real",
+     "name": "spin acc"
+    },
+    {
+     "type": "real",
+     "name": "spin max vel"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "phantom_types_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_5"
+    },
+    {
+     "type": "char_enum",
+     "name": "minimum size",
+     "definition": "size"
+    },
+    {
+     "type": "char_enum",
+     "name": "maximum size",
+     "definition": "size"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "string_id",
+     "name": "marker name#you don't need this if you're just generating effects.  If empty it defaults to the up of the object"
+    },
+    {
+     "type": "string_id",
+     "name": "alignment marker name#you don't need this if you're just generating effects.  If empty it defaults to \"marker name\""
+    },
+    {
+     "type": "explanation",
+     "name": "Linear Motion",
+     "definition": "0 - means do nothing\nCENTER: motion towards marker position \nAXIS: motion towards marker axis, such that object is on the axis\nDIRECTION: motion along marker direction"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(real)",
+     "definition": 8
+    },
+    {
+     "type": "real",
+     "name": "hookes law e#0 if you don't want this to behave like spring.  1 is a good starting point if you do."
+    },
+    {
+     "type": "real",
+     "name": "linear dead radius#radius from linear motion origin in which acceleration is dead."
+    },
+    {
+     "type": "real",
+     "name": "center acc"
+    },
+    {
+     "type": "real",
+     "name": "center max vel"
+    },
+    {
+     "type": "real",
+     "name": "axis acc"
+    },
+    {
+     "type": "real",
+     "name": "axis max vel"
+    },
+    {
+     "type": "real",
+     "name": "direction acc"
+    },
+    {
+     "type": "real",
+     "name": "direction max vel"
+    },
+    {
+     "type": "pad",
+     "name": "7*sizeof(real)",
+     "definition": 28
+    },
+    {
+     "type": "explanation",
+     "name": "Angular Motion",
+     "definition": "0 - means do nothing\nALIGNMENT: algin objects in the phantom with the marker\nSPIN: spin the object about the marker axis"
+    },
+    {
+     "type": "real",
+     "name": "alignment hookes law e#0 if you don't want this to behave like spring.  1 is a good starting point if you do."
+    },
+    {
+     "type": "real",
+     "name": "alignment acc"
+    },
+    {
+     "type": "real",
+     "name": "alignment max vel"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(real)",
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "spheres_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "material*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_7"
+    },
+    {
+     "type": "real",
+     "name": "relative mass scale"
+    },
+    {
+     "type": "real_fraction",
+     "name": "friction"
+    },
+    {
+     "type": "real_fraction",
+     "name": "restitution"
+    },
+    {
+     "type": "real",
+     "name": "volume *"
+    },
+    {
+     "type": "real",
+     "name": "mass*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "phantom*",
+     "definition": "phantoms_block"
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real",
+     "name": "radius*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "rotation i*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "rotation j*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "rotation k*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "translation*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "phantoms_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "pills_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "material*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_7"
+    },
+    {
+     "type": "real",
+     "name": "relative mass scale"
+    },
+    {
+     "type": "real_fraction",
+     "name": "friction"
+    },
+    {
+     "type": "real_fraction",
+     "name": "restitution"
+    },
+    {
+     "type": "real",
+     "name": "volume *"
+    },
+    {
+     "type": "real",
+     "name": "mass*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "phantom*",
+     "definition": "phantoms_block"
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real",
+     "name": "radius*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "bottom*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "top*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "boxes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 144,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "material*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_7"
+    },
+    {
+     "type": "real",
+     "name": "relative mass scale"
+    },
+    {
+     "type": "real_fraction",
+     "name": "friction"
+    },
+    {
+     "type": "real_fraction",
+     "name": "restitution"
+    },
+    {
+     "type": "real",
+     "name": "volume *"
+    },
+    {
+     "type": "real",
+     "name": "mass*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "phantom*",
+     "definition": "phantoms_block"
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real",
+     "name": "radius*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "half extents*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "rotation i*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "rotation j*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "rotation k*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "translation*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "triangles_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 96,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "material*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_7"
+    },
+    {
+     "type": "real",
+     "name": "relative mass scale"
+    },
+    {
+     "type": "real_fraction",
+     "name": "friction"
+    },
+    {
+     "type": "real_fraction",
+     "name": "restitution"
+    },
+    {
+     "type": "real",
+     "name": "volume *"
+    },
+    {
+     "type": "real",
+     "name": "mass*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "phantom*",
+     "definition": "phantoms_block"
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real",
+     "name": "radius*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "point a*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "point b*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "point c*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "polyhedra_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 256,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "material*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_7"
+    },
+    {
+     "type": "real",
+     "name": "relative mass scale"
+    },
+    {
+     "type": "real_fraction",
+     "name": "friction"
+    },
+    {
+     "type": "real_fraction",
+     "name": "restitution"
+    },
+    {
+     "type": "real",
+     "name": "volume *"
+    },
+    {
+     "type": "real",
+     "name": "mass*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "phantom*",
+     "definition": "phantoms_block"
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real",
+     "name": "radius*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "aabb half extents*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "aabb center*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "long_integer",
+     "name": "four vectors size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "four vectors capacity*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd32",
+     "definition": 0
+    },
+    {
+     "type": "array",
+     "name": "four vectors storage*",
+     "definition": "four vectors storage_array"
+    },
+    {
+     "type": "long_integer",
+     "name": "num vertices*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "long_integer",
+     "name": "plane equations size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "plane equations capacity*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "four vectors storage_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "real_vector_3d",
+     "name": "four vectors x*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "four vectors y*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "four vectors z*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "polyhedron_four_vectors_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "real_vector_3d",
+     "name": "four vectors x*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "four vectors y*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "four vectors z*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "polyhedron_plane_equations_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "skip",
+     "name": "sizeof(hkVector4)",
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mass_distributions_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "real_vector_3d",
+     "name": "center of mass*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "inertia tensor i*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "inertia tensor j*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "inertia tensor k*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lists_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 56,
+   "fields": [
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "long_integer",
+     "name": "child shapes size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "child shapes capacity*"
+    },
+    {
+     "type": "array",
+     "name": "child shapes storage*",
+     "definition": "child shapes storage_array"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "child shapes storage_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "list_shapes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mopps_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "hinge_constraints_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 120,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "constraint bodies*",
+     "definition": "constraint_bodies_struct_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "constraint_bodies_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 116,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "node a*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "node b*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "real",
+     "name": "a scale*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "a forward*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "a left*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "a up*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "a position*"
+    },
+    {
+     "type": "real",
+     "name": "b scale*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "b forward*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "b left*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "b up*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "b position*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "edge index*",
+     "definition": "physics_model_node_constraint_edge_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "csbs"
+  },
+  "physics_model_node_constraint_edge_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "pad",
+     "name": "2*sizeof(c_global_material_type)",
+     "definition": 4
+    },
+    {
+     "type": "short_block_index",
+     "name": "node a*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "node b*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "block",
+     "name": "constraints*",
+     "definition": "physics_model_constraint_edge_constraint_block"
+    },
+    {
+     "type": "string_id",
+     "name": "node a material#if you don't fill this out we will pluck the material from the first primitive, of the first rigid body attached to node a",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "string_id",
+     "name": "node b material#if you don't fill this out we will pluck the material from the first primitive, of the first rigid body attached to node b, if node b is none we use whatever material a has",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "physics_model_constraint_edge_constraint_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type*",
+     "definition": "type"
+    },
+    {
+     "type": "custom_short_block_index",
+     "name": "index*"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_8"
+    },
+    {
+     "type": "real",
+     "name": "friction#0 is the default (takes what it was set in max) anything else overrides that value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "ragdoll_constraints_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 148,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "constraint bodies*",
+     "definition": "constraint_bodies_struct_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(s_physics_model_ragdoll_constraint::c_physics_model_ragdoll_constraint_flags)",
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "min twist*"
+    },
+    {
+     "type": "real",
+     "name": "max twist*"
+    },
+    {
+     "type": "real",
+     "name": "min cone*"
+    },
+    {
+     "type": "real",
+     "name": "max cone*"
+    },
+    {
+     "type": "real",
+     "name": "min plane*"
+    },
+    {
+     "type": "real",
+     "name": "max plane*"
+    },
+    {
+     "type": "real",
+     "name": "max friciton torque*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_tag_import_info_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 596,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "build*"
+    },
+    {
+     "type": "long_string",
+     "name": "version*"
+    },
+    {
+     "type": "string",
+     "name": "import date*^"
+    },
+    {
+     "type": "string",
+     "name": "culprit*"
+    },
+    {
+     "type": "pad",
+     "name": "24*sizeof(long)",
+     "definition": 96
+    },
+    {
+     "type": "string",
+     "name": "import time*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "block",
+     "name": "files*",
+     "definition": "tag_import_file_block"
+    },
+    {
+     "type": "pad",
+     "name": "32*sizeof(long)",
+     "definition": 128
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "tag_import_file_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 540,
+   "fields": [
+    {
+     "type": "long_string",
+     "name": "path*^"
+    },
+    {
+     "type": "string",
+     "name": "modification date*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(file_last_modification_date)",
+     "definition": 8
+    },
+    {
+     "type": "pad",
+     "name": "22*sizeof(long)",
+     "definition": 88
+    },
+    {
+     "type": "long_integer",
+     "name": "checksum*:crc32"
+    },
+    {
+     "type": "long_integer",
+     "name": "size*:bytes"
+    },
+    {
+     "type": "data",
+     "name": "zipped data*",
+     "definition": "tag_import_file_zipped_data_definition"
+    },
+    {
+     "type": "pad",
+     "name": "32*sizeof(long)",
+     "definition": 128
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_error_report_categories_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 680,
+   "fields": [
+    {
+     "type": "long_string",
+     "name": "name^*"
+    },
+    {
+     "type": "short_enum",
+     "name": "report type*",
+     "definition": "report type"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags*",
+     "definition": "flags_9"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "101*sizeof(long)",
+     "definition": 404
+    },
+    {
+     "type": "block",
+     "name": "reports*",
+     "definition": "error_reports_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_reports_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 644,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type*",
+     "definition": "report type"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags*",
+     "definition": "flags_9"
+    },
+    {
+     "type": "data",
+     "name": "text*",
+     "definition": "error_report_string_data"
+    },
+    {
+     "type": "string",
+     "name": "source filename*"
+    },
+    {
+     "type": "long_integer",
+     "name": "source line number*"
+    },
+    {
+     "type": "block",
+     "name": "vertices*",
+     "definition": "error_report_vertices_block"
+    },
+    {
+     "type": "block",
+     "name": "vectors*",
+     "definition": "error_report_vectors_block"
+    },
+    {
+     "type": "block",
+     "name": "lines*",
+     "definition": "error_report_lines_block"
+    },
+    {
+     "type": "block",
+     "name": "triangles*",
+     "definition": "error_report_triangles_block"
+    },
+    {
+     "type": "block",
+     "name": "quads*",
+     "definition": "error_report_quads_block"
+    },
+    {
+     "type": "block",
+     "name": "comments*",
+     "definition": "error_report_comments_block"
+    },
+    {
+     "type": "pad",
+     "name": "95*sizeof(long)",
+     "definition": 380
+    },
+    {
+     "type": "long_integer",
+     "name": "report key*"
+    },
+    {
+     "type": "long_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "bounds x*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "bounds y*"
+    },
+    {
+     "type": "real_bounds",
+     "name": "bounds z*"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "pad",
+     "name": "21*sizeof(long)",
+     "definition": 84
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_vertices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 52,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "real",
+     "name": "screen size*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_vectors_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_2"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_2"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "normal*"
+    },
+    {
+     "type": "real",
+     "name": "screen length*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_lines_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "array",
+     "name": "points*",
+     "definition": "points_array"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_3": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_3": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "points_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_3"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_3"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_triangles_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 112,
+   "fields": [
+    {
+     "type": "array",
+     "name": "points*",
+     "definition": "points_array_2"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_4": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_4": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "points_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_4"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_4"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_quads_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 144,
+   "fields": [
+    {
+     "type": "array",
+     "name": "points*",
+     "definition": "points_array_3"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_5": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_5": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "points_struct_3": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_5"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_5"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "error_report_comments_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "data",
+     "name": "text*",
+     "definition": "error_report_string_data"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "array",
+     "name": "node indices*",
+     "definition": "node indices_array_6"
+    },
+    {
+     "type": "array",
+     "name": "node weights*",
+     "definition": "node weights_array_6"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node indices_struct_6": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node weights_struct_6": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "node weight*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "physics_model_block_struct__v1": {
+   "guid": "00000000000000000000000000000000",
+   "size": 396,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "real",
+     "name": "mass"
+    },
+    {
+     "type": "real",
+     "name": "low freq. deactivation scale#0 is default (1). LESS than 1 deactivates less aggressively. GREATER than 1 is more agressive."
+    },
+    {
+     "type": "real",
+     "name": "high freq. deactivation scale#0 is default (1). LESS than 1 deactivates less aggressively. GREATER than 1 is more agressive."
+    },
+    {
+     "type": "pad",
+     "name": "6*sizeof(real)",
+     "definition": 24
+    },
+    {
+     "type": "block",
+     "name": "phantom types",
+     "definition": "phantom_types_block"
+    },
+    {
+     "type": "block",
+     "name": "node edges*",
+     "definition": "physics_model_node_constraint_edge_block"
+    },
+    {
+     "type": "block",
+     "name": "rigid bodies*",
+     "definition": "rigid_bodies_block"
+    },
+    {
+     "type": "block",
+     "name": "materials*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "block",
+     "name": "spheres*",
+     "definition": "spheres_block"
+    },
+    {
+     "type": "block",
+     "name": "multi spheres*",
+     "definition": "multi_spheres_block"
+    },
+    {
+     "type": "block",
+     "name": "pills*",
+     "definition": "pills_block"
+    },
+    {
+     "type": "block",
+     "name": "boxes*",
+     "definition": "boxes_block"
+    },
+    {
+     "type": "block",
+     "name": "triangles*",
+     "definition": "triangles_block"
+    },
+    {
+     "type": "block",
+     "name": "polyhedra*",
+     "definition": "polyhedra_block"
+    },
+    {
+     "type": "explanation",
+     "name": "ALL THESE WORLDS ARE YOURS, EXCEPT EUROPA...",
+     "definition": "Attempt no landings there.  And you can't edit anything below this point, so why even look at it?"
+    },
+    {
+     "type": "block",
+     "name": "polyhedron four vectors*",
+     "definition": "polyhedron_four_vectors_block"
+    },
+    {
+     "type": "block",
+     "name": "polyhedron plane equations*",
+     "definition": "polyhedron_plane_equations_block"
+    },
+    {
+     "type": "block",
+     "name": "mass distributions*",
+     "definition": "mass_distributions_block"
+    },
+    {
+     "type": "block",
+     "name": "lists*",
+     "definition": "lists_block"
+    },
+    {
+     "type": "block",
+     "name": "list shapes*",
+     "definition": "list_shapes_block"
+    },
+    {
+     "type": "block",
+     "name": "mopps*",
+     "definition": "mopps_block"
+    },
+    {
+     "type": "data",
+     "name": "mopp codes*",
+     "definition": "mopp_codes_data"
+    },
+    {
+     "type": "block",
+     "name": "hinge constraints*",
+     "definition": "hinge_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "ragdoll constraints*",
+     "definition": "ragdoll_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "regions*",
+     "definition": "regions_block"
+    },
+    {
+     "type": "block",
+     "name": "nodes*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "block",
+     "name": "import info*",
+     "definition": "global_tag_import_info_block"
+    },
+    {
+     "type": "block",
+     "name": "errors*",
+     "definition": "global_error_report_categories_block"
+    },
+    {
+     "type": "block",
+     "name": "point to path curves*",
+     "definition": "point_to_path_curve_block"
+    },
+    {
+     "type": "block",
+     "name": "limited hinge constraints*",
+     "definition": "limited_hinge_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "ball and socket constraints*",
+     "definition": "ball_and_socket_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "stiff spring constraints*",
+     "definition": "stiff_spring_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "prismatic constraints*",
+     "definition": "prismatic_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "phantoms*",
+     "definition": "phantoms_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "multi_spheres_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 176,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "material*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_7"
+    },
+    {
+     "type": "real",
+     "name": "relative mass scale"
+    },
+    {
+     "type": "real_fraction",
+     "name": "friction"
+    },
+    {
+     "type": "real_fraction",
+     "name": "restitution"
+    },
+    {
+     "type": "real",
+     "name": "volume *"
+    },
+    {
+     "type": "real",
+     "name": "mass*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "phantom*",
+     "definition": "phantoms_block"
+    },
+    {
+     "type": "pointer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": "size*"
+    },
+    {
+     "type": "short_integer",
+     "name": "count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(int)",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "long_integer",
+     "name": "num spheres*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "group_tag": "pd64",
+     "definition": 0
+    },
+    {
+     "type": "array",
+     "name": "four vectors storage*",
+     "definition": "four vectors storage_array_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "four vectors storage_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "real_vector_3d",
+     "name": "sphere*"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "point_to_path_curve_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "node index*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "block",
+     "name": "points*",
+     "definition": "point_to_path_curve_point_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "point_to_path_curve_point_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "real",
+     "name": "t value*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "limited_hinge_constraints_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 132,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "constraint bodies*",
+     "definition": "constraint_bodies_struct_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "limit friction*"
+    },
+    {
+     "type": "real",
+     "name": "limit min angle*"
+    },
+    {
+     "type": "real",
+     "name": "limit max angle*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "ball_and_socket_constraints_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 120,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "constraint bodies*",
+     "definition": "constraint_bodies_struct_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "stiff_spring_constraints_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 124,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "constraint bodies*",
+     "definition": "constraint_bodies_struct_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "spring_length*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "prismatic_constraints_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 132,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "constraint bodies*",
+     "definition": "constraint_bodies_struct_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "min_limit*"
+    },
+    {
+     "type": "real",
+     "name": "max_limit*"
+    },
+    {
+     "type": "real",
+     "name": "max_friction_force*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "physics_model_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 396,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "real",
+     "name": "mass"
+    },
+    {
+     "type": "real",
+     "name": "low freq. deactivation scale#0 is default (1). LESS than 1 deactivates less aggressively. GREATER than 1 is more agressive."
+    },
+    {
+     "type": "real",
+     "name": "high freq. deactivation scale#0 is default (1). LESS than 1 deactivates less aggressively. GREATER than 1 is more agressive."
+    },
+    {
+     "type": "pad",
+     "name": "6*sizeof(real)",
+     "definition": 24
+    },
+    {
+     "type": "block",
+     "name": "phantom types",
+     "definition": "phantom_types_block"
+    },
+    {
+     "type": "block",
+     "name": "node edges*",
+     "definition": "physics_model_node_constraint_edge_block"
+    },
+    {
+     "type": "block",
+     "name": "rigid bodies*",
+     "definition": "rigid_bodies_block"
+    },
+    {
+     "type": "block",
+     "name": "materials*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "block",
+     "name": "spheres*",
+     "definition": "spheres_block"
+    },
+    {
+     "type": "block",
+     "name": "multi spheres*",
+     "definition": "multi_spheres_block"
+    },
+    {
+     "type": "block",
+     "name": "pills*",
+     "definition": "pills_block"
+    },
+    {
+     "type": "block",
+     "name": "boxes*",
+     "definition": "boxes_block"
+    },
+    {
+     "type": "block",
+     "name": "triangles*",
+     "definition": "triangles_block"
+    },
+    {
+     "type": "block",
+     "name": "polyhedra*",
+     "definition": "polyhedra_block"
+    },
+    {
+     "type": "explanation",
+     "name": "ALL THESE WORLDS ARE YOURS, EXCEPT EUROPA...",
+     "definition": "Attempt no landings there.  And you can't edit anything below this point, so why even look at it?"
+    },
+    {
+     "type": "block",
+     "name": "polyhedron four vectors*",
+     "definition": "polyhedron_four_vectors_block"
+    },
+    {
+     "type": "block",
+     "name": "polyhedron plane equations*",
+     "definition": "polyhedron_plane_equations_block"
+    },
+    {
+     "type": "block",
+     "name": "mass distributions*",
+     "definition": "mass_distributions_block"
+    },
+    {
+     "type": "block",
+     "name": "lists*",
+     "definition": "lists_block"
+    },
+    {
+     "type": "block",
+     "name": "list shapes*",
+     "definition": "list_shapes_block"
+    },
+    {
+     "type": "block",
+     "name": "mopps*",
+     "definition": "mopps_block"
+    },
+    {
+     "type": "data",
+     "name": "mopp codes*",
+     "definition": "mopp_codes_data"
+    },
+    {
+     "type": "block",
+     "name": "hinge constraints*",
+     "definition": "hinge_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "ragdoll constraints*",
+     "definition": "ragdoll_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "regions*",
+     "definition": "regions_block"
+    },
+    {
+     "type": "block",
+     "name": "nodes*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "block",
+     "name": "import info*",
+     "definition": "global_tag_import_info_block"
+    },
+    {
+     "type": "block",
+     "name": "errors*",
+     "definition": "global_error_report_categories_block"
+    },
+    {
+     "type": "block",
+     "name": "point to path curves*",
+     "definition": "point_to_path_curve_block"
+    },
+    {
+     "type": "block",
+     "name": "limited hinge constraints*",
+     "definition": "limited_hinge_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "ball and socket constraints*",
+     "definition": "ball_and_socket_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "stiff spring constraints*",
+     "definition": "stiff_spring_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "prismatic constraints*",
+     "definition": "prismatic_constraints_block"
+    },
+    {
+     "type": "block",
+     "name": "phantoms*",
+     "definition": "phantoms_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {
+  "four vectors storage_array": {
+   "count": 3,
+   "struct": "four vectors storage_struct"
+  },
+  "child shapes storage_array": {
+   "count": 4,
+   "struct": "child shapes storage_struct"
+  },
+  "node indices_array": {
+   "count": 4,
+   "struct": "node indices_struct"
+  },
+  "node weights_array": {
+   "count": 4,
+   "struct": "node weights_struct"
+  },
+  "node indices_array_2": {
+   "count": 4,
+   "struct": "node indices_struct_2"
+  },
+  "node weights_array_2": {
+   "count": 4,
+   "struct": "node weights_struct_2"
+  },
+  "node indices_array_3": {
+   "count": 4,
+   "struct": "node indices_struct_3"
+  },
+  "node weights_array_3": {
+   "count": 4,
+   "struct": "node weights_struct_3"
+  },
+  "points_array": {
+   "count": 2,
+   "struct": "points_struct"
+  },
+  "node indices_array_4": {
+   "count": 4,
+   "struct": "node indices_struct_4"
+  },
+  "node weights_array_4": {
+   "count": 4,
+   "struct": "node weights_struct_4"
+  },
+  "points_array_2": {
+   "count": 3,
+   "struct": "points_struct_2"
+  },
+  "node indices_array_5": {
+   "count": 4,
+   "struct": "node indices_struct_5"
+  },
+  "node weights_array_5": {
+   "count": 4,
+   "struct": "node weights_struct_5"
+  },
+  "points_array_3": {
+   "count": 4,
+   "struct": "points_struct_3"
+  },
+  "node indices_array_6": {
+   "count": 4,
+   "struct": "node indices_struct_6"
+  },
+  "node weights_array_6": {
+   "count": 4,
+   "struct": "node weights_struct_6"
+  },
+  "four vectors storage_array_2": {
+   "count": 8,
+   "struct": "four vectors storage_struct_2"
+  }
+ },
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "unused"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "does not animate"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "no collisions w/self",
+    "only collide w/env",
+    "disable effects#this rigid body will not generate impact effects unless it hits another dynamic rigid body that does",
+    "does not interact w/environment#set this flag if this rigid bodies won't touch the environment, this allows us to open up some optimizations",
+    "best early mover body# if you have either of the early mover flags set in the object definitoin this body will be choosen as the one to make every thing local to, otherwise I pick :-)",
+    "has no phantom power version#don't check this flag without talking to eamon"
+   ]
+  },
+  "motion type": {
+   "options": [
+    "sphere",
+    "stabilized sphere",
+    "box",
+    "stabilized box",
+    "keyframed",
+    "fixed"
+   ]
+  },
+  "size": {
+   "options": [
+    "default",
+    "tiny",
+    "small",
+    "medium",
+    "large",
+    "huge",
+    "extra huge"
+   ]
+  },
+  "flags_4": {
+   "options": [
+    "generates effects",
+    "use acc as force",
+    "negates gravity",
+    "ignores players",
+    "ignores bipeds"
+   ]
+  },
+  "flags_5": {
+   "options": [
+    "generates effects",
+    "use acc as force",
+    "negates gravity",
+    "ignores players",
+    "ignores nonplayers",
+    "ignores bipeds",
+    "ignores vehicles",
+    "ignores weapons",
+    "ignores equipment",
+    "ignores garbage",
+    "ignores projectiles",
+    "ignores scenery",
+    "ignores machines",
+    "ignores controls",
+    "ignores light fixtures",
+    "ignores sound scenery",
+    "ignores crates",
+    "ignores creatures",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "localizes physics",
+    "disable linear damping",
+    "disable angular damping",
+    "ignores dead bipeds"
+   ]
+  },
+  "flags_6": {
+   "options": [
+    "does not collide with fixed bodies"
+   ]
+  },
+  "flags_7": {
+   "options": [
+    "unused"
+   ]
+  },
+  "type": {
+   "options": [
+    "hinge",
+    "limited hinge",
+    "ragdoll",
+    "stiff spring",
+    "ball and socket",
+    "prismatic"
+   ]
+  },
+  "flags_8": {
+   "options": [
+    "is rigid#this constraint makes the edge rigid until it is loosened by damage",
+    "disable effects#this constraint will not generate impact effects"
+   ]
+  },
+  "report type": {
+   "options": [
+    "silent",
+    "comment",
+    "warning",
+    "error"
+   ]
+  },
+  "flags_9": {
+   "options": [
+    "rendered",
+    "tangent-space",
+    "non-critical",
+    "lightmap light",
+    "report key is valid"
+   ]
+  }
+ },
+ "datas": {
+  "mopp_codes_data": {
+   "flags": 0,
+   "alignment_bits": 4,
+   "max_size": 1048576,
+   "max_size_string": "k_maximum_mopp_codes_size"
+  },
+  "tag_import_file_zipped_data_definition": {
+   "flags": 5,
+   "alignment_bits": 0,
+   "max_size": 167772160,
+   "max_size_string": "MAXIMUM_TAG_IMPORT_FILE_ZIPPED_DATA_SIZE_IN_BYTES"
+  },
+  "error_report_string_data": {
+   "flags": 2,
+   "alignment_bits": 0,
+   "max_size": 8192,
+   "max_size_string": "MAXIMUM_ERROR_REPORT_STRING_LENGTH+1"
+  }
+ },
+ "struct_versions": {
+  "rigid_bodies_block_struct": {
+   "0": "rigid_bodies_block_struct__v0",
+   "1": "rigid_bodies_block_struct"
+  },
+  "phantom_types_block_struct": {
+   "0": "phantom_types_block_struct__v0",
+   "1": "phantom_types_block_struct"
+  },
+  "physics_model_block_struct": {
+   "0": "physics_model_block_struct__v0",
+   "1": "physics_model_block_struct__v1",
+   "2": "physics_model_block_struct"
+  }
+ }
+}

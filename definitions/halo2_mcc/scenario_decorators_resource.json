@@ -1,0 +1,647 @@
+{
+ "name": "scenario_decorators_resource",
+ "tag": "dc*s",
+ "version": 1,
+ "flags": 56,
+ "block": "scenario_decorators_resource_block",
+ "blocks": {
+  "global_geometry_block_resource_block": {
+   "max_count": 1024,
+   "struct": "global_geometry_block_resource_block_struct",
+   "max_count_string": "MAXIMUM_RESOURCES_PER_GEOMETRY_BLOCK",
+   "display_name": "block resources"
+  },
+  "decorator_placement_block": {
+   "max_count": 32768,
+   "struct": "decorator_placement_block_struct",
+   "max_count_string": "32*k_kilo"
+  },
+  "decal_vertices_block": {
+   "max_count": 65536,
+   "struct": "decal_vertices_block_struct",
+   "max_count_string": "64*k_kilo"
+  },
+  "indices_block": {
+   "max_count": 65536,
+   "struct": "indices_block_struct",
+   "max_count_string": "64*k_kilo"
+  },
+  "sprite_vertices_block": {
+   "max_count": 65536,
+   "struct": "sprite_vertices_block_struct",
+   "max_count_string": "64*k_kilo"
+  },
+  "decorator_cache_block_data_block": {
+   "max_count": 1,
+   "struct": "decorator_cache_block_data_block_struct",
+   "max_count_string": "1"
+  },
+  "decorator_cache_block_block": {
+   "max_count": 4096,
+   "struct": "decorator_cache_block_block_struct",
+   "max_count_string": "c_decorator_placement_definition::k_maximum_cache_block_count"
+  },
+  "scenario_decorator_set_palette_entry_block": {
+   "max_count": 32,
+   "struct": "scenario_decorator_set_palette_entry_block_struct",
+   "max_count_string": "c_decorator_set_definition::k_maximum_decorator_sets_per_scenario"
+  },
+  "decorator_group_block": {
+   "max_count": 131072,
+   "struct": "decorator_group_block_struct",
+   "max_count_string": "c_decorator_placement_definition::k_maximum_group_count"
+  },
+  "decorator_cell_collection_block": {
+   "max_count": 65535,
+   "struct": "decorator_cell_collection_block_struct",
+   "max_count_string": "c_decorator_placement_definition::k_maximum_cell_collection_count"
+  },
+  "decorator_projected_decal_block": {
+   "max_count": 32768,
+   "struct": "decorator_projected_decal_block_struct",
+   "max_count_string": "c_decorator_placement_definition::k_maximum_projected_decal_count"
+  },
+  "decorator_placement_definition_block": {
+   "max_count": 1,
+   "struct": "decorator_placement_definition_block_struct",
+   "max_count_string": "1"
+  },
+  "scenario_decorators_resource_block": {
+   "max_count": 1,
+   "struct": "scenario_decorators_resource_block_struct",
+   "max_count_string": "1",
+   "display_name": "scenario_decorators_resource"
+  }
+ },
+ "structs": {
+  "scenario_decorators_resource_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "block",
+     "name": "decorator",
+     "definition": "decorator_placement_definition_block"
+    },
+    {
+     "type": "block",
+     "name": "decorator palette",
+     "definition": "scenario_decorator_set_palette_entry_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_placement_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "grid origin"
+    },
+    {
+     "type": "long_integer",
+     "name": "cell count per dimension"
+    },
+    {
+     "type": "block",
+     "name": "cache blocks",
+     "definition": "decorator_cache_block_block"
+    },
+    {
+     "type": "block",
+     "name": "groups",
+     "definition": "decorator_group_block"
+    },
+    {
+     "type": "block",
+     "name": "cells",
+     "definition": "decorator_cell_collection_block"
+    },
+    {
+     "type": "block",
+     "name": "decals",
+     "definition": "decorator_projected_decal_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_cache_block_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 60,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "geometry block info*",
+     "definition": "global_geometry_block_info_struct_2"
+    },
+    {
+     "type": "block",
+     "name": "cache block data*",
+     "definition": "decorator_cache_block_data_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "group_tag": "nuke",
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "group_tag": "nuke",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_block_info_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "BLOCK INFO",
+     "definition": ""
+    },
+    {
+     "type": "long_integer",
+     "name": "block offset*"
+    },
+    {
+     "type": "long_integer",
+     "name": "block size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "section data size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data size*"
+    },
+    {
+     "type": "block",
+     "name": "resources*",
+     "definition": "global_geometry_block_resource_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "short_integer",
+     "name": "owner tag section offset*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "BLOK"
+  },
+  "global_geometry_block_resource_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "char_enum",
+     "name": "type*",
+     "definition": "type"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(byte)",
+     "definition": 3
+    },
+    {
+     "type": "short_integer",
+     "name": "primary locator*"
+    },
+    {
+     "type": "short_integer",
+     "name": "secondary locator*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data offset*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_cache_block_data_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 76,
+   "fields": [
+    {
+     "type": "block",
+     "name": "placements",
+     "definition": "decorator_placement_block"
+    },
+    {
+     "type": "vertex_buffer",
+     "name": "decal vertex buffer"
+    },
+    {
+     "type": "vertex_buffer",
+     "name": "sprite vertex buffer"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_placement_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "internal data 1"
+    },
+    {
+     "type": "long_integer",
+     "name": "compressed position"
+    },
+    {
+     "type": "rgb_color",
+     "name": "tint color"
+    },
+    {
+     "type": "rgb_color",
+     "name": "lightmap color"
+    },
+    {
+     "type": "long_integer",
+     "name": "compressed light direction"
+    },
+    {
+     "type": "long_integer",
+     "name": "compressed light 2 direction"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_cache_block_data_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 156,
+   "fields": [
+    {
+     "type": "block",
+     "name": "placements*",
+     "definition": "decorator_placement_block"
+    },
+    {
+     "type": "block",
+     "name": "decal vertices*",
+     "definition": "decal_vertices_block"
+    },
+    {
+     "type": "block",
+     "name": "decal indices*",
+     "definition": "indices_block"
+    },
+    {
+     "type": "vertex_buffer",
+     "name": "decal vertex buffer*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(triangle_buffer)",
+     "group_tag": "nuke",
+     "definition": 16
+    },
+    {
+     "type": "block",
+     "name": "sprite vertices*",
+     "definition": "sprite_vertices_block"
+    },
+    {
+     "type": "block",
+     "name": "sprite indices*",
+     "definition": "indices_block"
+    },
+    {
+     "type": "vertex_buffer",
+     "name": "sprite vertex buffer*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(triangle_buffer)",
+     "group_tag": "nuke",
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decal_vertices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "real_point_2d",
+     "name": "texcoord 0*"
+    },
+    {
+     "type": "real_point_2d",
+     "name": "texcoord 1*"
+    },
+    {
+     "type": "rgb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "indices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 2,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sprite_vertices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "offset*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "axis*"
+    },
+    {
+     "type": "real_point_2d",
+     "name": "texcoord*"
+    },
+    {
+     "type": "rgb_color",
+     "name": "color*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_group_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "char_block_index",
+     "name": "decorator set*",
+     "definition": "scenario_decorator_set_palette_entry_block"
+    },
+    {
+     "type": "char_enum",
+     "name": "decorator_type*",
+     "definition": "decorator_type"
+    },
+    {
+     "type": "char_integer",
+     "name": "shader index*"
+    },
+    {
+     "type": "char_integer",
+     "name": "compressed radius*"
+    },
+    {
+     "type": "short_integer",
+     "name": "cluster*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "cache block*",
+     "definition": "decorator_cache_block_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "decorator start index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "decorator count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "vertex start offset*"
+    },
+    {
+     "type": "short_integer",
+     "name": "vertex count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "index start offset*"
+    },
+    {
+     "type": "short_integer",
+     "name": "index count*"
+    },
+    {
+     "type": "long_integer",
+     "name": "compressed bounding center*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_decorator_set_palette_entry_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "decorator set^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "DECR"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_cell_collection_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "array",
+     "name": "child indices",
+     "definition": "child indices_array"
+    },
+    {
+     "type": "short_block_index",
+     "name": "cache block index",
+     "definition": "decorator_cache_block_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "group count"
+    },
+    {
+     "type": "long_integer",
+     "name": "group start index"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "child indices_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 2,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "child index"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "decorator_projected_decal_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "char_block_index",
+     "name": "decorator set",
+     "definition": "scenario_decorator_set_palette_entry_block"
+    },
+    {
+     "type": "char_integer",
+     "name": "decorator class"
+    },
+    {
+     "type": "char_integer",
+     "name": "decorator permutation"
+    },
+    {
+     "type": "char_integer",
+     "name": "sprite index"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "left"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "up"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "extents"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "previous position"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {
+  "child indices_array": {
+   "count": 8,
+   "struct": "child indices_struct"
+  }
+ },
+ "enums_flags": {
+  "type": {
+   "options": [
+    "tag block",
+    "tag data",
+    "vertex buffer"
+   ]
+  },
+  "decorator_type": {
+   "options": [
+    "model",
+    "floating decal",
+    "projected decal",
+    "screen facing quad",
+    "axis rotating quad",
+    "cross quad"
+   ]
+  }
+ },
+ "struct_versions": {
+  "decorator_cache_block_data_block_struct": {
+   "0": "decorator_cache_block_data_block_struct__v0",
+   "1": "decorator_cache_block_data_block_struct"
+  }
+ }
+}

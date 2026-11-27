@@ -1,0 +1,646 @@
+{
+ "name": "multiplayer_variant_settings_interface_definition",
+ "tag": "goof",
+ "version": 1,
+ "flags": 8,
+ "block": "multiplayer_variant_settings_interface_definition_block",
+ "blocks": {
+  "text_value_pair_block": {
+   "max_count": 32,
+   "struct": "text_value_pair_block_struct",
+   "max_count_string": "k_maximum_text_value_pair_blocks"
+  },
+  "null_block": {
+   "max_count": 0,
+   "struct": "null_block_struct",
+   "max_count_string": "0"
+  },
+  "variant_setting_edit_reference_block": {
+   "max_count": 53,
+   "struct": "variant_setting_edit_reference_block_struct",
+   "max_count_string": "k_maximum_game_setting_blocks"
+  },
+  "default_variant_settings_block": {
+   "max_count": 158,
+   "struct": "default_variant_settings_block_struct",
+   "max_count_string": "k_number_of_editable_game_variant_parameters"
+  },
+  "g_default_variants_block": {
+   "max_count": 100,
+   "struct": "g_default_variants_block_struct",
+   "max_count_string": "k_maximum_default_variants"
+  },
+  "multiplayer_variant_settings_interface_definition_block": {
+   "max_count": 1,
+   "struct": "multiplayer_variant_settings_interface_definition_block_struct",
+   "max_count_string": "1",
+   "display_name": "multiplayer_variant_settings_interface_definition"
+  }
+ },
+ "structs": {
+  "multiplayer_variant_settings_interface_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 472,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "editing screen format!",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "wgit"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "quick options screen format!",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "wgit"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "low-level editing list screen format!",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "wgit"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "game engine settings",
+     "definition": "variant_setting_edit_reference_block"
+    },
+    {
+     "type": "tag_reference",
+     "name": "default variant strings",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "unic"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "default variants",
+     "definition": "g_default_variants_block"
+    },
+    {
+     "type": "explanation",
+     "name": "create new slayer variant",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "create new king of the hill variant",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "explanation",
+     "name": "create new oddball variant",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "create new juggernaut variant",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "create new headhunter variant",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "create new capture the flag variant",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "create new assault variant",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "create new territories variant",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "create new medic variant",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "create new vip variant",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "explanation",
+     "name": "create new infection variant",
+     "definition": ""
+    },
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "array",
+     "name": "unused_create_new_variants",
+     "definition": "unused_create_new_variants_array"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "variant_setting_edit_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "long_enum",
+     "name": "setting category^",
+     "definition": "setting category"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "block",
+     "name": "options",
+     "definition": "text_value_pair_block"
+    },
+    {
+     "type": "block",
+     "name": null,
+     "definition": "null_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "text_value_pair_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "value pairs^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "sily"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "null_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "g_default_variants_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "variant name^"
+    },
+    {
+     "type": "long_enum",
+     "name": "variant type",
+     "definition": "variant type"
+    },
+    {
+     "type": "block",
+     "name": "settings",
+     "definition": "default_variant_settings_block"
+    },
+    {
+     "type": "char_integer",
+     "name": "description index"
+    },
+    {
+     "type": "pad",
+     "name": "3",
+     "definition": 3
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "default_variant_settings_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "long_enum",
+     "name": "setting category^",
+     "definition": "setting category_2"
+    },
+    {
+     "type": "long_integer",
+     "name": "value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "create_new_variant_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "unused variant name!"
+    },
+    {
+     "type": "long_enum",
+     "name": "unused variant type!",
+     "definition": "variant type"
+    },
+    {
+     "type": "block",
+     "name": "settings",
+     "definition": "default_variant_settings_block"
+    },
+    {
+     "type": "char_integer",
+     "name": "unused description index!"
+    },
+    {
+     "type": "pad",
+     "name": "3",
+     "definition": 3
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "cnvs"
+  },
+  "unused_create_new_variants_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "struct",
+     "name": null,
+     "definition": "create_new_variant_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {
+  "unused_create_new_variants_array": {
+   "count": 4,
+   "struct": "unused_create_new_variants_struct"
+  }
+ },
+ "enums_flags": {
+  "setting category": {
+   "options": [
+    "match-ctf",
+    "match-slayer",
+    "match-oddball",
+    "match-king",
+    "match-race",
+    "match-headhunter",
+    "match-juggernaut",
+    "match-territories",
+    "match-assault",
+    "players",
+    "OBSOLETE",
+    "vehicles",
+    "equipment",
+    "game-ctf",
+    "game-slayer",
+    "game-oddball",
+    "game-king",
+    "game-race",
+    "game-headhunter",
+    "game-juggernaut",
+    "game-territories",
+    "game-assault",
+    "quick options-ctf",
+    "quick options-slayer",
+    "quick options-oddball",
+    "quick options-king",
+    "quick options-race",
+    "quick options-headhunter",
+    "quick options-juggernaut",
+    "quick options-territories",
+    "quick options-assault",
+    "team-ctf",
+    "team-slayer",
+    "team-oddball",
+    "team-king",
+    "team-race",
+    "team-headhunter",
+    "team-juggernaut",
+    "team-territories",
+    "team-assault",
+    "skulls",
+    "match-medic",
+    "match-vip",
+    "game-medic",
+    "game-vip",
+    "quick options-medic",
+    "quick options-vip",
+    "team-medic",
+    "team-vip",
+    "match-infection",
+    "game-infection",
+    "quick options-infection",
+    "team-infection"
+   ]
+  },
+  "variant type": {
+   "options": [
+    "slayer",
+    "oddball",
+    "juggernaut",
+    "king",
+    "ctf",
+    "invasion",
+    "territories",
+    "medic",
+    "vip",
+    "infection",
+    "headhunter",
+    "race"
+   ]
+  },
+  "setting category_2": {
+   "options": [
+    "match round setting",
+    "match ctf score to win",
+    "match slayer score to win round",
+    "match oddball score to win round",
+    "match king score to win round",
+    "match race score to win round",
+    "match headhunter score to win round",
+    "match juggernaut score to win round",
+    "match territories score to win round",
+    "match assault score to win round",
+    "match round time limit",
+    "match rounds reset map",
+    "match tie resolution",
+    "match observers",
+    "match join in progress",
+    "maximum players",
+    "lives per round",
+    "respawn time",
+    "suicide penalty",
+    "shields",
+    "motion sensor",
+    "invisibility",
+    "team changing",
+    "team scoring",
+    "friendly fire",
+    "team respawn setting",
+    "betrayal respawn penalty",
+    "team killer management",
+    "slayer bonus points",
+    "slayer suicide point loss",
+    "slayer death point loss",
+    "headhunter moving head bin",
+    "headhunter point multiplier",
+    "headhunter suicide point loss",
+    "headhunter death point loss",
+    "headhunter uncontested bin",
+    "headhunter speed with heads",
+    "headhunter max heads carried",
+    "king uncontested hill",
+    "king team time multiplier",
+    "king moving hill",
+    "king extra damage on hill",
+    "king dmg resistance on hill",
+    "oddball ball spawn count",
+    "oddball ball hit damage",
+    "oddball speed with ball",
+    "oddball driving gunning with ball",
+    "oddball waypoint to ball",
+    "race random track",
+    "race uncontested flag",
+    "ctf game type",
+    "ctf sudden death",
+    "ctf flag may be returned",
+    "ctf flag at home to score",
+    "ctf flag reset time",
+    "ctf speed with flag",
+    "ctf flag hit damage",
+    "ctf driving gunning with flag",
+    "ctf waypoint to own flag",
+    "assault game type",
+    "assault sudden death",
+    "assault detonation time",
+    "assault bomb at home to score",
+    "assault arming time",
+    "assault speed with bomb",
+    "assault bomb hit damage",
+    "assault driving gunning with bomb",
+    "assault waypoint to own bomb",
+    "juggernaut betrayal point loss",
+    "juggernaut juggy extra damage",
+    "juggernaut juggy infinite ammo",
+    "juggernaut juggy overshields",
+    "juggernaut juggy active camo",
+    "juggernaut juggy motion sensor",
+    "territories territory count",
+    "veh. respawn",
+    "veh. primary light land",
+    "veh. secondary light land",
+    "veh. primary heavy land",
+    "veh. primary flying",
+    "veh. secondary heavy land",
+    "veh. primary turret",
+    "veh. secondary turret",
+    "equip. weapons on map",
+    "equip. overshields on map",
+    "equip. active camo on map",
+    "equip. grenades on map",
+    "equip. weapon respawn times",
+    "equip. starting grenades",
+    "equip. primary starting equipment",
+    "UNS. max. living players",
+    "UNS. teams enabled",
+    "UNS. assault bomb may be returned",
+    "UNS. max. teams",
+    "UNS. equip. secondary starting equipment",
+    "UNS. assault fuse time",
+    "UNS. juggy movement",
+    "UNS. sticky fuse",
+    "UNS. terr. contest time",
+    "UNS. terr. control time",
+    "UNS. oddb. carr. invis",
+    "UNS. king invis in hill",
+    "UNS. ball carr. dmg. resis.",
+    "UNS. king dmg. res. in hill",
+    "UNS. players ex. dmg",
+    "UNS. players dmg. resis.",
+    "UNS. ctf carr. dmg. resis.",
+    "UNS. ctf carr. invis.",
+    "UNS. juggy dmg. resis.",
+    "UNS. bomb carr. dmg. resis.",
+    "UNS. bomb carr. invis.",
+    "UNS. force even teams",
+    "skulls arbiter_envy",
+    "skulls grunt_birthday_party",
+    "skulls famine",
+    "skulls blind",
+    "skulls black_eye",
+    "skulls sputnik",
+    "skulls boom",
+    "skulls eye_patch",
+    "skulls foreign",
+    "skulls grunt_funeral",
+    "skulls recession",
+    "skulls malfunction",
+    "skulls streaking",
+    "skulls scarab",
+    "skulls feather",
+    "veh. indestructible",
+    "world gravity modifier",
+    "player traits movement gravity",
+    "vehicle traits movement gravity",
+    "infinite ammo",
+    "recharging grenades",
+    "bottomless clip",
+    "match medic score to win round",
+    "medic unused",
+    "medic medic active camo",
+    "UNS. medic movement",
+    "UNS. medic less damage",
+    "UNS. medic shields",
+    "UNS. medic berserk",
+    "UNS. medic all start as medic",
+    "match vip score to win round",
+    "vip extra damage",
+    "vip damage resist",
+    "vip active camo",
+    "vip has motion sensor",
+    "infected extra damage",
+    "infected damage resist",
+    "infected active camo",
+    "infected have motion sensor",
+    "vip show enemy vip waypoint",
+    "vip helps teammates",
+    "headhunter own team pickup",
+    "vip active camo teammates",
+    "vip extra damage teammates",
+    "match infection score to win round",
+    "ctf flag shows player emblem"
+   ]
+  }
+ }
+}

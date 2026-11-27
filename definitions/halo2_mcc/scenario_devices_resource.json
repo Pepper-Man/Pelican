@@ -1,0 +1,1492 @@
+{
+ "name": "scenario_devices_resource",
+ "tag": "dgr*",
+ "version": 1,
+ "flags": 56,
+ "block": "scenario_devices_resource_block",
+ "blocks": {
+  "scenario_object_names_block": {
+   "max_count": 640,
+   "struct": "scenario_object_names_block_struct",
+   "max_count_string": "MAXIMUM_OBJECT_NAMES_PER_SCENARIO"
+  },
+  "scenario_sky_reference_block": {
+   "max_count": 32,
+   "struct": "scenario_sky_reference_block_struct",
+   "max_count_string": "MAXIMUM_SKIES_PER_SCENARIO"
+  },
+  "scenario_structure_bsp_reference_block": {
+   "max_count": 16,
+   "struct": "scenario_structure_bsp_reference_block_struct",
+   "max_count_string": "MAXIMUM_STRUCTURE_BSPS_PER_SCENARIO"
+  },
+  "dont_use_me_scenario_environment_object_block": {
+   "max_count": 4096,
+   "struct": "dont_use_me_scenario_environment_object_block_struct",
+   "max_count_string": "MAXIMUM_ENVIRONMENT_OBJECTS_PER_SCENARIO"
+  },
+  "device_group_block": {
+   "max_count": 128,
+   "struct": "device_group_block_struct",
+   "max_count_string": "MAXIMUM_DEVICE_GROUPS_PER_SCENARIO"
+  },
+  "scenario_machine_palette_block": {
+   "max_count": 256,
+   "struct": "scenario_machine_palette_block_struct",
+   "max_count_string": "MAXIMUM_SCENARIO_OBJECT_PALETTE_ENTRIES_PER_BLOCK"
+  },
+  "g_scenario_editor_folder_block": {
+   "max_count": 32767,
+   "struct": "g_scenario_editor_folder_block_struct",
+   "max_count_string": "k_maximum_scenario_editor_folders"
+  },
+  "pathfinding_object_index_list_block": {
+   "max_count": 16,
+   "struct": "pathfinding_object_index_list_block_struct",
+   "max_count_string": "MAXIMUM_STRUCTURE_BSPS_PER_SCENARIO"
+  },
+  "scenario_machine_block": {
+   "max_count": 400,
+   "struct": "scenario_machine_block_struct",
+   "max_count_string": "MAXIMUM_MACHINE_DATUMS_PER_SCENARIO",
+   "element_label_callback": "halo2_mcc_tool.exe 0x783F40",
+   "element_label": "scenario_object"
+  },
+  "scenario_control_palette_block": {
+   "max_count": 256,
+   "struct": "scenario_control_palette_block_struct",
+   "max_count_string": "MAXIMUM_SCENARIO_OBJECT_PALETTE_ENTRIES_PER_BLOCK"
+  },
+  "scenario_control_block": {
+   "max_count": 100,
+   "struct": "scenario_control_block_struct",
+   "max_count_string": "MAXIMUM_CONTROL_DATUMS_PER_SCENARIO",
+   "element_label_callback": "halo2_mcc_tool.exe 0x783F40",
+   "element_label": "scenario_object"
+  },
+  "scenario_light_fixture_palette_block": {
+   "max_count": 256,
+   "struct": "scenario_light_fixture_palette_block_struct",
+   "max_count_string": "MAXIMUM_SCENARIO_OBJECT_PALETTE_ENTRIES_PER_BLOCK"
+  },
+  "scenario_light_fixture_block": {
+   "max_count": 500,
+   "struct": "scenario_light_fixture_block_struct",
+   "max_count_string": "MAXIMUM_LIGHT_FIXTURE_DATUMS_PER_SCENARIO",
+   "element_label_callback": "halo2_mcc_tool.exe 0x783F40",
+   "element_label": "scenario_object"
+  },
+  "scenario_devices_resource_block": {
+   "max_count": 1,
+   "struct": "scenario_devices_resource_block_struct",
+   "max_count_string": "1",
+   "display_name": "scenario_devices_resource"
+  }
+ },
+ "structs": {
+  "scenario_devices_resource_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 144,
+   "fields": [
+    {
+     "type": "block",
+     "name": "names",
+     "definition": "scenario_object_names_block"
+    },
+    {
+     "type": "block",
+     "name": "going away!*",
+     "definition": "dont_use_me_scenario_environment_object_block"
+    },
+    {
+     "type": "block",
+     "name": "structure references",
+     "definition": "scenario_structure_bsp_reference_block"
+    },
+    {
+     "type": "block",
+     "name": "device groups",
+     "definition": "device_group_block"
+    },
+    {
+     "type": "block",
+     "name": "machines",
+     "definition": "scenario_machine_block"
+    },
+    {
+     "type": "block",
+     "name": "machine palette",
+     "definition": "scenario_machine_palette_block"
+    },
+    {
+     "type": "block",
+     "name": "controls",
+     "definition": "scenario_control_block"
+    },
+    {
+     "type": "block",
+     "name": "control palette",
+     "definition": "scenario_control_palette_block"
+    },
+    {
+     "type": "block",
+     "name": "light fixtures",
+     "definition": "scenario_light_fixture_block"
+    },
+    {
+     "type": "block",
+     "name": "light fixture palette",
+     "definition": "scenario_light_fixture_palette_block"
+    },
+    {
+     "type": "long_integer",
+     "name": "next machine id salt*"
+    },
+    {
+     "type": "long_integer",
+     "name": "next control id salt*"
+    },
+    {
+     "type": "long_integer",
+     "name": "next light fixture id salt*"
+    },
+    {
+     "type": "block",
+     "name": "editor folders*",
+     "definition": "g_scenario_editor_folder_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_object_names_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "custom_short_block_index",
+     "name": null
+    },
+    {
+     "type": "custom_short_block_index",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "dont_use_me_scenario_environment_object_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "SCENARIO_ENVIRONMENT_OBJECT_EDITOR_FLAGS_ID",
+     "group_tag": "envf"
+    },
+    {
+     "type": "short_block_index",
+     "name": "bsp*",
+     "definition": "scenario_structure_bsp_reference_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "runtime object type!"
+    },
+    {
+     "type": "long_integer",
+     "name": "unique id*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(unsigned long)",
+     "definition": 4
+    },
+    {
+     "type": "tag",
+     "name": "object definition tag*"
+    },
+    {
+     "type": "long_integer",
+     "name": "object*^"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)*11",
+     "definition": 44
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_structure_bsp_reference_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "pad",
+     "name": "4*sizeof(long)",
+     "definition": 16
+    },
+    {
+     "type": "tag_reference",
+     "name": "structure bsp^",
+     "definition": {
+      "flags": 2,
+      "allowed": [
+       "sbsp"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_structure_bsp_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 84,
+   "fields": [
+    {
+     "type": "pad",
+     "name": "4*sizeof(long)",
+     "definition": 16
+    },
+    {
+     "type": "tag_reference",
+     "name": "structure bsp^",
+     "definition": {
+      "flags": 2,
+      "allowed": [
+       "sbsp"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "structure lightmap^",
+     "definition": {
+      "flags": 2,
+      "allowed": [
+       "ltmp"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "UNUSED radiance est. search distance!"
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "UNUSED luminels per world unit!"
+    },
+    {
+     "type": "real",
+     "name": "UNUSED output white reference!"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "default sky",
+     "definition": "scenario_sky_reference_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_sky_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "sky^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "sky "
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "device_group_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "real",
+     "name": "initial value:[0,1]"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_machine_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "type",
+     "group_tag": "type",
+     "definition": "scenario_machine_palette_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "group_tag": "name",
+     "definition": "scenario_object_names_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "not placed",
+     "definition": "not placed"
+    },
+    {
+     "type": "short_integer",
+     "name": "desired permutation#if non-zero, will try to use model permutations with names that end in that number, e.g. 7 would pick \"body-7\" and \"head-7\""
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position",
+     "group_tag": "poin"
+    },
+    {
+     "type": "real_euler_angles_3d",
+     "name": "rotation",
+     "group_tag": "orie"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "long_block_index",
+     "name": "environment object reference*",
+     "definition": "dont_use_me_scenario_environment_object_block"
+    },
+    {
+     "type": "struct",
+     "name": "device data",
+     "definition": "old_scenario_device_struct_2"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_machine_palette_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "name^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "mach"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": "8*sizeof(long)",
+     "definition": 32
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "old_scenario_device_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "power group",
+     "definition": "device_group_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "position group",
+     "definition": "device_group_block"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "sdst"
+  },
+  "scenario_machine_block_struct__v1": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-1",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "type",
+     "group_tag": "type",
+     "definition": "scenario_machine_palette_block"
+    },
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-2",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "group_tag": "name",
+     "definition": "scenario_object_names_block"
+    },
+    {
+     "type": "struct",
+     "name": "object data",
+     "definition": "scenario_object_datum_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "device data",
+     "definition": "scenario_device_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "machine data",
+     "definition": "scenario_machine_struct_v2_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_object_datum_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "SCENARIO_OBJECT_EDIT_ID",
+     "group_tag": "obed"
+    },
+    {
+     "type": "long_flags",
+     "name": "placement flags",
+     "definition": "not placed"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position",
+     "group_tag": "poin"
+    },
+    {
+     "type": "real_euler_angles_3d",
+     "name": "rotation",
+     "group_tag": "orie"
+    },
+    {
+     "type": "real",
+     "name": "scale",
+     "group_tag": "scal"
+    },
+    {
+     "type": "word_flags",
+     "name": null,
+     "definition": "enum_0x100fdec"
+    },
+    {
+     "type": "word_block_flags",
+     "name": "manual bsp flags*",
+     "group_tag": "mbsp",
+     "definition": "scenario_structure_bsp_reference_block"
+    },
+    {
+     "type": "struct",
+     "name": "object id",
+     "definition": "scenario_object_id_struct_2"
+    },
+    {
+     "type": "char_enum",
+     "name": "bsp policy",
+     "group_tag": "enum",
+     "definition": "bsp policy"
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(char)",
+     "definition": 1
+    },
+    {
+     "type": "short_block_index",
+     "name": null,
+     "group_tag": "ugly",
+     "definition": "g_scenario_editor_folder_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "sobj"
+  },
+  "scenario_object_id_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "unique id*",
+     "group_tag": "obj#"
+    },
+    {
+     "type": "short_block_index",
+     "name": "origin bsp index*",
+     "group_tag": "obj#",
+     "definition": "scenario_structure_bsp_reference_block"
+    },
+    {
+     "type": "char_enum",
+     "name": "type*",
+     "group_tag": "obj#",
+     "definition": "type"
+    },
+    {
+     "type": "char_enum",
+     "name": "source*",
+     "group_tag": "obj#",
+     "definition": "source"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "obj#"
+  },
+  "g_scenario_editor_folder_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 260,
+   "fields": [
+    {
+     "type": "long_block_index",
+     "name": "parent folder",
+     "definition": "g_scenario_editor_folder_block"
+    },
+    {
+     "type": "long_string",
+     "name": "name^"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_object_datum_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "SCENARIO_OBJECT_EDIT_ID",
+     "group_tag": "obed"
+    },
+    {
+     "type": "long_flags",
+     "name": "placement flags",
+     "definition": "not placed"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position",
+     "group_tag": "poin"
+    },
+    {
+     "type": "real_euler_angles_3d",
+     "name": "rotation",
+     "group_tag": "orie"
+    },
+    {
+     "type": "real",
+     "name": "scale",
+     "group_tag": "scal"
+    },
+    {
+     "type": "word_flags",
+     "name": null,
+     "definition": "enum_0x100fdec"
+    },
+    {
+     "type": "word_block_flags",
+     "name": "manual bsp flags*",
+     "group_tag": "mbsp",
+     "definition": "scenario_structure_bsp_reference_block"
+    },
+    {
+     "type": "struct",
+     "name": "object id",
+     "definition": "scenario_object_id_struct_2"
+    },
+    {
+     "type": "char_enum",
+     "name": "bsp policy",
+     "group_tag": "enum",
+     "definition": "bsp policy"
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(char)",
+     "definition": 1
+    },
+    {
+     "type": "short_block_index",
+     "name": null,
+     "group_tag": "ugly",
+     "definition": "g_scenario_editor_folder_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "sobj"
+  },
+  "scenario_device_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "power group",
+     "definition": "device_group_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "position group",
+     "definition": "device_group_block"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "sdvt"
+  },
+  "scenario_machine_struct_v2_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "short_integer",
+     "name": "pathfinding object reference*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "smht"
+  },
+  "scenario_machine_block_struct__v2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-1",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "type",
+     "group_tag": "type",
+     "definition": "scenario_machine_palette_block"
+    },
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-2",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "group_tag": "name",
+     "definition": "scenario_object_names_block"
+    },
+    {
+     "type": "struct",
+     "name": "object data",
+     "definition": "scenario_object_datum_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "device data",
+     "definition": "scenario_device_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "machine data",
+     "definition": "scenario_machine_struct_v2_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_machine_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 76,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-1",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "type",
+     "group_tag": "type",
+     "definition": "scenario_machine_palette_block"
+    },
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-2",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "group_tag": "name",
+     "definition": "scenario_object_names_block"
+    },
+    {
+     "type": "struct",
+     "name": "object data",
+     "definition": "scenario_object_datum_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "device data",
+     "definition": "scenario_device_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "machine data",
+     "definition": "scenario_machine_struct_v3_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_machine_struct_v3_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "block",
+     "name": "pathfinding references*",
+     "definition": "pathfinding_object_index_list_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "smht"
+  },
+  "pathfinding_object_index_list_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "bsp index"
+    },
+    {
+     "type": "short_integer",
+     "name": "pathfinding object index"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_control_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "type",
+     "group_tag": "type",
+     "definition": "scenario_control_palette_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "group_tag": "name",
+     "definition": "scenario_object_names_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "not placed",
+     "definition": "not placed"
+    },
+    {
+     "type": "short_integer",
+     "name": "desired permutation#if non-zero, will try to use model permutations with names that end in that number, e.g. 7 would pick \"body-7\" and \"head-7\""
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position",
+     "group_tag": "poin"
+    },
+    {
+     "type": "real_euler_angles_3d",
+     "name": "rotation",
+     "group_tag": "orie"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "long_block_index",
+     "name": "environment object reference*",
+     "definition": "dont_use_me_scenario_environment_object_block"
+    },
+    {
+     "type": "struct",
+     "name": "device data",
+     "definition": "old_scenario_device_struct_2"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_5"
+    },
+    {
+     "type": "short_integer",
+     "name": "*DON'T TOUCH THIS"
+    },
+    {
+     "type": "custom",
+     "name": "CUSTOM_CONTROL_NAME_ID",
+     "group_tag": "ugh@"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_control_palette_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "name^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "ctrl"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": "8*sizeof(long)",
+     "definition": 32
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_control_block_struct__v1": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-1",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "type",
+     "group_tag": "type",
+     "definition": "scenario_control_palette_block"
+    },
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-2",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "group_tag": "name",
+     "definition": "scenario_object_names_block"
+    },
+    {
+     "type": "struct",
+     "name": "object data",
+     "definition": "scenario_object_datum_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "device data",
+     "definition": "scenario_device_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "control data",
+     "definition": "scenario_control_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_control_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_5"
+    },
+    {
+     "type": "short_integer",
+     "name": "*DON'T TOUCH THIS",
+     "group_tag": "ugh@"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "sctt"
+  },
+  "scenario_control_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-1",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "type",
+     "group_tag": "type",
+     "definition": "scenario_control_palette_block"
+    },
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-2",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "group_tag": "name",
+     "definition": "scenario_object_names_block"
+    },
+    {
+     "type": "struct",
+     "name": "object data",
+     "definition": "scenario_object_datum_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "device data",
+     "definition": "scenario_device_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "control data",
+     "definition": "scenario_control_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_light_fixture_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 88,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "type",
+     "group_tag": "type",
+     "definition": "scenario_light_fixture_palette_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "group_tag": "name",
+     "definition": "scenario_object_names_block"
+    },
+    {
+     "type": "word_flags",
+     "name": "not placed",
+     "definition": "not placed"
+    },
+    {
+     "type": "short_integer",
+     "name": "desired permutation#if non-zero, will try to use model permutations with names that end in that number, e.g. 7 would pick \"body-7\" and \"head-7\""
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position",
+     "group_tag": "poin"
+    },
+    {
+     "type": "real_euler_angles_3d",
+     "name": "rotation",
+     "group_tag": "orie"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "long_block_index",
+     "name": "environment object reference*",
+     "definition": "dont_use_me_scenario_environment_object_block"
+    },
+    {
+     "type": "struct",
+     "name": "device data",
+     "definition": "old_scenario_device_struct_2"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "color"
+    },
+    {
+     "type": "real",
+     "name": "intensity"
+    },
+    {
+     "type": "angle",
+     "name": "falloff angle:degrees"
+    },
+    {
+     "type": "angle",
+     "name": "cutoff angle:degrees"
+    },
+    {
+     "type": "pad",
+     "name": "4*sizeof(long)",
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_light_fixture_palette_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "name^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "lifi"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": "8*sizeof(long)",
+     "definition": 32
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_light_fixture_block_struct__v1": {
+   "guid": "00000000000000000000000000000000",
+   "size": 84,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-1",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "type",
+     "group_tag": "type",
+     "definition": "scenario_light_fixture_palette_block"
+    },
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-2",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "group_tag": "name",
+     "definition": "scenario_object_names_block"
+    },
+    {
+     "type": "struct",
+     "name": "object data",
+     "definition": "scenario_object_datum_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "device data",
+     "definition": "scenario_device_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "light_fixture data",
+     "definition": "scenario_light_fixture_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenario_light_fixture_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "real_rgb_color",
+     "name": "color"
+    },
+    {
+     "type": "real",
+     "name": "intensity"
+    },
+    {
+     "type": "angle",
+     "name": "falloff angle:degrees"
+    },
+    {
+     "type": "angle",
+     "name": "cutoff angle:degrees"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "slft"
+  },
+  "scenario_light_fixture_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 84,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-1",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "type",
+     "group_tag": "type",
+     "definition": "scenario_light_fixture_palette_block"
+    },
+    {
+     "type": "custom",
+     "name": "FILTER_ON_NEXT_FIELD_ID,-2",
+     "group_tag": "filt"
+    },
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "group_tag": "name",
+     "definition": "scenario_object_names_block"
+    },
+    {
+     "type": "struct",
+     "name": "object data",
+     "definition": "scenario_object_datum_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "device data",
+     "definition": "scenario_device_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "light_fixture data",
+     "definition": "scenario_light_fixture_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "default sky enabled"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "can change only once"
+   ]
+  },
+  "not placed": {
+   "options": [
+    "not automatically",
+    "unused",
+    "unused",
+    "unused",
+    "lock type to env. object",
+    "lock transform to env. object",
+    "never placed",
+    "lock name to env. object",
+    "create at rest"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "initially open (1.0)",
+    "initially off (0.0)",
+    "can change only once",
+    "position reversed",
+    "not usable from any side"
+   ]
+  },
+  "flags_4": {
+   "options": [
+    "does not operate automatically",
+    "one-sided",
+    "never appears locked",
+    "opened by melee attack",
+    "one-sided for player",
+    "does not close automatically"
+   ]
+  },
+  "enum_0x100fdec": {
+   "options": [
+    "mirrored"
+   ]
+  },
+  "type": {
+   "options": [
+    "biped",
+    "vehicle",
+    "weapon",
+    "equipment",
+    "garbage",
+    "projectile",
+    "scenery",
+    "machine",
+    "control",
+    "light_fixture",
+    "sound_scenery",
+    "crate",
+    "creature"
+   ]
+  },
+  "source": {
+   "options": [
+    "structure",
+    "editor",
+    "dynamic",
+    "legacy"
+   ]
+  },
+  "bsp policy": {
+   "options": [
+    "default",
+    "always placed",
+    "manual bsp placement"
+   ]
+  },
+  "flags_5": {
+   "options": [
+    "usable from both sides"
+   ]
+  }
+ },
+ "struct_versions": {
+  "scenario_structure_bsp_reference_block_struct": {
+   "0": "scenario_structure_bsp_reference_block_struct__v0",
+   "1": "scenario_structure_bsp_reference_block_struct"
+  },
+  "scenario_object_datum_struct_2": {
+   "0": "scenario_object_datum_struct__v0",
+   "1": "scenario_object_datum_struct_2"
+  },
+  "scenario_machine_block_struct": {
+   "0": "scenario_machine_block_struct__v0",
+   "1": "scenario_machine_block_struct__v1",
+   "2": "scenario_machine_block_struct__v2",
+   "3": "scenario_machine_block_struct"
+  },
+  "scenario_control_block_struct": {
+   "0": "scenario_control_block_struct__v0",
+   "1": "scenario_control_block_struct__v1",
+   "2": "scenario_control_block_struct"
+  },
+  "scenario_light_fixture_block_struct": {
+   "0": "scenario_light_fixture_block_struct__v0",
+   "1": "scenario_light_fixture_block_struct__v1",
+   "2": "scenario_light_fixture_block_struct"
+  }
+ }
+}

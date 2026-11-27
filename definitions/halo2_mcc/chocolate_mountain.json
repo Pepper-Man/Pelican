@@ -1,0 +1,401 @@
+{
+ "name": "chocolate_mountain",
+ "tag": "gldf",
+ "version": 1,
+ "flags": 8,
+ "block": "chocolate_mountain_block",
+ "blocks": {
+  "real_block": {
+   "max_count": 64,
+   "struct": "real_block_struct",
+   "max_count_string": "64"
+  },
+  "byte_block": {
+   "max_count": 1024,
+   "struct": "byte_block_struct",
+   "max_count_string": "k_kilo"
+  },
+  "lighting_variables_block": {
+   "max_count": 13,
+   "struct": "lighting_variables_block_struct",
+   "max_count_string": "k_object_types_count"
+  },
+  "chocolate_mountain_block": {
+   "max_count": 1,
+   "struct": "chocolate_mountain_block_struct",
+   "max_count_string": "1",
+   "display_name": "chocolate_mountain"
+  }
+ },
+ "structs": {
+  "chocolate_mountain_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "block",
+     "name": "lighting variables",
+     "definition": "lighting_variables_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lighting_variables_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 160,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "object affected",
+     "definition": "object affected"
+    },
+    {
+     "type": "explanation",
+     "name": "Global lightmap sample",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "Lightmap brightness offset"
+    },
+    {
+     "type": "struct",
+     "name": "primary light",
+     "definition": "primary_light_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "secondary light",
+     "definition": "secondary_light_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "ambient light",
+     "definition": "ambient_light_struct_2"
+    },
+    {
+     "type": "struct",
+     "name": "lightmap shadows",
+     "definition": "lightmap_shadows_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "primary_light_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "Primary light",
+     "definition": ""
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "Min lightmap color"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "Max lightmap color"
+    },
+    {
+     "type": "real",
+     "name": "exclusion angle from up#degrees from up the direct light cannot be"
+    },
+    {
+     "type": "explanation",
+     "name": "Primary light function",
+     "definition": "input: accuracy, output: primary light scale"
+    },
+    {
+     "type": "custom",
+     "name": "function",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "prli"
+  },
+  "mapping_function__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function Type"
+    },
+    {
+     "type": "byte_flags",
+     "name": "Flags",
+     "definition": "Flags"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 1"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 0"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 1"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 3"
+    },
+    {
+     "type": "block",
+     "name": "Values",
+     "definition": "real_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "real_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "block",
+     "name": "data",
+     "definition": "byte_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "byte_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "secondary_light_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "Secondary light",
+     "definition": ""
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "Min lightmap color"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "Max lightmap color"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "Min diffuse sample"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "Max diffuse sample"
+    },
+    {
+     "type": "real",
+     "name": "z axis rotation#degrees"
+    },
+    {
+     "type": "explanation",
+     "name": "Secondary light function",
+     "definition": "input: accuracy, output: secondary light scale"
+    },
+    {
+     "type": "custom",
+     "name": "function",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "scli"
+  },
+  "ambient_light_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "Ambient light",
+     "definition": ""
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "Min lightmap sample"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "Max lightmap sample"
+    },
+    {
+     "type": "explanation",
+     "name": "Ambient light function",
+     "definition": "Ambient light scale. (left side min brightness, right side max brightness). Before this scale it determines a global ambient scale, which added to either light will total ~1.0 scale. Then this scale modifies that."
+    },
+    {
+     "type": "custom",
+     "name": "function",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "amli"
+  },
+  "lightmap_shadows_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "Lightmap shadows",
+     "definition": "Shadows generated by the lightmaps get direction from lightmap primary incoming light direction and darken based on how accurate that light is fed into the function below"
+    },
+    {
+     "type": "custom",
+     "name": "accuracy function",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "function 1",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "lmsh"
+  }
+ },
+ "enums_flags": {
+  "object affected": {
+   "options": [
+    "all",
+    "biped",
+    "vehicle",
+    "weapon",
+    "equipment",
+    "garbage",
+    "projectile",
+    "scenery",
+    "machine",
+    "control",
+    "light fixture",
+    "sound scenery",
+    "crate",
+    "creature"
+   ]
+  },
+  "Flags": {
+   "options": [
+    "Range",
+    "Unused 0",
+    "Unused 1",
+    "Unused 2",
+    "Color Bit 0",
+    "Color Bit 1",
+    "Color Bit 2",
+    "Color Bit 3"
+   ]
+  }
+ },
+ "struct_versions": {
+  "mapping_function_2": {
+   "0": "mapping_function__v0",
+   "1": "mapping_function_2"
+  }
+ }
+}

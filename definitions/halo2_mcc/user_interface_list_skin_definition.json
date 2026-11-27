@@ -1,0 +1,569 @@
+{
+ "name": "user_interface_list_skin_definition",
+ "tag": "skin",
+ "version": 1,
+ "flags": 8,
+ "block": "user_interface_list_skin_definition_block",
+ "blocks": {
+  "screen_animation_keyframe_reference_block": {
+   "max_count": 64,
+   "struct": "screen_animation_keyframe_reference_block_struct",
+   "max_count_string": "k_maximum_number_of_animation_keyframe_blocks"
+  },
+  "single_animation_reference_block": {
+   "max_count": 7,
+   "struct": "single_animation_reference_block_struct",
+   "max_count_string": "k_maximum_number_of_single_animations"
+  },
+  "text_block_reference_block": {
+   "max_count": 64,
+   "struct": "text_block_reference_block_struct",
+   "max_count_string": "k_maximum_number_of_text_blocks"
+  },
+  "bitmap_block_reference_block": {
+   "max_count": 64,
+   "struct": "bitmap_block_reference_block_struct",
+   "max_count_string": "k_maximum_number_of_bitmap_blocks"
+  },
+  "hud_block_reference_block": {
+   "max_count": 64,
+   "struct": "hud_block_reference_block_struct",
+   "max_count_string": "k_maximum_number_of_hud_blocks"
+  },
+  "player_block_reference_block": {
+   "max_count": 64,
+   "struct": "player_block_reference_block_struct",
+   "max_count_string": "k_maximum_number_of_player_blocks"
+  },
+  "user_interface_list_skin_definition_block": {
+   "max_count": 1,
+   "struct": "user_interface_list_skin_definition_block_struct",
+   "max_count_string": "1",
+   "display_name": "user_interface_list_skin_definition"
+  }
+ },
+ "structs": {
+  "user_interface_list_skin_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 88,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "list flags",
+     "definition": "list flags"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "tag_reference",
+     "name": "arrows bitmap",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "point_2d",
+     "name": "up-arrows offset:from bot-left of 1st item"
+    },
+    {
+     "type": "point_2d",
+     "name": "down-arrows offset:from bot-left of 1st item"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 32
+    },
+    {
+     "type": "explanation",
+     "name": "Item Animations",
+     "definition": "Animations ordered as follows:\n0) list item focused\n1) list item unfocused\n2) list item ambient\n3) list item hovered\n4) list item unhovered\n5) list item clicked (hovered->focused)\n6) list item unfocused back to hovered state (focused->hovered)\n"
+    },
+    {
+     "type": "block",
+     "name": "item animations",
+     "definition": "single_animation_reference_block"
+    },
+    {
+     "type": "block",
+     "name": "text blocks",
+     "definition": "text_block_reference_block"
+    },
+    {
+     "type": "explanation",
+     "name": "NOTE:",
+     "definition": "the bitmap block top-left is actually bottom-left here in list skin land!"
+    },
+    {
+     "type": "block",
+     "name": "bitmap blocks",
+     "definition": "bitmap_block_reference_block"
+    },
+    {
+     "type": "block",
+     "name": "hud blocks",
+     "definition": "hud_block_reference_block"
+    },
+    {
+     "type": "block",
+     "name": "player blocks",
+     "definition": "player_block_reference_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "single_animation_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "long_integer",
+     "name": "animation period:milliseconds"
+    },
+    {
+     "type": "block",
+     "name": "keyframes",
+     "definition": "screen_animation_keyframe_reference_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "screen_animation_keyframe_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "alpha"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "text_block_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 44,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "text flags",
+     "definition": "text flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "animation index",
+     "definition": "animation index"
+    },
+    {
+     "type": "short_integer",
+     "name": "intro animation delay milliseconds"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "custom font",
+     "definition": "custom font"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "text color"
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "text bounds"
+    },
+    {
+     "type": "string_id",
+     "name": "string id"
+    },
+    {
+     "type": "short_integer",
+     "name": "render depth bias"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "bitmap_block_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "short_enum",
+     "name": "animation index",
+     "definition": "animation index"
+    },
+    {
+     "type": "short_integer",
+     "name": "intro animation delay milliseconds"
+    },
+    {
+     "type": "short_enum",
+     "name": "bitmap blend method",
+     "definition": "bitmap blend method"
+    },
+    {
+     "type": "short_integer",
+     "name": "initial sprite frame"
+    },
+    {
+     "type": "point_2d",
+     "name": "top-left"
+    },
+    {
+     "type": "real",
+     "name": "horiz texture wraps/second"
+    },
+    {
+     "type": "real",
+     "name": "vert texture wraps/second"
+    },
+    {
+     "type": "tag_reference",
+     "name": "bitmap tag",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "short_integer",
+     "name": "render depth bias"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "sprite animation speed fps"
+    },
+    {
+     "type": "point_2d",
+     "name": "progress bottom-left"
+    },
+    {
+     "type": "string_id",
+     "name": "string identifier"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "real_vector_2d",
+     "name": "render scale"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "hud_block_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 52,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "short_enum",
+     "name": "animation index",
+     "definition": "animation index"
+    },
+    {
+     "type": "short_integer",
+     "name": "intro animation delay milliseconds"
+    },
+    {
+     "type": "short_integer",
+     "name": "render depth bias"
+    },
+    {
+     "type": "short_integer",
+     "name": "starting bitmap sequence index"
+    },
+    {
+     "type": "tag_reference",
+     "name": "bitmap",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "shader",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "bounds"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "player_block_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "pad",
+     "name": "sizeof(dword)",
+     "definition": 4
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "skin"
+      ]
+     }
+    },
+    {
+     "type": "point_2d",
+     "name": "bottom-left"
+    },
+    {
+     "type": "char_enum",
+     "name": "table order",
+     "definition": "table order"
+    },
+    {
+     "type": "char_integer",
+     "name": "maximum player count"
+    },
+    {
+     "type": "char_integer",
+     "name": "row count"
+    },
+    {
+     "type": "char_integer",
+     "name": "column count"
+    },
+    {
+     "type": "short_integer",
+     "name": "row height"
+    },
+    {
+     "type": "short_integer",
+     "name": "column width"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "list flags": {
+   "options": [
+    "unused"
+   ]
+  },
+  "flags": {
+   "options": [
+    "unused"
+   ]
+  },
+  "text flags": {
+   "options": [
+    "left justify text",
+    "right justify text",
+    "pulsating text",
+    "callout text",
+    "small (31 char) buffer"
+   ]
+  },
+  "animation index": {
+   "options": [
+    "NONE",
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63"
+   ]
+  },
+  "custom font": {
+   "options": [
+    "terminal",
+    "body text",
+    "title",
+    "super large font",
+    "large body text",
+    "split screen hud message",
+    "full screen hud message",
+    "english body text",
+    "HUD number text",
+    "subtitle font",
+    "main menu font",
+    "text chat font"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "ignore for list skin size calculation",
+    "swap on relative list position",
+    "render as progress bar"
+   ]
+  },
+  "bitmap blend method": {
+   "options": [
+    "standard",
+    "multiply",
+    "UNUSED!"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "ignore for list skin size",
+    "needs valid rank"
+   ]
+  },
+  "table order": {
+   "options": [
+    "row major",
+    "column major"
+   ]
+  }
+ }
+}

@@ -1,0 +1,853 @@
+{
+ "name": "sound_effect_collection",
+ "tag": "sfx+",
+ "version": 1,
+ "flags": 8,
+ "block": "sound_effect_collection_block",
+ "blocks": {
+  "platform_sound_override_mixbins_block": {
+   "max_count": 8,
+   "struct": "platform_sound_override_mixbins_block_struct",
+   "max_count_string": "k_maximum_number_of_override_mixbins"
+  },
+  "platform_sound_filter_block": {
+   "max_count": 1,
+   "struct": "platform_sound_filter_block_struct",
+   "max_count_string": "1"
+  },
+  "platform_sound_pitch_lfo_block": {
+   "max_count": 1,
+   "struct": "platform_sound_pitch_lfo_block_struct",
+   "max_count_string": "1"
+  },
+  "platform_sound_filter_lfo_block": {
+   "max_count": 1,
+   "struct": "platform_sound_filter_lfo_block_struct",
+   "max_count_string": "1"
+  },
+  "sound_effect_component_block": {
+   "max_count": 16,
+   "struct": "sound_effect_component_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_components"
+  },
+  "real_block": {
+   "max_count": 64,
+   "struct": "real_block_struct",
+   "max_count_string": "64"
+  },
+  "byte_block": {
+   "max_count": 1024,
+   "struct": "byte_block_struct",
+   "max_count_string": "k_kilo"
+  },
+  "sound_effect_override_parameters_block": {
+   "max_count": 128,
+   "struct": "sound_effect_override_parameters_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_parameters"
+  },
+  "sound_effect_overrides_block": {
+   "max_count": 128,
+   "struct": "sound_effect_overrides_block_struct",
+   "max_count_string": "128"
+  },
+  "platform_sound_effect_function_block": {
+   "max_count": 16,
+   "struct": "platform_sound_effect_function_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_inputs"
+  },
+  "platform_sound_effect_constant_block": {
+   "max_count": 16,
+   "struct": "platform_sound_effect_constant_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_inputs"
+  },
+  "platform_sound_effect_override_descriptor_block": {
+   "max_count": 16,
+   "struct": "platform_sound_effect_override_descriptor_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_inputs"
+  },
+  "platform_sound_effect_block": {
+   "max_count": 8,
+   "struct": "platform_sound_effect_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_templates"
+  },
+  "platform_sound_effect_collection_block": {
+   "max_count": 1,
+   "struct": "platform_sound_effect_collection_block_struct",
+   "max_count_string": "1"
+  },
+  "sound_effect_playback_block": {
+   "max_count": 1,
+   "struct": "sound_effect_playback_block_struct",
+   "max_count_string": "1"
+  },
+  "platform_sound_playback_block": {
+   "max_count": 128,
+   "struct": "platform_sound_playback_block_struct",
+   "max_count_string": "128"
+  },
+  "sound_effect_collection_block": {
+   "max_count": 1,
+   "struct": "sound_effect_collection_block_struct",
+   "max_count_string": "1",
+   "display_name": "sound_effect_collection"
+  }
+ },
+ "structs": {
+  "sound_effect_collection_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "block",
+     "name": "sound effects",
+     "definition": "platform_sound_playback_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_playback_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 76,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name^"
+    },
+    {
+     "type": "struct",
+     "name": "playback",
+     "definition": "platform_sound_playback_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_playback_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "block",
+     "name": null,
+     "definition": "platform_sound_override_mixbins_block"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(dword)",
+     "definition": 8
+    },
+    {
+     "type": "block",
+     "name": "filter",
+     "definition": "platform_sound_filter_block"
+    },
+    {
+     "type": "block",
+     "name": "pitch lfo",
+     "definition": "platform_sound_pitch_lfo_block"
+    },
+    {
+     "type": "block",
+     "name": "filter lfo",
+     "definition": "platform_sound_filter_lfo_block"
+    },
+    {
+     "type": "block",
+     "name": "sound effect",
+     "definition": "sound_effect_playback_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "plsn"
+  },
+  "platform_sound_override_mixbins_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "long_enum",
+     "name": "mixbin",
+     "definition": "mixbin"
+    },
+    {
+     "type": "real",
+     "name": "gain:dB"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_filter_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "parameter description",
+     "definition": "DLS2 filtering:\n    resonance gain range: [0, 22.5] dB\n\nparametric EQ:\n    gain range: [-64, 14] dB\n\nfor mono sounds:\n    the left filter controls the DLS 2 parameters\n    the right filter controls the Parametric EQ parameters\n\nfor stereo sounds:\n    both left and right channels must have the same filter\n    i.e., filter type both is invalid"
+    },
+    {
+     "type": "long_enum",
+     "name": "filter type",
+     "definition": "filter type"
+    },
+    {
+     "type": "long_integer",
+     "name": "filter width:[0,7]"
+    },
+    {
+     "type": "explanation",
+     "name": "left filter frequency",
+     "definition": "in Hz [0,8000]"
+    },
+    {
+     "type": "struct",
+     "name": "left filter frequency",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "left filter gain",
+     "definition": "in dB"
+    },
+    {
+     "type": "struct",
+     "name": "left filter gain",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "right filter frequency",
+     "definition": "in Hz [0,8000]"
+    },
+    {
+     "type": "struct",
+     "name": "right filter frequency",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "right filter gain",
+     "definition": "in dB"
+    },
+    {
+     "type": "struct",
+     "name": "right filter gain",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_playback_parameter_definition_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "real_bounds",
+     "name": "scale bounds"
+    },
+    {
+     "type": "real_bounds",
+     "name": "random base and variance"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "spl1"
+  },
+  "platform_sound_pitch_lfo_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "delay",
+     "definition": "seconds"
+    },
+    {
+     "type": "struct",
+     "name": "delay",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "frequency",
+     "definition": "Hz[0,43.7]"
+    },
+    {
+     "type": "struct",
+     "name": "frequency",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "pitch modulation",
+     "definition": "octaves[-1,1]"
+    },
+    {
+     "type": "struct",
+     "name": "pitch modulation",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_filter_lfo_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "delay",
+     "definition": "in seconds"
+    },
+    {
+     "type": "struct",
+     "name": "delay",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "frequency",
+     "definition": "in Hz[0,43.7]"
+    },
+    {
+     "type": "struct",
+     "name": "frequency",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "cutoff modulation",
+     "definition": "octaves[-8,8]"
+    },
+    {
+     "type": "struct",
+     "name": "cutoff modulation",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "gain modulation",
+     "definition": "dB[-16,16]"
+    },
+    {
+     "type": "struct",
+     "name": "gain modulation",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_playback_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "sound effect struct",
+     "definition": "sound_effect_struct_definition_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_struct_definition_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "sound effect",
+     "group_tag": "tmpl"
+    },
+    {
+     "type": "tag_reference",
+     "name": null,
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "<fx>"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "components",
+     "definition": "sound_effect_component_block"
+    },
+    {
+     "type": "block",
+     "name": null,
+     "definition": "sound_effect_overrides_block"
+    },
+    {
+     "type": "data",
+     "name": null,
+     "definition": "sound_effect_hardware_format_data_definition"
+    },
+    {
+     "type": "block",
+     "name": null,
+     "definition": "platform_sound_effect_collection_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "ssfx"
+  },
+  "sound_effect_component_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "sound^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "lsnd",
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "gain:dB#additional attenuation to sound",
+     "group_tag": "+dB+"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_overrides_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "block",
+     "name": "overrides",
+     "definition": "sound_effect_override_parameters_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_override_parameters_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "long_integer",
+     "name": "integer value"
+    },
+    {
+     "type": "real",
+     "name": "real value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_override_parameters_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "string_id",
+     "name": "input",
+     "group_tag": "fnin"
+    },
+    {
+     "type": "string_id",
+     "name": "range",
+     "group_tag": "fnir"
+    },
+    {
+     "type": "real",
+     "name": "time period: seconds",
+     "group_tag": "fn**"
+    },
+    {
+     "type": "long_integer",
+     "name": "integer value"
+    },
+    {
+     "type": "real",
+     "name": "real value"
+    },
+    {
+     "type": "custom",
+     "name": "sound effect value",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "function value",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function Type"
+    },
+    {
+     "type": "byte_flags",
+     "name": "Flags",
+     "definition": "Flags"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 1"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 0"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 1"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 3"
+    },
+    {
+     "type": "block",
+     "name": "Values",
+     "definition": "real_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "real_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "block",
+     "name": "data",
+     "definition": "byte_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "byte_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_collection_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "block",
+     "name": "sound effects*",
+     "definition": "platform_sound_effect_block"
+    },
+    {
+     "type": "block",
+     "name": "low frequency input*",
+     "definition": "platform_sound_effect_function_block"
+    },
+    {
+     "type": "long_integer",
+     "name": "sound effect overrides"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "block",
+     "name": "function inputs",
+     "definition": "platform_sound_effect_function_block"
+    },
+    {
+     "type": "block",
+     "name": "constant inputs",
+     "definition": "platform_sound_effect_constant_block"
+    },
+    {
+     "type": "block",
+     "name": "template override descriptors",
+     "definition": "platform_sound_effect_override_descriptor_block"
+    },
+    {
+     "type": "long_integer",
+     "name": "input overrides"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_function_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "input",
+     "group_tag": "fnin",
+     "definition": "input"
+    },
+    {
+     "type": "short_enum",
+     "name": "range",
+     "group_tag": "fnir",
+     "definition": "input"
+    },
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "real",
+     "name": "time period: seconds"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_constant_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "constant value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_override_descriptor_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "override descriptor"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "mixbin": {
+   "options": [
+    "front left",
+    "front right",
+    "back left",
+    "back right",
+    "center",
+    "low frequency",
+    "reverb",
+    "3d front left",
+    "3d front right",
+    "3d back left",
+    "3d back right",
+    "default left speakers",
+    "default right speakers"
+   ]
+  },
+  "flags": {
+   "options": [
+    "use 3d radio hack"
+   ]
+  },
+  "filter type": {
+   "options": [
+    "parametric EQ",
+    "DLS2",
+    "both (only valid for mono)"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "don't play at start",
+    "play on stop",
+    "",
+    "play alternate",
+    "",
+    "sync with origin looping sound"
+   ]
+  },
+  "Flags": {
+   "options": [
+    "Range",
+    "Unused 0",
+    "Unused 1",
+    "Unused 2",
+    "Color Bit 0",
+    "Color Bit 1",
+    "Color Bit 2",
+    "Color Bit 3"
+   ]
+  },
+  "input": {
+   "options": [
+    "zero",
+    "time",
+    "scale",
+    "rolloff"
+   ]
+  }
+ },
+ "datas": {
+  "sound_effect_hardware_format_data_definition": {
+   "flags": 0,
+   "alignment_bits": 2,
+   "max_size": 1024,
+   "max_size_string": "k_maximum_sound_effect_hardware_format_size"
+  }
+ },
+ "struct_versions": {
+  "mapping_function_2": {
+   "0": "mapping_function__v0",
+   "1": "mapping_function_2"
+  },
+  "sound_effect_override_parameters_block_struct": {
+   "0": "sound_effect_override_parameters_block_struct__v0",
+   "1": "sound_effect_override_parameters_block_struct"
+  }
+ }
+}

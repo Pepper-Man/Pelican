@@ -1,0 +1,201 @@
+{
+ "name": "scenery",
+ "tag": "scen",
+ "version": 1,
+ "flags": 9,
+ "parent_tag": "obje",
+ "block": "scenery_block",
+ "blocks": {
+  "scenery_block": {
+   "max_count": 1,
+   "struct": "scenery_block_struct",
+   "max_count_string": "1",
+   "display_name": "scenery"
+  }
+ },
+ "structs": {
+  "scenery_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 264,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "object",
+     "definition": "object_block_struct"
+    },
+    {
+     "type": "short_enum",
+     "name": "pathfinding policy",
+     "definition": "pathfinding policy"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "short_enum",
+     "name": "lightmapping policy",
+     "definition": "lightmapping policy"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 120
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenery_block_struct__v1": {
+   "guid": "00000000000000000000000000000000",
+   "size": 264,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "object",
+     "definition": "object_block_struct"
+    },
+    {
+     "type": "explanation",
+     "name": "Pathfinding",
+     "definition": "Indicate whether, by default, we should create pathfinding data for this type of scenery"
+    },
+    {
+     "type": "short_enum",
+     "name": "pathfinding policy",
+     "definition": "pathfinding policy"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "explanation",
+     "name": "Lightmapping",
+     "definition": "Indicate whether, by default, how we should lightmap this type of scenery"
+    },
+    {
+     "type": "short_enum",
+     "name": "lightmapping policy",
+     "definition": "lightmapping policy_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 120
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "scenery_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 264,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "object",
+     "definition": "object_block_struct"
+    },
+    {
+     "type": "explanation",
+     "name": "Pathfinding",
+     "definition": "Indicate whether, by default, we should create pathfinding data for this type of scenery"
+    },
+    {
+     "type": "short_enum",
+     "name": "pathfinding policy",
+     "definition": "pathfinding policy_2"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "explanation",
+     "name": "Lightmapping",
+     "definition": "Indicate whether, by default, how we should lightmap this type of scenery"
+    },
+    {
+     "type": "short_enum",
+     "name": "lightmapping policy",
+     "definition": "lightmapping policy_2"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 120
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "pathfinding policy": {
+   "options": [
+    "Pathfinding DYNAMIC",
+    "Pathfinding CUT-OUT",
+    "Pathfinding STATIC",
+    "Pathfinding NONE"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "physically simulates#stimulates?"
+   ]
+  },
+  "lightmapping policy": {
+   "options": [
+    "Dynamic",
+    "Per-Vertex"
+   ]
+  },
+  "lightmapping policy_2": {
+   "options": [
+    "Per-Vertex",
+    "Per-Pixel (not implemented)",
+    "Dynamic"
+   ]
+  },
+  "pathfinding policy_2": {
+   "options": [
+    "Pathfinding CUT-OUT",
+    "Pathfinding STATIC",
+    "Pathfinding DYNAMIC",
+    "Pathfinding NONE"
+   ]
+  }
+ },
+ "struct_versions": {
+  "scenery_block_struct": {
+   "0": "scenery_block_struct__v0",
+   "1": "scenery_block_struct__v1",
+   "2": "scenery_block_struct"
+  }
+ }
+}

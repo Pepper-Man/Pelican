@@ -1,0 +1,66 @@
+{
+ "name": "mouse_cursor_definition",
+ "tag": "mcsr",
+ "version": 1,
+ "flags": 8,
+ "block": "mouse_cursor_definition_block",
+ "blocks": {
+  "mouse_cursor_bitmap_reference_block": {
+   "max_count": 4,
+   "struct": "mouse_cursor_bitmap_reference_block_struct",
+   "max_count_string": "k_maximum_cursor_bitmaps"
+  },
+  "mouse_cursor_definition_block": {
+   "max_count": 1,
+   "struct": "mouse_cursor_definition_block_struct",
+   "max_count_string": "1",
+   "display_name": "mouse_cursor_definition"
+  }
+ },
+ "structs": {
+  "mouse_cursor_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "Mouse Cursor Bitmaps:",
+     "definition": "0 - Normal mouse cursor\n1 - Busy mouse cursor\n2 - Hover mouse cursor\n3 - Text select mouse cursor\n"
+    },
+    {
+     "type": "block",
+     "name": "mouse cursor bitmaps",
+     "definition": "mouse_cursor_bitmap_reference_block"
+    },
+    {
+     "type": "real",
+     "name": "animation speed (fps)"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mouse_cursor_bitmap_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "bitmap",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ }
+}

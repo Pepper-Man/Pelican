@@ -1,0 +1,107 @@
+{
+ "name": "user_interface_globals_definition",
+ "tag": "wgtz",
+ "version": 3,
+ "flags": 8,
+ "block": "user_interface_globals_definition_block",
+ "blocks": {
+  "user_interface_widget_reference_block": {
+   "max_count": 256,
+   "struct": "user_interface_widget_reference_block_struct",
+   "max_count_string": "k_maximum_number_of_screen_widgets"
+  },
+  "user_interface_globals_definition_block": {
+   "max_count": 1,
+   "struct": "user_interface_globals_definition_block_struct",
+   "max_count_string": "1",
+   "display_name": "user_interface_globals_definition"
+  }
+ },
+ "structs": {
+  "user_interface_globals_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 60,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "Shared Globals",
+     "definition": "This is a reference to the ui shared globals tag"
+    },
+    {
+     "type": "tag_reference",
+     "name": "shared globals",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "wigl"
+      ]
+     }
+    },
+    {
+     "type": "explanation",
+     "name": "Screen Widgets",
+     "definition": "These are the screen widgets"
+    },
+    {
+     "type": "block",
+     "name": "screen widgets",
+     "definition": "user_interface_widget_reference_block"
+    },
+    {
+     "type": "explanation",
+     "name": "Multiplayer Variant Settings Interface",
+     "definition": "This blob defines the ui for setting multiplayer game variant parameters"
+    },
+    {
+     "type": "tag_reference",
+     "name": "mp variant settings ui",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "goof"
+      ]
+     }
+    },
+    {
+     "type": "explanation",
+     "name": "Game Hopper Localization Strings",
+     "definition": "This is for the loc game hopper strings"
+    },
+    {
+     "type": "tag_reference",
+     "name": "game hopper descriptions",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "unic"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "user_interface_widget_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "widget tag",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "wgit"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ }
+}

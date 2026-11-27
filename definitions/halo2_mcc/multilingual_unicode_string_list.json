@@ -1,0 +1,105 @@
+{
+ "name": "multilingual_unicode_string_list",
+ "tag": "unic",
+ "version": 2,
+ "flags": 8,
+ "block": "multilingual_unicode_string_list_block",
+ "blocks": {
+  "multilingual_unicode_string_reference_block": {
+   "max_count": 9216,
+   "struct": "multilingual_unicode_string_reference_block_struct",
+   "max_count_string": "k_maximum_multilingual_unicode_strings_per_string_list"
+  },
+  "multilingual_unicode_string_list_block": {
+   "max_count": 1,
+   "struct": "multilingual_unicode_string_list_block_struct",
+   "max_count_string": "1",
+   "display_name": "multilingual_unicode_string_list"
+  }
+ },
+ "structs": {
+  "multilingual_unicode_string_list_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "block",
+     "name": "string references",
+     "definition": "multilingual_unicode_string_reference_block"
+    },
+    {
+     "type": "data",
+     "name": "string data utf8",
+     "definition": "utf8_string_data"
+    },
+    {
+     "type": "pad",
+     "name": "k_language_count * sizeof(s_language_pack_offsets)",
+     "definition": 36
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "multilingual_unicode_string_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "string id^"
+    },
+    {
+     "type": "long_integer",
+     "name": "english offset"
+    },
+    {
+     "type": "long_integer",
+     "name": "japanese offset"
+    },
+    {
+     "type": "long_integer",
+     "name": "german offset"
+    },
+    {
+     "type": "long_integer",
+     "name": "french offset"
+    },
+    {
+     "type": "long_integer",
+     "name": "spanish offset"
+    },
+    {
+     "type": "long_integer",
+     "name": "italian offset"
+    },
+    {
+     "type": "long_integer",
+     "name": "korean offset"
+    },
+    {
+     "type": "long_integer",
+     "name": "chinese offset"
+    },
+    {
+     "type": "long_integer",
+     "name": "portuguese offset"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "datas": {
+  "utf8_string_data": {
+   "flags": 2,
+   "alignment_bits": 0,
+   "max_size": 18874368,
+   "max_size_string": "k_maximum_multilingual_unicode_strings_per_string_list * k_normal_text_count * 4"
+  }
+ }
+}

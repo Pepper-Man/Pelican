@@ -1,0 +1,342 @@
+{
+ "name": "particle_physics",
+ "tag": "pmov",
+ "version": 1,
+ "flags": 8,
+ "block": "particle_physics_block",
+ "blocks": {
+  "real_block": {
+   "max_count": 64,
+   "struct": "real_block_struct",
+   "max_count_string": "64"
+  },
+  "byte_block": {
+   "max_count": 1024,
+   "struct": "byte_block_struct",
+   "max_count_string": "k_kilo"
+  },
+  "particle_controller_parameters": {
+   "max_count": 9,
+   "struct": "particle_controller_parameters_struct",
+   "max_count_string": "c_particle_movement_definition::k_flocking_parameter_count"
+  },
+  "particle_controller": {
+   "max_count": 4,
+   "struct": "particle_controller_struct",
+   "max_count_string": "c_particle_movement_definition::k_type_count"
+  },
+  "particle_physics_block": {
+   "max_count": 1,
+   "struct": "particle_physics_block_struct",
+   "max_count_string": "1",
+   "display_name": "particle_physics"
+  }
+ },
+ "structs": {
+  "particle_physics_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "template",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "pmov"
+      ]
+     }
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "block",
+     "name": "movements",
+     "definition": "particle_controller"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "particle_controller_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "block",
+     "name": "parameters",
+     "definition": "particle_controller_parameters"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(dword)",
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "particle_controller_parameters_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "parameter id"
+    },
+    {
+     "type": "struct",
+     "name": "property",
+     "definition": "particle_property_scalar_struct_new_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "particle_property_scalar_struct_new_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "Input Variable",
+     "group_tag": "fnin",
+     "definition": "Input Variable"
+    },
+    {
+     "type": "short_enum",
+     "name": "Range Variable",
+     "group_tag": "fnir",
+     "definition": "Input Variable"
+    },
+    {
+     "type": "short_enum",
+     "name": "Output Modifier",
+     "group_tag": "fnop",
+     "definition": "Output Modifier"
+    },
+    {
+     "type": "short_enum",
+     "name": "Output Modifier Input",
+     "group_tag": "fnom",
+     "definition": "Input Variable"
+    },
+    {
+     "type": "custom",
+     "name": "Mapping",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "Mapping",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "PRPS"
+  },
+  "mapping_function__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function Type"
+    },
+    {
+     "type": "byte_flags",
+     "name": "Flags",
+     "definition": "Flags"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 1"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 0"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 1"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 3"
+    },
+    {
+     "type": "block",
+     "name": "Values",
+     "definition": "real_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "real_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "block",
+     "name": "data",
+     "definition": "byte_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "byte_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "physics",
+    "collide with structure",
+    "collide with media",
+    "collide with scenery",
+    "collide with vehicles",
+    "collide with bipeds",
+    "swarm",
+    "wind"
+   ]
+  },
+  "type": {
+   "options": [
+    "physics",
+    "collider",
+    "swarm",
+    "wind"
+   ]
+  },
+  "Input Variable": {
+   "options": [
+    "particle age",
+    "particle emit time",
+    "particle random 1",
+    "particle random 2",
+    "emitter age",
+    "emitter random 1",
+    "emitter random 2",
+    "system lod",
+    "game time",
+    "effect a scale",
+    "effect b scale",
+    "particle rotation",
+    "explosion animation",
+    "explosion rotation",
+    "particle random 3",
+    "particle random 4",
+    "location random"
+   ]
+  },
+  "Output Modifier": {
+   "options": [
+    " ",
+    "Plus",
+    "Times"
+   ]
+  },
+  "Flags": {
+   "options": [
+    "Range",
+    "Unused 0",
+    "Unused 1",
+    "Unused 2",
+    "Color Bit 0",
+    "Color Bit 1",
+    "Color Bit 2",
+    "Color Bit 3"
+   ]
+  }
+ },
+ "struct_versions": {
+  "mapping_function_2": {
+   "0": "mapping_function__v0",
+   "1": "mapping_function_2"
+  }
+ }
+}

@@ -1,0 +1,1904 @@
+{
+ "name": "sound_cache_file_gestalt",
+ "tag": "ugh!",
+ "version": 2,
+ "flags": 0,
+ "block": "sound_cache_file_gestalt_block",
+ "blocks": {
+  "sound_gestalt_codec_block": {
+   "max_count": 127,
+   "struct": "sound_gestalt_codec_block_struct",
+   "max_count_string": "(std::numeric_limits<decltype(s_cache_file_sound_definition::codec_index)>::max)()"
+  },
+  "sound_gestalt_playback_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_playback_block_struct",
+   "max_count_string": "SHORT_MAX"
+  },
+  "sound_gestalt_scale_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_scale_block_struct",
+   "max_count_string": "SHORT_MAX"
+  },
+  "sound_gestalt_import_names_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_import_names_block_struct",
+   "max_count_string": "SHORT_MAX"
+  },
+  "sound_gestalt_pitch_range_parameters_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_pitch_range_parameters_block_struct",
+   "max_count_string": "SHORT_MAX"
+  },
+  "sound_gestalt_permutation_language_data_block": {
+   "max_count": 9,
+   "struct": "sound_gestalt_permutation_language_data_block_struct",
+   "max_count_string": "k_language_count"
+  },
+  "sound_gestalt_permutations_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_permutations_block_struct",
+   "max_count_string": "SHORT_MAX"
+  },
+  "sound_gestalt_pitch_ranges_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_pitch_ranges_block_struct",
+   "max_count_string": "SHORT_MAX"
+  },
+  "platform_sound_override_mixbins_block": {
+   "max_count": 8,
+   "struct": "platform_sound_override_mixbins_block_struct",
+   "max_count_string": "k_maximum_number_of_override_mixbins"
+  },
+  "platform_sound_filter_block": {
+   "max_count": 1,
+   "struct": "platform_sound_filter_block_struct",
+   "max_count_string": "1"
+  },
+  "platform_sound_pitch_lfo_block": {
+   "max_count": 1,
+   "struct": "platform_sound_pitch_lfo_block_struct",
+   "max_count_string": "1"
+  },
+  "platform_sound_filter_lfo_block": {
+   "max_count": 1,
+   "struct": "platform_sound_filter_lfo_block_struct",
+   "max_count_string": "1"
+  },
+  "sound_effect_component_block": {
+   "max_count": 16,
+   "struct": "sound_effect_component_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_components"
+  },
+  "real_block": {
+   "max_count": 64,
+   "struct": "real_block_struct",
+   "max_count_string": "64"
+  },
+  "byte_block": {
+   "max_count": 1024,
+   "struct": "byte_block_struct",
+   "max_count_string": "k_kilo"
+  },
+  "sound_effect_override_parameters_block": {
+   "max_count": 128,
+   "struct": "sound_effect_override_parameters_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_parameters"
+  },
+  "sound_effect_overrides_block": {
+   "max_count": 128,
+   "struct": "sound_effect_overrides_block_struct",
+   "max_count_string": "128"
+  },
+  "platform_sound_effect_function_block": {
+   "max_count": 16,
+   "struct": "platform_sound_effect_function_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_inputs"
+  },
+  "platform_sound_effect_constant_block": {
+   "max_count": 16,
+   "struct": "platform_sound_effect_constant_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_inputs"
+  },
+  "platform_sound_effect_override_descriptor_block": {
+   "max_count": 16,
+   "struct": "platform_sound_effect_override_descriptor_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_inputs"
+  },
+  "platform_sound_effect_block": {
+   "max_count": 8,
+   "struct": "platform_sound_effect_block_struct",
+   "max_count_string": "k_maximum_number_of_sound_effect_templates"
+  },
+  "platform_sound_effect_collection_block": {
+   "max_count": 1,
+   "struct": "platform_sound_effect_collection_block_struct",
+   "max_count_string": "1"
+  },
+  "sound_effect_playback_block": {
+   "max_count": 1,
+   "struct": "sound_effect_playback_block_struct",
+   "max_count_string": "1"
+  },
+  "sound_gestalt_custom_playback_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_custom_playback_block_struct",
+   "max_count_string": "SHORT_MAX"
+  },
+  "sound_gestalt_reflections_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_reflections_block_struct",
+   "max_count_string": "(std::numeric_limits<decltype(s_cache_file_sound_definition::first_reflection_parameters_index)>::max)()"
+  },
+  "sound_gestalt_lowpass_block": {
+   "max_count": 128,
+   "struct": "sound_gestalt_lowpass_block_struct",
+   "max_count_string": "decltype(s_cache_file_sound_definition::low_pass_cut_off_parameters_index)::get_max_count()"
+  },
+  "sound_gestalt_remastered_sound_references_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_remastered_sound_references_block_struct",
+   "max_count_string": "(std::numeric_limits<decltype(s_cache_file_sound_definition::remastered_sound_reference_index)>::max)()"
+  },
+  "sound_gestalt_runtime_permutation_bit_vector_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_runtime_permutation_bit_vector_block_struct",
+   "max_count_string": "SHORT_MAX"
+  },
+  "sound_permutation_chunk_block": {
+   "max_count": 32767,
+   "struct": "sound_permutation_chunk_block_struct",
+   "max_count_string": "MAXIMUM_CHUNKS_PER_PERMUTATION"
+  },
+  "sound_gestalt_language_chunks_block": {
+   "max_count": 9,
+   "struct": "sound_gestalt_language_chunks_block_struct",
+   "max_count_string": "k_language_count"
+  },
+  "sound_promotion_rule_block": {
+   "max_count": 9,
+   "struct": "sound_promotion_rule_block_struct",
+   "max_count_string": "k_maximum_promotion_rules_per_sound"
+  },
+  "sound_promotion_runtime_timer_block": {
+   "max_count": 9,
+   "struct": "sound_promotion_runtime_timer_block_struct",
+   "max_count_string": "k_maximum_promotion_rules_per_sound"
+  },
+  "sound_gestalt_promotions_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_promotions_block_struct",
+   "max_count_string": "SHORT_MAX"
+  },
+  "sound_permutation_dialogue_info_block": {
+   "max_count": 288,
+   "struct": "sound_permutation_dialogue_info_block_struct",
+   "max_count_string": "MAXIMUM_PITCH_RANGES_PER_SOUND*MAXIMUM_PERMUTATIONS_PER_PITCH_RANGE"
+  },
+  "sound_encoded_dialogue_section_block": {
+   "max_count": 1,
+   "struct": "sound_encoded_dialogue_section_block_struct",
+   "max_count_string": "1"
+  },
+  "global_geometry_block_resource_block": {
+   "max_count": 1024,
+   "struct": "global_geometry_block_resource_block_struct",
+   "max_count_string": "MAXIMUM_RESOURCES_PER_GEOMETRY_BLOCK",
+   "display_name": "block resources"
+  },
+  "sound_gestalt_extra_info_block": {
+   "max_count": 32767,
+   "struct": "sound_gestalt_extra_info_block_struct",
+   "max_count_string": "SHORT_MAX"
+  },
+  "sound_cache_file_gestalt_block": {
+   "max_count": 1,
+   "struct": "sound_cache_file_gestalt_block_struct",
+   "max_count_string": "1",
+   "display_name": "sound_cache_file_gestalt"
+  }
+ },
+ "structs": {
+  "sound_cache_file_gestalt_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 180,
+   "fields": [
+    {
+     "type": "block",
+     "name": "codecs",
+     "definition": "sound_gestalt_codec_block"
+    },
+    {
+     "type": "block",
+     "name": "playbacks",
+     "definition": "sound_gestalt_playback_block"
+    },
+    {
+     "type": "block",
+     "name": "scales",
+     "definition": "sound_gestalt_scale_block"
+    },
+    {
+     "type": "block",
+     "name": "import names",
+     "definition": "sound_gestalt_import_names_block"
+    },
+    {
+     "type": "block",
+     "name": "pitch range parameters",
+     "definition": "sound_gestalt_pitch_range_parameters_block"
+    },
+    {
+     "type": "block",
+     "name": "pitch ranges",
+     "definition": "sound_gestalt_pitch_ranges_block"
+    },
+    {
+     "type": "block",
+     "name": "permutations",
+     "definition": "sound_gestalt_permutations_block"
+    },
+    {
+     "type": "block",
+     "name": "custom playbacks",
+     "definition": "sound_gestalt_custom_playback_block"
+    },
+    {
+     "type": "block",
+     "name": "reflections",
+     "definition": "sound_gestalt_reflections_block"
+    },
+    {
+     "type": "block",
+     "name": "lowpass cut off parameters",
+     "definition": "sound_gestalt_lowpass_block"
+    },
+    {
+     "type": "block",
+     "name": "remastered sound",
+     "definition": "sound_gestalt_remastered_sound_references_block"
+    },
+    {
+     "type": "block",
+     "name": "runtime permutation flags",
+     "definition": "sound_gestalt_runtime_permutation_bit_vector_block"
+    },
+    {
+     "type": "block",
+     "name": "language_chunks",
+     "definition": "sound_gestalt_language_chunks_block"
+    },
+    {
+     "type": "block",
+     "name": "promotions",
+     "definition": "sound_gestalt_promotions_block"
+    },
+    {
+     "type": "block",
+     "name": "extra infos",
+     "definition": "sound_gestalt_extra_info_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_codec_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 3,
+   "fields": [
+    {
+     "type": "char_enum",
+     "name": "sample rate*",
+     "definition": "sample rate"
+    },
+    {
+     "type": "char_enum",
+     "name": "encoding*",
+     "definition": "encoding"
+    },
+    {
+     "type": "char_enum",
+     "name": "compression*",
+     "definition": "compression"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_playback_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 56,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "playback!",
+     "definition": "sound_playback_parameters_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_playback_parameters_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 56,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "Clear distances",
+     "group_tag": "edit"
+    },
+    {
+     "type": "custom",
+     "name": "Reset distances",
+     "group_tag": "edit"
+    },
+    {
+     "type": "real",
+     "name": "minimum distance:world units#the distance below which this sound no longer gets louder"
+    },
+    {
+     "type": "real",
+     "name": "maximum distance:world units#the distance beyond which this sound is no longer audible"
+    },
+    {
+     "type": "real_fraction",
+     "name": "skip fraction#fraction of requests to play this sound that will be ignored (0 means always play.)"
+    },
+    {
+     "type": "real",
+     "name": "maximum bend per second:cents",
+     "group_tag": "cent"
+    },
+    {
+     "type": "explanation",
+     "name": "randomization",
+     "definition": "these settings control random variation of volume and pitch.\n the second parameter gets clipped to the first."
+    },
+    {
+     "type": "custom",
+     "name": "Update gain bounds",
+     "group_tag": "edit"
+    },
+    {
+     "type": "real",
+     "name": "gain base:dB#sound's random gain will start here",
+     "group_tag": "+dB+"
+    },
+    {
+     "type": "real",
+     "name": "gain variance:dB#sound's gain will be randomly modulated within this range",
+     "group_tag": "+dB+"
+    },
+    {
+     "type": "short_bounds",
+     "name": "random pitch bounds:cents#the sound's pitch will be modulated randomly within this range."
+    },
+    {
+     "type": "explanation",
+     "name": "directional sounds",
+     "definition": "these settings allow sounds to be directional, fading as they turn away from the listener"
+    },
+    {
+     "type": "angle",
+     "name": "inner cone angle:degrees#within the cone defined by this angle and the sound's direction, the sound plays with a gain of 1.0."
+    },
+    {
+     "type": "angle",
+     "name": "outer cone angle:degrees#outside the cone defined by this angle and the sound's direction, the sound plays with a gain of OUTER CONE GAIN. (0 means the sound does not attenuate with direction.)"
+    },
+    {
+     "type": "real",
+     "name": "outer cone gain:dB#the gain to use when the sound is directed away from the listener",
+     "group_tag": "+dB+"
+    },
+    {
+     "type": "explanation",
+     "name": "SCRIPTED LOCATION OVERRIDE",
+     "definition": "NOTE: this will only apply when the sound is started via script\nazimuth:\n    0 => front\n    90 => left\n    180 => back\n    270 => right\n"
+    },
+    {
+     "type": "custom",
+     "name": "Update location",
+     "group_tag": "edit"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "angle",
+     "name": "azimuth"
+    },
+    {
+     "type": "real",
+     "name": "positional gain:dB"
+    },
+    {
+     "type": "real",
+     "name": "first person gain:dB"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "snpl"
+  },
+  "sound_gestalt_scale_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "scale!",
+     "definition": "sound_scale_modifiers_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_scale_modifiers_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "scale modifiers",
+     "definition": "as the sound's input scale changes from zero to one, these modifiers move between the two values specified here. the sound will play using the current scale modifier multiplied by the values specified above. (0 values are ignored.)"
+    },
+    {
+     "type": "real_bounds",
+     "name": "gain modifier:dB",
+     "group_tag": "+dB+"
+    },
+    {
+     "type": "short_bounds",
+     "name": "pitch modifier:cents"
+    },
+    {
+     "type": "fraction_bounds",
+     "name": "skip fraction modifier"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "snsc"
+  },
+  "sound_gestalt_import_names_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "import name^"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_pitch_range_parameters_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 10,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "natural pitch:cents"
+    },
+    {
+     "type": "short_bounds",
+     "name": "bend bounds:cents#the range of pitches that will be represented using this sample."
+    },
+    {
+     "type": "short_bounds",
+     "name": "max gain pitch bounds:cents"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_pitch_ranges_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "definition": "sound_gestalt_import_names_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "parameters",
+     "definition": "sound_gestalt_pitch_range_parameters_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "encoded permutation data"
+    },
+    {
+     "type": "short_integer",
+     "name": "first runtime permutation flag index"
+    },
+    {
+     "type": "short_block_index",
+     "name": "first permutation",
+     "definition": "sound_gestalt_permutations_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "permutation count"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_permutations_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "name^",
+     "definition": "sound_gestalt_import_names_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "encoded skip fraction"
+    },
+    {
+     "type": "char_integer",
+     "name": "encoded gain:dB"
+    },
+    {
+     "type": "char_integer",
+     "name": "permutation info index"
+    },
+    {
+     "type": "short_integer",
+     "name": "language neutral time:ms"
+    },
+    {
+     "type": "block",
+     "name": "localized chunks info",
+     "definition": "sound_gestalt_permutation_language_data_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_permutation_language_data_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "sample size"
+    },
+    {
+     "type": "short_integer",
+     "name": "first index of chunk for a language"
+    },
+    {
+     "type": "short_integer",
+     "name": "number of chunks"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_custom_playback_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "playback definition",
+     "definition": "simple_platform_sound_playback_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "simple_platform_sound_playback_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "block",
+     "name": null,
+     "definition": "platform_sound_override_mixbins_block"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(dword)",
+     "definition": 8
+    },
+    {
+     "type": "block",
+     "name": "filter",
+     "definition": "platform_sound_filter_block"
+    },
+    {
+     "type": "block",
+     "name": "pitch lfo",
+     "definition": "platform_sound_pitch_lfo_block"
+    },
+    {
+     "type": "block",
+     "name": "filter lfo",
+     "definition": "platform_sound_filter_lfo_block"
+    },
+    {
+     "type": "block",
+     "name": "sound effect",
+     "definition": "sound_effect_playback_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "plsn"
+  },
+  "platform_sound_override_mixbins_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "long_enum",
+     "name": "mixbin",
+     "definition": "mixbin"
+    },
+    {
+     "type": "real",
+     "name": "gain:dB"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_filter_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "parameter description",
+     "definition": "DLS2 filtering:\n    resonance gain range: [0, 22.5] dB\n\nparametric EQ:\n    gain range: [-64, 14] dB\n\nfor mono sounds:\n    the left filter controls the DLS 2 parameters\n    the right filter controls the Parametric EQ parameters\n\nfor stereo sounds:\n    both left and right channels must have the same filter\n    i.e., filter type both is invalid"
+    },
+    {
+     "type": "long_enum",
+     "name": "filter type",
+     "definition": "filter type"
+    },
+    {
+     "type": "long_integer",
+     "name": "filter width:[0,7]"
+    },
+    {
+     "type": "explanation",
+     "name": "left filter frequency",
+     "definition": "in Hz [0,8000]"
+    },
+    {
+     "type": "struct",
+     "name": "left filter frequency",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "left filter gain",
+     "definition": "in dB"
+    },
+    {
+     "type": "struct",
+     "name": "left filter gain",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "right filter frequency",
+     "definition": "in Hz [0,8000]"
+    },
+    {
+     "type": "struct",
+     "name": "right filter frequency",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "right filter gain",
+     "definition": "in dB"
+    },
+    {
+     "type": "struct",
+     "name": "right filter gain",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_playback_parameter_definition_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "real_bounds",
+     "name": "scale bounds"
+    },
+    {
+     "type": "real_bounds",
+     "name": "random base and variance"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "spl1"
+  },
+  "platform_sound_pitch_lfo_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "delay",
+     "definition": "seconds"
+    },
+    {
+     "type": "struct",
+     "name": "delay",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "frequency",
+     "definition": "Hz[0,43.7]"
+    },
+    {
+     "type": "struct",
+     "name": "frequency",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "pitch modulation",
+     "definition": "octaves[-1,1]"
+    },
+    {
+     "type": "struct",
+     "name": "pitch modulation",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_filter_lfo_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "delay",
+     "definition": "in seconds"
+    },
+    {
+     "type": "struct",
+     "name": "delay",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "frequency",
+     "definition": "in Hz[0,43.7]"
+    },
+    {
+     "type": "struct",
+     "name": "frequency",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "cutoff modulation",
+     "definition": "octaves[-8,8]"
+    },
+    {
+     "type": "struct",
+     "name": "cutoff modulation",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "explanation",
+     "name": "gain modulation",
+     "definition": "dB[-16,16]"
+    },
+    {
+     "type": "struct",
+     "name": "gain modulation",
+     "definition": "sound_playback_parameter_definition_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_playback_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "sound effect struct",
+     "definition": "sound_effect_struct_definition_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_struct_definition_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "sound effect",
+     "group_tag": "tmpl"
+    },
+    {
+     "type": "tag_reference",
+     "name": null,
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "<fx>"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "components",
+     "definition": "sound_effect_component_block"
+    },
+    {
+     "type": "block",
+     "name": null,
+     "definition": "sound_effect_overrides_block"
+    },
+    {
+     "type": "data",
+     "name": null,
+     "definition": "sound_effect_hardware_format_data_definition"
+    },
+    {
+     "type": "block",
+     "name": null,
+     "definition": "platform_sound_effect_collection_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "ssfx"
+  },
+  "sound_effect_component_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "sound^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "lsnd",
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "gain:dB#additional attenuation to sound",
+     "group_tag": "+dB+"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_overrides_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "block",
+     "name": "overrides",
+     "definition": "sound_effect_override_parameters_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_override_parameters_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "long_integer",
+     "name": "integer value"
+    },
+    {
+     "type": "real",
+     "name": "real value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_effect_override_parameters_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "name"
+    },
+    {
+     "type": "string_id",
+     "name": "input",
+     "group_tag": "fnin"
+    },
+    {
+     "type": "string_id",
+     "name": "range",
+     "group_tag": "fnir"
+    },
+    {
+     "type": "real",
+     "name": "time period: seconds",
+     "group_tag": "fn**"
+    },
+    {
+     "type": "long_integer",
+     "name": "integer value"
+    },
+    {
+     "type": "real",
+     "name": "real value"
+    },
+    {
+     "type": "custom",
+     "name": "sound effect value",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "function value",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function Type"
+    },
+    {
+     "type": "byte_flags",
+     "name": "Flags",
+     "definition": "Flags"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 1"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 0"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 1"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 3"
+    },
+    {
+     "type": "block",
+     "name": "Values",
+     "definition": "real_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "real_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "block",
+     "name": "data",
+     "definition": "byte_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "byte_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_collection_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "block",
+     "name": "sound effects*",
+     "definition": "platform_sound_effect_block"
+    },
+    {
+     "type": "block",
+     "name": "low frequency input*",
+     "definition": "platform_sound_effect_function_block"
+    },
+    {
+     "type": "long_integer",
+     "name": "sound effect overrides"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "block",
+     "name": "function inputs",
+     "definition": "platform_sound_effect_function_block"
+    },
+    {
+     "type": "block",
+     "name": "constant inputs",
+     "definition": "platform_sound_effect_constant_block"
+    },
+    {
+     "type": "block",
+     "name": "template override descriptors",
+     "definition": "platform_sound_effect_override_descriptor_block"
+    },
+    {
+     "type": "long_integer",
+     "name": "input overrides"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_function_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "input",
+     "group_tag": "fnin",
+     "definition": "input"
+    },
+    {
+     "type": "short_enum",
+     "name": "range",
+     "group_tag": "fnir",
+     "definition": "input"
+    },
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "real",
+     "name": "time period: seconds"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_constant_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "constant value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "platform_sound_effect_override_descriptor_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "override descriptor"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_reflections_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "string_id",
+     "name": "reflection type^#type which is compared with type in current sound_environment tag"
+    },
+    {
+     "type": "tag_reference",
+     "name": "reflection sound",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "long_integer",
+     "name": "reflection sound:ms"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_lowpass_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "lowpass cut off parameters",
+     "definition": "sound_lowpass_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_lowpass_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "real",
+     "name": "low pass minimum distance"
+    },
+    {
+     "type": "real",
+     "name": "low pass maximum distance"
+    },
+    {
+     "type": "custom",
+     "name": "Mapping",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "Mapping",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "slpp"
+  },
+  "sound_gestalt_remastered_sound_references_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "remastered sound^",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_runtime_permutation_bit_vector_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "runtime permutation bit vector~!"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_language_chunks_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "block",
+     "name": "chunks",
+     "definition": "sound_permutation_chunk_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_permutation_chunk_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "file offset*"
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "short_integer",
+     "name": null
+    },
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_permutation_chunk_block_struct__v1": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "file offset*"
+    },
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_permutation_chunk_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "file offset*"
+    },
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_promotions_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "runtime promotion storage~!",
+     "definition": "sound_promotion_parameters_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_promotion_parameters_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "promotion sound",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "short_integer",
+     "name": "promotion count#when there are this many instances of the sound, promote to the new sound."
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "snpr"
+  },
+  "sound_promotion_parameters_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "block",
+     "name": "promotion rules",
+     "definition": "sound_promotion_rule_block"
+    },
+    {
+     "type": "block",
+     "name": "runtime timers!",
+     "definition": "sound_promotion_runtime_timer_block"
+    },
+    {
+     "type": "long_integer",
+     "name": "runtime active promotion index!"
+    },
+    {
+     "type": "long_integer",
+     "name": "runtime last promotion time!"
+    },
+    {
+     "type": "long_integer",
+     "name": "runtime suppression timeout!"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "snpr"
+  },
+  "sound_promotion_rule_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "custom_short_block_index",
+     "name": "pitch range^"
+    },
+    {
+     "type": "short_integer",
+     "name": "maximum playing count"
+    },
+    {
+     "type": "real",
+     "name": "suppression time:seconds#time from when first permutation plays to when another sound from an equal or lower promotion can play"
+    },
+    {
+     "type": "pad",
+     "name": "2*sizeof(long)",
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_promotion_runtime_timer_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": null
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_gestalt_extra_info_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 372,
+   "fields": [
+    {
+     "type": "block",
+     "name": "encoded permutation section",
+     "definition": "sound_encoded_dialogue_section_block"
+    },
+    {
+     "type": "array",
+     "name": "localized geometry block info*",
+     "definition": "localized geometry block info_array"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_encoded_dialogue_section_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "data",
+     "name": "encoded data",
+     "definition": "generic_tag_data"
+    },
+    {
+     "type": "block",
+     "name": "sound dialogue info",
+     "definition": "sound_permutation_dialogue_info_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_permutation_dialogue_info_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "mouth data offset"
+    },
+    {
+     "type": "long_integer",
+     "name": "mouth data length"
+    },
+    {
+     "type": "long_integer",
+     "name": "lipsync data offset"
+    },
+    {
+     "type": "long_integer",
+     "name": "lipsync data length"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_geometry_block_info_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "BLOCK INFO",
+     "definition": ""
+    },
+    {
+     "type": "long_integer",
+     "name": "block offset*"
+    },
+    {
+     "type": "long_integer",
+     "name": "block size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "section data size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data size*"
+    },
+    {
+     "type": "block",
+     "name": "resources*",
+     "definition": "global_geometry_block_resource_block"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "short_integer",
+     "name": "owner tag section offset*"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "BLOK"
+  },
+  "global_geometry_block_resource_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "char_enum",
+     "name": "type*",
+     "definition": "type"
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(byte)",
+     "definition": 3
+    },
+    {
+     "type": "short_integer",
+     "name": "primary locator*"
+    },
+    {
+     "type": "short_integer",
+     "name": "secondary locator*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data size*"
+    },
+    {
+     "type": "long_integer",
+     "name": "resource data offset*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "localized geometry block info_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "geometry block info*",
+     "definition": "global_geometry_block_info_struct_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {
+  "localized geometry block info_array": {
+   "count": 9,
+   "struct": "localized geometry block info_struct"
+  }
+ },
+ "enums_flags": {
+  "sample rate": {
+   "options": [
+    "22kHz",
+    "44kHz",
+    "32kHz",
+    "48kHz"
+   ]
+  },
+  "encoding": {
+   "options": [
+    "mono",
+    "stereo",
+    "codec",
+    "quad"
+   ]
+  },
+  "compression": {
+   "options": [
+    "none (big endian)",
+    "xbox adpcm",
+    "ima adpcm",
+    "none (little endian)",
+    "wma",
+    "opus"
+   ]
+  },
+  "flags": {
+   "options": [
+    "override azimuth",
+    "override 3d gain",
+    "override speaker gain"
+   ]
+  },
+  "mixbin": {
+   "options": [
+    "front left",
+    "front right",
+    "back left",
+    "back right",
+    "center",
+    "low frequency",
+    "reverb",
+    "3d front left",
+    "3d front right",
+    "3d back left",
+    "3d back right",
+    "default left speakers",
+    "default right speakers"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "use 3d radio hack"
+   ]
+  },
+  "filter type": {
+   "options": [
+    "parametric EQ",
+    "DLS2",
+    "both (only valid for mono)"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "don't play at start",
+    "play on stop",
+    "",
+    "play alternate",
+    "",
+    "sync with origin looping sound"
+   ]
+  },
+  "Flags": {
+   "options": [
+    "Range",
+    "Unused 0",
+    "Unused 1",
+    "Unused 2",
+    "Color Bit 0",
+    "Color Bit 1",
+    "Color Bit 2",
+    "Color Bit 3"
+   ]
+  },
+  "input": {
+   "options": [
+    "zero",
+    "time",
+    "scale",
+    "rolloff"
+   ]
+  },
+  "type": {
+   "options": [
+    "tag block",
+    "tag data",
+    "vertex buffer"
+   ]
+  }
+ },
+ "datas": {
+  "sound_effect_hardware_format_data_definition": {
+   "flags": 0,
+   "alignment_bits": 2,
+   "max_size": 1024,
+   "max_size_string": "k_maximum_sound_effect_hardware_format_size"
+  },
+  "generic_tag_data": {
+   "flags": 0,
+   "alignment_bits": 0,
+   "max_size": 301989888,
+   "max_size_string": "MAX(MAXIMUM_SOUND_MOUTH_DATA_SIZE, MAXIMUM_SOUND_LIPSYNC_DATA_SIZE)*MAXIMUM_PITCH_RANGES_PER_SOUND*MAXIMUM_PERMUTATIONS_PER_PITCH_RANGE"
+  }
+ },
+ "struct_versions": {
+  "mapping_function_2": {
+   "0": "mapping_function__v0",
+   "1": "mapping_function_2"
+  },
+  "sound_effect_override_parameters_block_struct": {
+   "0": "sound_effect_override_parameters_block_struct__v0",
+   "1": "sound_effect_override_parameters_block_struct"
+  },
+  "sound_permutation_chunk_block_struct": {
+   "0": "sound_permutation_chunk_block_struct__v0",
+   "1": "sound_permutation_chunk_block_struct__v1",
+   "2": "sound_permutation_chunk_block_struct"
+  },
+  "sound_promotion_parameters_struct_2": {
+   "0": "sound_promotion_parameters_struct__v0",
+   "1": "sound_promotion_parameters_struct_2"
+  }
+ }
+}

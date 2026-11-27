@@ -1,0 +1,419 @@
+{
+ "name": "material_effects",
+ "tag": "foot",
+ "version": 1,
+ "flags": 8,
+ "block": "material_effects_block",
+ "blocks": {
+  "material_effect_material_block_old_v1": {
+   "max_count": 33,
+   "struct": "material_effect_material_block_old_v1_struct",
+   "max_count_string": "NUMBER_OF_MATERIAL_TYPES"
+  },
+  "material_effect_block_v1": {
+   "max_count": 14,
+   "struct": "material_effect_block_v1_struct",
+   "max_count_string": "k_material_effect_v1_type_count",
+   "element_label_callback": "halo2_mcc_tool.exe 0x6B6350",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0x6B6350",
+    "label": [
+     "{#|map:names}"
+    ],
+    "maps": {
+     "names": {
+      "names": [
+       "walk",
+       "run",
+       "sliding",
+       "shuffle",
+       "jump",
+       "jump land",
+       "sprint",
+       "body fall",
+       "hit by vehicle",
+       "bipde unused 2",
+       "collision small",
+       "collision medium",
+       "collision large",
+       "grinding"
+      ]
+     }
+    }
+   }
+  },
+  "old_material_effect_material_block": {
+   "max_count": 33,
+   "struct": "old_material_effect_material_block_struct",
+   "max_count_string": "NUMBER_OF_MATERIAL_TYPES"
+  },
+  "material_effect_material_block": {
+   "max_count": 500,
+   "struct": "material_effect_material_block_struct",
+   "max_count_string": "k_maximum_material_effect_blocks"
+  },
+  "material_effect_block_v2": {
+   "max_count": 21,
+   "struct": "material_effect_block_v2_struct",
+   "max_count_string": "k_material_effect_type_count",
+   "element_label_callback": "halo2_mcc_tool.exe 0x6B6350",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0x6B6350",
+    "label": [
+     "{#|map:names}"
+    ],
+    "maps": {
+     "names": {
+      "names": [
+       "walk",
+       "run",
+       "sliding",
+       "shuffle",
+       "jump",
+       "jump land",
+       "sprint",
+       "body fall",
+       "hit by vehicle",
+       "bipde unused 2",
+       "collision small",
+       "collision medium",
+       "collision large",
+       "grinding",
+       "rolling",
+       "impact/detonate (projectile)",
+       "fizzle (projectile)",
+       "overpenetrate (projectile)",
+       "attach (projectile)",
+       "bounce (projectile)",
+       "ricochet/bounce dud (projectile)"
+      ]
+     }
+    }
+   }
+  },
+  "material_effects_block": {
+   "max_count": 1,
+   "struct": "material_effects_block_struct",
+   "max_count_string": "1",
+   "display_name": "material_effects"
+  }
+ },
+ "structs": {
+  "material_effects_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 140,
+   "fields": [
+    {
+     "type": "block",
+     "name": "effects",
+     "definition": "material_effect_block_v1"
+    },
+    {
+     "type": "pad",
+     "name": "32*sizeof(long)",
+     "definition": 128
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "material_effect_block_v1_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "block",
+     "name": "materials",
+     "definition": "material_effect_material_block_old_v1"
+    },
+    {
+     "type": "pad",
+     "name": "4*sizeof(long)",
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "material_effect_material_block_old_v1_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "sound",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!",
+       "lsnd"
+      ]
+     }
+    },
+    {
+     "type": "string_id",
+     "name": "material name",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "char_enum",
+     "name": "sweetener mode",
+     "definition": "sweetener mode"
+    },
+    {
+     "type": "pad",
+     "name": "3",
+     "definition": 3
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "material_effects_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "block",
+     "name": "effects",
+     "definition": "material_effect_block_v2"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 128
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "material_effect_block_v2_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 36,
+   "fields": [
+    {
+     "type": "block",
+     "name": "old materials (DO NOT USE)",
+     "definition": "old_material_effect_material_block"
+    },
+    {
+     "type": "block",
+     "name": "sounds",
+     "definition": "material_effect_material_block"
+    },
+    {
+     "type": "block",
+     "name": "effects",
+     "definition": "material_effect_material_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "old_material_effect_material_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 44,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "sound",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!",
+       "lsnd"
+      ]
+     }
+    },
+    {
+     "type": "string_id",
+     "name": "material name^",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "char_enum",
+     "name": "sweetener mode",
+     "definition": "sweetener mode"
+    },
+    {
+     "type": "pad",
+     "name": "3",
+     "definition": 3
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "material_effect_material_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "tag (effect or sound)",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!",
+       "lsnd",
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "string_id",
+     "name": "material name^",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "char_enum",
+     "name": "sweetener mode",
+     "definition": "sweetener mode"
+    },
+    {
+     "type": "pad",
+     "name": "1",
+     "definition": 1
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "material_effect_material_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "tag (effect or sound)",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!",
+       "lsnd",
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "secondary tag (effect or sound)",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!",
+       "lsnd",
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "string_id",
+     "name": "material name^",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "char_enum",
+     "name": "sweetener mode",
+     "definition": "sweetener mode"
+    },
+    {
+     "type": "pad",
+     "name": "1",
+     "definition": 1
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "sweetener mode": {
+   "options": [
+    "sweetener default",
+    "sweetener enabled",
+    "sweetener disabled"
+   ]
+  }
+ },
+ "struct_versions": {
+  "material_effect_material_block_struct": {
+   "0": "material_effect_material_block_struct__v0",
+   "1": "material_effect_material_block_struct"
+  },
+  "material_effects_block_struct": {
+   "0": "material_effects_block_struct__v0",
+   "1": "material_effects_block_struct"
+  }
+ }
+}

@@ -1,0 +1,926 @@
+{
+ "name": "projectile",
+ "tag": "proj",
+ "version": 5,
+ "flags": 9,
+ "parent_tag": "obje",
+ "block": "projectile_block",
+ "blocks": {
+  "projectile_material_response_block": {
+   "max_count": 200,
+   "struct": "projectile_material_response_block_struct",
+   "max_count_string": "k_maximum_material_responses",
+   "element_label_callback": "halo2_mcc_tool.exe 0xA63DC0",
+   "element_label": {
+    "source": "halo2_mcc_tool.exe 0xA63DC0",
+    "label": [
+     {
+      "when": "1",
+      "format": "{material name}"
+     }
+    ]
+   }
+  },
+  "projectile_block": {
+   "max_count": 1,
+   "struct": "projectile_block_struct",
+   "max_count_string": "1",
+   "display_name": "projectile"
+  }
+ },
+ "structs": {
+  "projectile_block_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 496,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "object",
+     "definition": "object_block_struct"
+    },
+    {
+     "type": "explanation",
+     "name": "$$$ PROJECTILE $$$",
+     "definition": ""
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "short_enum",
+     "name": "detonation timer starts",
+     "definition": "detonation timer starts"
+    },
+    {
+     "type": "short_enum",
+     "name": "impact noise",
+     "definition": "impact noise"
+    },
+    {
+     "type": "short_enum",
+     "name": "old obsolete A in",
+     "definition": "old obsolete A in"
+    },
+    {
+     "type": "short_enum",
+     "name": "old obsolete B in",
+     "definition": "old obsolete A in"
+    },
+    {
+     "type": "short_enum",
+     "name": "old obsolete C in",
+     "definition": "old obsolete A in"
+    },
+    {
+     "type": "short_enum",
+     "name": "old obsolete D in",
+     "definition": "old obsolete A in"
+    },
+    {
+     "type": "tag_reference",
+     "name": "super detonation",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "AI perception radius:world units"
+    },
+    {
+     "type": "real",
+     "name": "collision radius:world units"
+    },
+    {
+     "type": "explanation",
+     "name": "detonation",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "arming time:seconds#won't detonate before this time elapses"
+    },
+    {
+     "type": "real",
+     "name": "danger radius:world units"
+    },
+    {
+     "type": "tag_reference",
+     "name": "effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "real_bounds",
+     "name": "timer:seconds#detonation countdown (zero is untimed)"
+    },
+    {
+     "type": "real",
+     "name": "minimum velocity:world units per second#detonates when slowed below this velocity"
+    },
+    {
+     "type": "real",
+     "name": "maximum range:world units#detonates after travelling this distance"
+    },
+    {
+     "type": "explanation",
+     "name": "physics",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "air gravity scale#the proportion of normal gravity applied to the projectile when in air."
+    },
+    {
+     "type": "real_bounds",
+     "name": "air damage range:world units#the range over which damage is scaled when the projectile is in air."
+    },
+    {
+     "type": "real",
+     "name": "water gravity scale#the proportion of normal gravity applied to the projectile when in water."
+    },
+    {
+     "type": "real_bounds",
+     "name": "water damage range:world units#the range over which damage is scaled when the projectile is in water."
+    },
+    {
+     "type": "real",
+     "name": "initial velocity:world units per second#bullet's velocity when inflicting maximum damage"
+    },
+    {
+     "type": "real",
+     "name": "final velocity:world units per second#bullet's velocity when inflicting minimum damage"
+    },
+    {
+     "type": "angle",
+     "name": "guided angular velocity:degrees per second"
+    },
+    {
+     "type": "short_enum",
+     "name": "detonation noise",
+     "definition": "impact noise"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "tag_reference",
+     "name": "detonation started",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "flyby sound",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "attached detonation damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "impact damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": "3*sizeof(long)",
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "material responses",
+     "group_tag": "sort",
+     "definition": "projectile_material_response_block"
+    },
+    {
+     "type": "explanation",
+     "name": "New/unsorted fields",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "impact effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "detonation damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "projectile_material_response_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 112,
+   "fields": [
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "explanation",
+     "name": "default result",
+     "definition": "(if the potential result, below, fails to happen)"
+    },
+    {
+     "type": "short_enum",
+     "name": "response",
+     "definition": "response"
+    },
+    {
+     "type": "tag_reference",
+     "name": "DO NOT USE (OLD effect)",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "string_id",
+     "name": "material name",
+     "group_tag": "sted",
+     "string_editor": "material"
+    },
+    {
+     "type": "skip",
+     "name": "sizeof(long)",
+     "definition": 4
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "potential result",
+     "definition": ""
+    },
+    {
+     "type": "short_enum",
+     "name": "response",
+     "definition": "response"
+    },
+    {
+     "type": "word_flags",
+     "name": "flags",
+     "definition": "flags_5"
+    },
+    {
+     "type": "real_fraction",
+     "name": "chance fraction:[0,1]"
+    },
+    {
+     "type": "angle_bounds",
+     "name": "between:degrees"
+    },
+    {
+     "type": "real_bounds",
+     "name": "and:world units per second"
+    },
+    {
+     "type": "tag_reference",
+     "name": "DO NOT USE (OLD effect)",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "explanation",
+     "name": "misc",
+     "definition": ""
+    },
+    {
+     "type": "short_enum",
+     "name": "scale effects by",
+     "definition": "scale effects by"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "angle",
+     "name": "angular noise:degrees#the angle of incidence is randomly perturbed by at most this amount to simulate irregularity."
+    },
+    {
+     "type": "real",
+     "name": "velocity noise:world units per second#the velocity is randomly perturbed by at most this amount to simulate irregularity."
+    },
+    {
+     "type": "tag_reference",
+     "name": "DO NOT USE (OLD detonation effect)",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "explanation",
+     "name": "penetration",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "initial friction#the fraction of the projectile's velocity lost on penetration"
+    },
+    {
+     "type": "real",
+     "name": "maximum distance#the maximum distance the projectile can travel through on object of this material"
+    },
+    {
+     "type": "explanation",
+     "name": "reflection",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "parallel friction#the fraction of the projectile's velocity parallel to the surface lost on impact"
+    },
+    {
+     "type": "real",
+     "name": "perpendicular friction#the fraction of the projectile's velocity perpendicular to the surface lost on impact"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "projectile_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 604,
+   "fields": [
+    {
+     "type": "struct",
+     "name": "object",
+     "definition": "object_block_struct"
+    },
+    {
+     "type": "explanation",
+     "name": "$$$ PROJECTILE $$$",
+     "definition": ""
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "short_enum",
+     "name": "detonation timer starts",
+     "definition": "detonation timer starts"
+    },
+    {
+     "type": "short_enum",
+     "name": "impact noise",
+     "definition": "impact noise"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "real",
+     "name": "AI perception radius:world units"
+    },
+    {
+     "type": "real",
+     "name": "collision radius:world units"
+    },
+    {
+     "type": "explanation",
+     "name": "detonation",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "arming time:seconds#won't detonate before this time elapses"
+    },
+    {
+     "type": "real",
+     "name": "danger radius:world units"
+    },
+    {
+     "type": "real_bounds",
+     "name": "timer:seconds#detonation countdown (zero is untimed)"
+    },
+    {
+     "type": "real",
+     "name": "minimum velocity:world units per second#detonates when slowed below this velocity"
+    },
+    {
+     "type": "real",
+     "name": "maximum range:world units#detonates after travelling this distance"
+    },
+    {
+     "type": "short_enum",
+     "name": "detonation noise",
+     "definition": "impact noise"
+    },
+    {
+     "type": "short_integer",
+     "name": "super det. projectile count"
+    },
+    {
+     "type": "tag_reference",
+     "name": "detonation started",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "detonation effect (airborne)",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "detonation effect (ground)",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "detonation damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "attached detonation damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "super detonation",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "struct",
+     "name": "your momma",
+     "definition": "super_detonation_damage_struct_2"
+    },
+    {
+     "type": "tag_reference",
+     "name": "detonation sound",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "char_enum",
+     "name": "damage reporting type",
+     "definition": "damage reporting type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(byte)*3",
+     "definition": 3
+    },
+    {
+     "type": "tag_reference",
+     "name": "super attached detonation damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 40
+    },
+    {
+     "type": "real",
+     "name": "material effect radius#radius within we will generate material effects"
+    },
+    {
+     "type": "explanation",
+     "name": "flyby/impact",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "flyby sound",
+     "definition": {
+      "flags": 4,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "impact effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "impact damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "explanation",
+     "name": "boarding fields",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "boarding detonation time"
+    },
+    {
+     "type": "tag_reference",
+     "name": "boarding detonation damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "boarding attached detonation damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 28
+    },
+    {
+     "type": "explanation",
+     "name": "physics",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "air gravity scale#the proportion of normal gravity applied to the projectile when in air."
+    },
+    {
+     "type": "real_bounds",
+     "name": "air damage range:world units#the range over which damage is scaled when the projectile is in air."
+    },
+    {
+     "type": "real",
+     "name": "water gravity scale#the proportion of normal gravity applied to the projectile when in water."
+    },
+    {
+     "type": "real_bounds",
+     "name": "water damage range:world units#the range over which damage is scaled when the projectile is in water."
+    },
+    {
+     "type": "real",
+     "name": "initial velocity:world units per second#bullet's velocity when inflicting maximum damage"
+    },
+    {
+     "type": "real",
+     "name": "final velocity:world units per second#bullet's velocity when inflicting minimum damage"
+    },
+    {
+     "type": "struct",
+     "name": "blah",
+     "definition": "angular_velocity_lower_bound_struct_2"
+    },
+    {
+     "type": "angle",
+     "name": "guided angular velocity (upper):degrees per second"
+    },
+    {
+     "type": "real_bounds",
+     "name": "acceleration range:world units#what distance range the projectile goes from initial velocity to final velocity"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "real_fraction",
+     "name": "targeted leading fraction"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 48
+    },
+    {
+     "type": "block",
+     "name": "material responses",
+     "group_tag": "sort",
+     "definition": "projectile_material_response_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "super_detonation_damage_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "sd2s"
+  },
+  "super_detonation_damage_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "super detonation damage",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "jpt!"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "sd2s"
+  },
+  "angular_velocity_lower_bound_struct__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 0,
+   "fields": [
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "avlb"
+  },
+  "angular_velocity_lower_bound_struct_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "angle",
+     "name": "guided angular velocity (lower):degrees per second"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "avlb"
+  }
+ },
+ "enums_flags": {
+  "flags_3": {
+   "options": [
+    "oriented along velocity",
+    "AI must use ballistic aiming",
+    "detonation max time if attached",
+    "has super combining explosion",
+    "damage scales based on distance",
+    "travels instantaneously",
+    "steering adjusts orientation",
+    "don't noise up steering",
+    "can track behind itself",
+    "ROBOTRON STEERING!",
+    "faster when owned by player"
+   ]
+  },
+  "detonation timer starts": {
+   "options": [
+    "immediately",
+    "after first bounce",
+    "when at rest",
+    "after first bounce off any surface"
+   ]
+  },
+  "impact noise": {
+   "options": [
+    "silent",
+    "medium",
+    "loud",
+    "shout",
+    "quiet"
+   ]
+  },
+  "old obsolete A in": {
+   "options": [
+    "none",
+    "range remaining",
+    "time remaining",
+    "tracer",
+    "acceleration_range",
+    "projectile_attach"
+   ]
+  },
+  "flags_4": {
+   "options": [
+    "cannot be overpenetrated"
+   ]
+  },
+  "response": {
+   "options": [
+    "impact (detonate)",
+    "fizzle",
+    "overpenetrate",
+    "attach",
+    "bounce",
+    "bounce (dud)",
+    "fizzle (ricochet)"
+   ]
+  },
+  "flags_5": {
+   "options": [
+    "only against units",
+    "never against units"
+   ]
+  },
+  "scale effects by": {
+   "options": [
+    "damage",
+    "angle"
+   ]
+  },
+  "damage reporting type": {
+   "options": [
+    "teh guardians!!1!!1!",
+    "falling damage",
+    "generic collision damage",
+    "generic melee damage",
+    "generic explosion",
+    "magnum pistol",
+    "plasma pistol",
+    "needler",
+    "smg",
+    "plasma rifle",
+    "battle rifle",
+    "carbine",
+    "shotgun",
+    "sniper rifle",
+    "beam rifle",
+    "rocket launcher",
+    "flak cannon",
+    "brute shot",
+    "disintegrator",
+    "brute plasma rifle",
+    "energy sword",
+    "frag grenade",
+    "plasma grenade",
+    "flag melee damage",
+    "bomb melee damage",
+    "bomb explosion damage",
+    "ball melee damage",
+    "human turret",
+    "plasma turret",
+    "banshee",
+    "ghost",
+    "mongoose",
+    "scorpion",
+    "spectre driver",
+    "spectre gunner",
+    "warthog driver",
+    "warthog gunner",
+    "wraith",
+    "tank",
+    "sentinel beam",
+    "sentinel rpg",
+    "teleporter",
+    "warthog gunner gauss",
+    "warthog gunner rocket"
+   ]
+  }
+ },
+ "struct_versions": {
+  "super_detonation_damage_struct_2": {
+   "0": "super_detonation_damage_struct__v0",
+   "1": "super_detonation_damage_struct_2"
+  },
+  "angular_velocity_lower_bound_struct_2": {
+   "0": "angular_velocity_lower_bound_struct__v0",
+   "1": "angular_velocity_lower_bound_struct_2"
+  },
+  "projectile_block_struct": {
+   "0": "projectile_block_struct__v0",
+   "1": "projectile_block_struct"
+  }
+ }
+}

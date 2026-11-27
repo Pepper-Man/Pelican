@@ -1,0 +1,769 @@
+{
+ "name": "light",
+ "tag": "ligh",
+ "version": 4,
+ "flags": 8,
+ "block": "light_block",
+ "blocks": {
+  "real_block": {
+   "max_count": 64,
+   "struct": "real_block_struct",
+   "max_count_string": "64"
+  },
+  "byte_block": {
+   "max_count": 1024,
+   "struct": "byte_block_struct",
+   "max_count_string": "k_kilo"
+  },
+  "light_brightness_animation_block": {
+   "max_count": 1,
+   "struct": "light_brightness_animation_block_struct",
+   "max_count_string": "1",
+   "display_name": "brightness animation"
+  },
+  "light_color_animation_block": {
+   "max_count": 1,
+   "struct": "light_color_animation_block_struct",
+   "max_count_string": "1",
+   "display_name": "color animation"
+  },
+  "light_gel_animation_block": {
+   "max_count": 1,
+   "struct": "light_gel_animation_block_struct",
+   "max_count_string": "1",
+   "display_name": "gel animation"
+  },
+  "light_block": {
+   "max_count": 1,
+   "struct": "light_block_struct",
+   "max_count_string": "1",
+   "display_name": "light"
+  }
+ },
+ "structs": {
+  "light_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 272,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "explanation",
+     "name": "SHAPE",
+     "definition": "overall shape of the light"
+    },
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "real_bounds",
+     "name": "size modifer#how the light's size changes with external scale"
+    },
+    {
+     "type": "real",
+     "name": "shadow quality bias#larger positive numbers improve quality, larger negative numbers improve speed"
+    },
+    {
+     "type": "short_enum",
+     "name": "shadow tap bias#the less taps you use, the faster the light (but edges can look worse)",
+     "definition": "shadow tap bias"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "explanation",
+     "name": "SPHERE LIGHT",
+     "definition": "default shape parameters for spherical lights"
+    },
+    {
+     "type": "real",
+     "name": "radius:world units#the radius at which illumination falls off to zero"
+    },
+    {
+     "type": "real",
+     "name": "specular radius:world units#the radius at which specular highlights fall off to zero (if zero, same as maximum radius)"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 32
+    },
+    {
+     "type": "explanation",
+     "name": "FRUSTUM LIGHT",
+     "definition": "default shape parameters for frustum lights (orthogonal, projective or pyramid types)"
+    },
+    {
+     "type": "real",
+     "name": "near width:world units#width of the frustum light at its near plane"
+    },
+    {
+     "type": "real",
+     "name": "height stretch#how much the gel is stretched vertically (0.0 or 1.0 = aspect ratio same as gel)"
+    },
+    {
+     "type": "real",
+     "name": "field of view:degrees#horizontal angle that the frustum light covers (0.0 = no spread, a parallel beam)"
+    },
+    {
+     "type": "real",
+     "name": "falloff distance#distance from near plane to where the light falloff starts"
+    },
+    {
+     "type": "real",
+     "name": "cutoff distance#distance from near plane to where illumination falls off to zero"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "explanation",
+     "name": "COLOR",
+     "definition": ""
+    },
+    {
+     "type": "long_flags",
+     "name": "interpolation flags",
+     "definition": "interpolation flags"
+    },
+    {
+     "type": "real_bounds",
+     "name": "bloom bounds:[0..2]"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "specular lower bound"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "specular upper bound"
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "diffuse lower bound"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real_rgb_color",
+     "name": "diffuse upper bound"
+    },
+    {
+     "type": "real_bounds",
+     "name": "brightness bounds:[0..2]"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "explanation",
+     "name": "GEL",
+     "definition": "the gel map tints the light's illumination per-pixel"
+    },
+    {
+     "type": "tag_reference",
+     "name": "gel map#must be a cubemap for spherical light and a 2d texture for frustum light",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "short_enum",
+     "name": "specular mask",
+     "definition": "specular mask"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(real)",
+     "definition": 4
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 80
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "explanation",
+     "name": "FALLOFF",
+     "definition": ""
+    },
+    {
+     "type": "short_enum",
+     "name": "falloff function",
+     "definition": "falloff function"
+    },
+    {
+     "type": "short_enum",
+     "name": "diffuse contrast",
+     "definition": "diffuse contrast"
+    },
+    {
+     "type": "short_enum",
+     "name": "specular contrast",
+     "definition": "specular contrast"
+    },
+    {
+     "type": "short_enum",
+     "name": "falloff geometry",
+     "definition": "falloff geometry"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "LENS FLARE",
+     "definition": "optional lens flare and light volume associated with this light"
+    },
+    {
+     "type": "tag_reference",
+     "name": "lens flare",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "lens"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "bounding radius:world units#used to generate a bounding radius for lensflare-only lights"
+    },
+    {
+     "type": "tag_reference",
+     "name": "light volume",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "MGS2"
+      ]
+     }
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "RADIOSITY",
+     "definition": "how the light affects the lightmaps (ignored for dynamic lights)"
+    },
+    {
+     "type": "short_enum",
+     "name": "default lightmap setting",
+     "definition": "default lightmap setting"
+    },
+    {
+     "type": "pad",
+     "name": "1*sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "lightmap half life"
+    },
+    {
+     "type": "real",
+     "name": "lightmap light scale"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 20
+    },
+    {
+     "type": "explanation",
+     "name": "EFFECT PARAMETERS",
+     "definition": "if the light is created by an effect, it will animate itself as follows"
+    },
+    {
+     "type": "real",
+     "name": "duration:seconds#the light will last this long when created by an effect"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(word)",
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "falloff function#the scale of the light will diminish over time according to this function",
+     "definition": "falloff function_2"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "DISTANCE FADING PARAMETERS",
+     "definition": "To fade the light's illumination and shadow casting abilities"
+    },
+    {
+     "type": "short_enum",
+     "name": "illumination fade",
+     "definition": "illumination fade"
+    },
+    {
+     "type": "short_enum",
+     "name": "shadow fade",
+     "definition": "illumination fade"
+    },
+    {
+     "type": "short_enum",
+     "name": "specular fade",
+     "definition": "illumination fade"
+    },
+    {
+     "type": "pad",
+     "name": "sizeof(short)",
+     "definition": 2
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "ANIMATION PARAMETERS",
+     "definition": ""
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "block",
+     "name": "brightness animation",
+     "definition": "light_brightness_animation_block"
+    },
+    {
+     "type": "block",
+     "name": "color animation",
+     "definition": "light_color_animation_block"
+    },
+    {
+     "type": "block",
+     "name": "gel animation",
+     "definition": "light_gel_animation_block"
+    },
+    {
+     "type": "useless_pad",
+     "name": null,
+     "definition": 72
+    },
+    {
+     "type": "explanation",
+     "name": "SHADER",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "shader",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "shad"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "light_brightness_animation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "function",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function__v0": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function Type"
+    },
+    {
+     "type": "byte_flags",
+     "name": "Flags",
+     "definition": "Flags"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 1"
+    },
+    {
+     "type": "char_integer",
+     "name": "Function 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 0"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 1"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 2"
+    },
+    {
+     "type": "rgb_color",
+     "name": "Color 3"
+    },
+    {
+     "type": "block",
+     "name": "Values",
+     "definition": "real_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "real_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "mapping_function_2": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "HIDE_GROUP_ID",
+     "group_tag": "hide"
+    },
+    {
+     "type": "block",
+     "name": "data",
+     "definition": "byte_block"
+    },
+    {
+     "type": "custom",
+     "name": "END_HIDE_GROUP_ID",
+     "group_tag": "edih"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ],
+   "tag": "MAPP"
+  },
+  "byte_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "Value"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "light_color_animation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "function",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "function",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "light_gel_animation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "custom",
+     "name": "dx",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "dx",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "custom",
+     "name": "dy",
+     "group_tag": "fned"
+    },
+    {
+     "type": "struct",
+     "name": "dy",
+     "definition": "mapping_function_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "no illumination#don't cast any per-pixel dynamic light",
+    "no specular#don't cast any specular highlights",
+    "force cast environment shadows through portals",
+    "no shadow#don't cast any stencil shadows",
+    "force frustum visibility on small light#nobody here but us chickens...",
+    "only render in first person",
+    "only render in third person",
+    "don't fade when invisible?#don't fade out this light when under active-camouflage",
+    "multiplayer override#don't turn off in multiplayer",
+    "animated gel",
+    "only in dynamic envmap?#only draw this light in dynamic reflection maps",
+    "ignore parent object#don't illuminate or shadow the single object we are attached to",
+    "don't shadow parent#don't shadow the object we are attached to",
+    "ignore all parents#don't illuminate or shadow all the way up to our parent object",
+    "march milestone hack#don't click this unless you know what you're doing",
+    "force light inside world#every update will push light back inside the world",
+    "environment doesnt cast stencil shadows#environment in this light will not cast stencil shadows",
+    "objects don't cast stencil shadows#objects in this light will not cast stencil shadows",
+    "first person from camera",
+    "texture camera gel",
+    "light framerate killer",
+    "allowed in split screen",
+    "only on parent bipeds"
+   ]
+  },
+  "type": {
+   "options": [
+    "sphere",
+    "orthogonal",
+    "projective",
+    "pyramid"
+   ]
+  },
+  "shadow tap bias": {
+   "options": [
+    "3 tap",
+    "UNUSED",
+    "1 tap"
+   ]
+  },
+  "interpolation flags": {
+   "options": [
+    "blend in hsv#blends colors in hsv rather than rgb space",
+    "...more colors#blends colors through more hues (goes the long way around the color wheel)"
+   ]
+  },
+  "specular mask": {
+   "options": [
+    "default",
+    "none (no mask)",
+    "gel alpha",
+    "gel color"
+   ]
+  },
+  "falloff function": {
+   "options": [
+    "default",
+    "narrow",
+    "broad",
+    "very broad"
+   ]
+  },
+  "diffuse contrast": {
+   "options": [
+    "default (linear)",
+    "high",
+    "low",
+    "very low"
+   ]
+  },
+  "specular contrast": {
+   "options": [
+    "default (one)",
+    "high (linear)",
+    "low",
+    "very low"
+   ]
+  },
+  "falloff geometry": {
+   "options": [
+    "default",
+    "directional",
+    "spherical"
+   ]
+  },
+  "default lightmap setting": {
+   "options": [
+    "dynamic only",
+    "dynamic with lightmaps",
+    "lightmaps only"
+   ]
+  },
+  "falloff function_2": {
+   "options": [
+    "linear",
+    "late",
+    "very late",
+    "early",
+    "very early",
+    "cosine",
+    "zero",
+    "one"
+   ]
+  },
+  "illumination fade": {
+   "options": [
+    "fade very far",
+    "fade far",
+    "fade medium",
+    "fade close",
+    "fade very close"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "synchronized"
+   ]
+  },
+  "Flags": {
+   "options": [
+    "Range",
+    "Unused 0",
+    "Unused 1",
+    "Unused 2",
+    "Color Bit 0",
+    "Color Bit 1",
+    "Color Bit 2",
+    "Color Bit 3"
+   ]
+  }
+ },
+ "struct_versions": {
+  "mapping_function_2": {
+   "0": "mapping_function__v0",
+   "1": "mapping_function_2"
+  }
+ }
+}
