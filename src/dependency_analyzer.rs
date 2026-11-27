@@ -83,6 +83,14 @@ pub fn get_all_dependencies(root_tag_path: &PathBuf, engine: HaloEngine, defs_ro
         }
 
         println!("Scenario tag gamemode type: {:#?}", scen_type);
+
+        // TODO: Walk the tag tree here
+        //collect_depenencies_recursive(&root_tag_path, &dependencies, &visited_tags, scen_type, &engine, is_root);
+
+        // Manually walk implicity globals inclusion, if scenario
+        if is_scenario {
+
+        }
     }
 
     Ok(dependencies)
@@ -103,18 +111,18 @@ fn read_scenario_type(tag_file: &TagFile, path: &Path) -> Result<ScenarioType, D
 
 pub fn load_tag(tag_path: &PathBuf, engine: &HaloEngine, defs_root: &PathBuf) -> Result<TagFile, DependencyError> {
     match engine {
-        HaloEngine::Halo1 => {
-            let group = tag_path.extension().and_then(OsStr::to_str).unwrap_or_default();
-            let schema_path = defs_root.join("haloce_mcc").join(format!("{group}.json"));
+        HaloEngine::Halo1 | HaloEngine::Halo2 => {
+            // Get definition folder
+            let engine_def = if matches!(engine, HaloEngine::Halo1) {
+                "haloce_mcc"
+            } else {
+                "halo2_mcc"
+            };
 
-            let layout = TagLayout::from_json(&schema_path).map_err(|source| DependencyError::Schema { path: schema_path.clone(), source })?;
-            let bytes = std::fs::read(tag_path).map_err(|source| DependencyError::Io { path: tag_path.to_path_buf(), source })?;
-
-            blam_tags::classic::read_classic_tag_file(&bytes, layout).map_err(|source| DependencyError::ReadClassic { path: tag_path.to_path_buf(), source })
-        },
-        HaloEngine::Halo2 => {
+            // Tag type, e.g. "scenario" or "biped"
             let group = tag_path.extension().and_then(OsStr::to_str).unwrap_or_default();
-            let schema_path = defs_root.join("halo2_mcc").join(format!("{group}.json"));
+            // Schema path from tag type, e.g. "definitions\\haloce_mcc\\scenario.json"
+            let schema_path = defs_root.join(engine_def).join(format!("{group}.json"));
 
             let layout = TagLayout::from_json(&schema_path).map_err(|source| DependencyError::Schema { path: schema_path.clone(), source })?;
             let bytes = std::fs::read(tag_path).map_err(|source| DependencyError::Io { path: tag_path.to_path_buf(), source })?;

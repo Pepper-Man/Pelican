@@ -31,8 +31,8 @@ fn main() {
     */
 
     // TEMPORARY HARDCODING
-    let ek_root_path = PathBuf::from(r"C:\Program Files (x86)\Steam\steamapps\common\Chelan_1");
-    let root_tag_path = PathBuf::from(r"C:\Program Files (x86)\Steam\steamapps\common\Chelan_1\tags\levels\a10\a10.scenario");
+    let ek_root_path = PathBuf::from(r"G:\Steam\steamapps\common\H2EK");
+    let root_tag_path = PathBuf::from(r"G:\Steam\steamapps\common\H2EK\tags\scenarios\multi\ascension\ascension.scenario");
 
     // Definitions for CE/H2 MCC are stored here
     let definitions_path = PathBuf::from(r"definitions");
