@@ -131,7 +131,7 @@ const WAVE_TEMPL_BLOCKED_CHILDREN: &[&str] = &[
     "squad_template",
 ];
 
-pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engine: HaloEngine, defs_root: &PathBuf) -> Result<HashSet<PathBuf>, DependencyError> {
+pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engine: &HaloEngine, defs_root: &PathBuf) -> Result<HashSet<PathBuf>, DependencyError> {
     let mut dependencies: HashSet<PathBuf> = HashSet::new();
     let mut visited_tags: HashSet<PathBuf> = HashSet::new();
 

@@ -1,9 +1,10 @@
 use std::path::PathBuf;
 
 mod blam_tags_helpers;
+mod dependency_analyzer;
 mod file_writer;
 mod input_handler;
-mod dependency_analyzer;
+mod modified_time_checker;
 
 #[derive(Debug)]
 pub enum HaloEngine {
@@ -58,15 +59,24 @@ fn main() {
     println!("Root tag: {}", root_tag_path.display());
     println!("Determined engine: {:#?}", engine);
 
-    let all_dependencies = dependency_analyzer::get_all_dependencies(&root_tag_path, &tags_folder_path, engine, &definitions_path).unwrap();
+    let all_dependencies = dependency_analyzer::get_all_dependencies(&root_tag_path, &tags_folder_path, &engine, &definitions_path).unwrap();
+    let modified_dependencies = modified_time_checker::get_modified_dependencies(&all_dependencies, &engine);
 
-    let Ok(output_txt) = file_writer::write_all_deps_to_txt(root_tag_name, &all_dependencies, &tags_folder_path) else {
-        eprintln!("Unable to determine output txt name! Writing may have failed...");
+    let Ok(all_output_txt) = file_writer::write_deps_to_txt(root_tag_name, &all_dependencies, &tags_folder_path, false) else {
+        eprintln!("Unable to determine 'all' output txt name! Writing may have failed...");
         wait_for_enter();
         std::process::exit(3);
     };
 
-    println!("Success! Dependencies have been logged to \"{}\"", output_txt.display());
+    let Ok(modified_output_txt) = file_writer::write_deps_to_txt(root_tag_name, &modified_dependencies, &tags_folder_path, true) else {
+        eprintln!("Unable to determine 'modified' output txt name! Writing may have failed...");
+        wait_for_enter();
+        std::process::exit(4);
+    };
+
+    println!("Success!");
+    println!("ALL dependencies have been logged to \"{}\"", all_output_txt.display());
+    println!("MODIFIED-ONLY dependencies have been logged to \"{}\"", modified_output_txt.display());
     wait_for_enter();
 }
 

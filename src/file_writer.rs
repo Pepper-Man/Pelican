@@ -3,11 +3,13 @@ use std::fs::{self, File};
 use std::path::PathBuf;
 use std::io::Write;
 
-pub fn write_all_deps_to_txt(root_tag_name: &str, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf) -> std::io::Result<PathBuf> {
+pub fn write_deps_to_txt(root_tag_name: &str, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf, modified_only: bool) -> std::io::Result<PathBuf> {
     let out_dir = PathBuf::from("output");
     fs::create_dir_all(&out_dir)?;
 
-    let filename = out_dir.join(format!("{root_tag_name} - dependencies.txt"));
+    let deps_type = if modified_only { "modified" } else { "all" };
+
+    let filename = out_dir.join(format!("{root_tag_name} - {deps_type}_dependencies.txt"));
     let mut file = File::create(&filename)?;
 
     for dep in dependencies {
