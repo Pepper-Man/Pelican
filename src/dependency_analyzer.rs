@@ -1,5 +1,5 @@
-use blam_tags::{TagFieldData, TagFile, TagLayout, TagReadError, TagSchemaError, classic::ClassicError};
-use std::{collections::HashSet, ffi::OsStr, path::{Path, PathBuf}};
+use blam_tags::{TagField, TagFieldData, TagFieldType, TagFile, TagGroup, TagLayout, TagReadError, TagSchemaError, TagStruct, classic::ClassicError, format_group_tag};
+use std::{collections::HashSet, ffi::OsStr, path::{Path, PathBuf}, sync::Arc};
 use thiserror::Error;
 
 use crate::HaloEngine;
@@ -131,7 +131,7 @@ const WAVE_TEMPL_BLOCKED_CHILDREN: &[&str] = &[
     "squad_template",
 ];
 
-pub fn get_all_dependencies(root_tag_path: &PathBuf, engine: HaloEngine, defs_root: &PathBuf) -> Result<HashSet<PathBuf>, DependencyError> {
+pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engine: HaloEngine, defs_root: &PathBuf) -> Result<HashSet<PathBuf>, DependencyError> {
     let mut dependencies: HashSet<PathBuf> = HashSet::new();
     let mut visited_tags: HashSet<PathBuf> = HashSet::new();
 
@@ -167,7 +167,7 @@ pub fn get_all_dependencies(root_tag_path: &PathBuf, engine: HaloEngine, defs_ro
     }
 
     // TODO: Walk the tag tree here
-    collect_dependencies_recursive(&root_tag_path, &mut dependencies, &mut visited_tags, scen_type, &engine, &defs_root, true);
+    collect_dependencies_recursive(&root_tag_path, &tags_folder, &mut dependencies, &mut visited_tags, &scen_type, &engine, &defs_root, true);
 
     // TODO: Manually walk implicity globals inclusion, if scenario
     if is_scenario {
@@ -177,7 +177,7 @@ pub fn get_all_dependencies(root_tag_path: &PathBuf, engine: HaloEngine, defs_ro
     Ok(dependencies)
 }
 
-fn collect_dependencies_recursive(tag_path: &PathBuf, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<PathBuf>, scen_type: ScenarioType, engine: &HaloEngine, defs_root: &PathBuf, is_root: bool) {
+fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<PathBuf>, scen_type: &ScenarioType, engine: &HaloEngine, defs_root: &PathBuf, is_root: bool) {
     if !tag_path.exists() {
         return;
     }
@@ -210,15 +210,159 @@ fn collect_dependencies_recursive(tag_path: &PathBuf, dependencies: &mut HashSet
     }
 
     // If a tag fails to be read, record it then exit early
-    if load_tag(&tag_path, &engine, &defs_root).is_err() {
+    let Ok(tag_file) = load_tag(&tag_path, &engine, &defs_root) else {
         dependencies.insert(tag_path.to_path_buf());
         return;
-    }
+    };
 
     dependencies.insert(tag_path.to_path_buf());
 
     // TODO: Walk the fields of the tag to find child references
     // walk_fields();
+    walk_fields(tag_file.root().fields(), tags_folder, dependencies, visited_tags, tag_path, scen_type, engine, defs_root);
+}
+
+fn should_follow_reference(parent_tag_path: &PathBuf, child_group: &str) -> bool {
+    // generic.character is shared by everything, so we'll be in heaps of trouble if we try to follow it
+    if parent_tag_path.to_string_lossy().to_lowercase() == AI_GENERIC_PATH {
+        return false;
+    }
+
+    match parent_tag_path.extension().and_then(|extension| extension.to_str()) {
+        Some("model_animation_graph") => ANIM_GRAPH_ALLOWED_CHILDREN.contains(&child_group),
+        Some("character") => !CHARACTER_BLOCKED_CHILDREN.contains(&child_group),
+        Some("ai_globals") => false, // Need to exclude this tag, as it contains refs to every squad template, and thus every AI
+        Some("globals") => !GLOBALS_BLOCKED_CHILDREN.contains(&child_group),
+        Some("wave_template") => !WAVE_TEMPL_BLOCKED_CHILDREN.contains(&child_group),
+        Some(_) => true,
+        None => false,
+    }
+}
+
+fn tag_path_matches(candidate: &Path, tags_folder: &Path, expected_rel_path: &str) -> bool {
+    candidate
+        .strip_prefix(tags_folder)
+        .unwrap_or(candidate)
+        .to_string_lossy()
+        .replace('/', "\\")
+        .eq_ignore_ascii_case(expected_rel_path)
+}
+
+fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &PathBuf, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<PathBuf>, parent_tag_path: &PathBuf, scen_type: &ScenarioType, engine: &HaloEngine, defs_root: &PathBuf) {
+    let is_globals = tag_path_matches(parent_tag_path, tags_folder, GLOBALS_PATH);
+    let is_h4_chief_model = matches!(engine, HaloEngine::Halo4 | HaloEngine::Halo2AMP) 
+        && (tag_path_matches(parent_tag_path, tags_folder, H4_CHIEF_MODEL_PATH) 
+                || tag_path_matches(parent_tag_path, tags_folder, H4_CHIEF_HOLOGRAM_PATH));
+
+    for field in fields {
+        if let Some(TagFieldData::TagReference(r)) = field.value() {
+            if let Some((group, name)) = r.group_tag_and_name {
+                if name.is_empty() {
+                    continue;
+                }
+
+                // Convert u32 tag group to file extension
+                let Some(group_extension) = blam_tags::paths::group_tag_to_extension(group) else {
+                    eprintln!("Warnings: unknown group '{}' for reference '{}'", blam_tags::fields::format_group_tag(group), name);
+                    continue;
+                };
+
+                if should_follow_reference(parent_tag_path, group_extension) {
+                    let full_child_path = tags_folder.join(format!("{name}.{group_extension}"));
+                    collect_dependencies_recursive(&full_child_path, tags_folder, dependencies, visited_tags, scen_type, engine, defs_root, false);
+                }
+            }
+        } else if field.field_type() == TagFieldType::Block {
+            // Filter player rep in globals.globals depending on scenario type
+            let Some(b) = field.as_block() else {
+                eprintln!("Field has TagFieldType 'Block' but field.as_block() failed!");
+                continue;
+            };
+
+            println!("Block: {}", b.definition().name());
+
+            // Filter player rep in globals.globals depending on scenario type
+            if is_globals && b.definition().name().eq_ignore_ascii_case("player_representation_block") {
+                println!("PLAYER REPRESENTATION!!!!!!!!!!!");
+
+                if matches!(engine, HaloEngine::Halo3) {
+                    // 0 = SP Chief, 1 = SP Dervish, 2 = MP Chief, 3 = MP Elite, 4 = Co-op Elite, 5 = MP Monitor
+                    for (idx, element) in b.iter().enumerate() {
+                        let is_sp_element = matches!(idx, 0 | 1 | 4);
+                        let is_mp_element = matches!(idx, 2 | 3 | 5);
+
+                        if matches!(scen_type, ScenarioType::Multiplayer) && !is_mp_element {
+                            continue;
+                        }
+
+                        if !matches!(scen_type, ScenarioType::Multiplayer) && !is_sp_element {
+                            continue;
+                        }
+
+                        walk_fields(element.fields(), tags_folder, dependencies, visited_tags, parent_tag_path, scen_type, engine, defs_root);
+                    }
+                } else if matches!(engine, HaloEngine::HaloReach) {
+                    // 0 = Spartan (Both), 1 = Elite (MP only), 2 = Monitor (MP only)
+                    for (idx, element) in b.iter().enumerate() {
+                        // Skip elite+monitor if SP
+                        if matches!(scen_type, ScenarioType::Solo) && idx > 0 {
+                            continue; 
+                        }
+
+                        // Skip spartan if MP (TODO: check this)
+                        if !matches!(scen_type, ScenarioType::Solo) && idx == 0 {
+                            continue;
+                        }
+
+                        walk_fields(element.fields(), tags_folder, dependencies, visited_tags, parent_tag_path, scen_type, engine, defs_root);
+                    }
+                }
+            }
+
+            // Ignore SP or MP chief render model depending on scenario type
+            else if is_h4_chief_model && b.definition().name().eq_ignore_ascii_case("game_mode_render_model_override") {
+                for (idx, element) in b.iter().enumerate() {
+                    // 0 = campaign, 1 = multiplayer, 2 = firefight, 3 = main menu
+                    // Only campaign uses SP masterchief
+                    let Some(game_mode_field) = element.field("game mode") else {
+                        eprintln!("H4/2A render model override: failed to find 'game mode' field for element index {idx}!");
+                        continue;
+                    };
+
+                    let game_mode_val = match game_mode_field.value() {
+                        Some(TagFieldData::ShortEnum { value, .. }) => value,
+                        _ => {
+                            eprintln!("H4/2A render model override: failed to get value from 'game mode' field for element index {idx}!");
+                            continue;
+                        }
+                    };
+
+                    let campaign_entry = game_mode_val == 0;
+
+                    if matches!(scen_type, ScenarioType::Multiplayer) && campaign_entry {
+                        continue;
+                    }
+
+                    walk_fields(element.fields(), tags_folder, dependencies, visited_tags, parent_tag_path, scen_type, engine, defs_root);
+                }
+            }
+            else {
+                for element in b.iter() {
+                    walk_fields(element.fields(), tags_folder, dependencies, visited_tags, parent_tag_path, scen_type, engine, defs_root);
+                }
+            }
+
+        } else if field.field_type() == TagFieldType::Struct {
+            let Some(s) = field.as_struct() else {
+                eprintln!("Field has TagFieldType 'Struct' but field.as_struct() failed!");
+                continue;
+            };
+
+            println!("Struct: {}", s.definition().name());
+
+            walk_fields(s.fields(), tags_folder, dependencies, visited_tags, parent_tag_path, scen_type, engine, defs_root);
+        }
+    }
 }
 
 fn read_scenario_type(tag_file: &TagFile, path: &Path) -> Result<ScenarioType, DependencyError> {

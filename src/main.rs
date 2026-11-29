@@ -43,11 +43,13 @@ fn main() {
         std::process::exit(1);
     };
 
+    let tags_folder_path = ek_root_path.join("tags");
+
     println!("EK path: {}", ek_root_path.display());
     println!("Root tag: {}", root_tag_path.display());
     println!("Determined engine: {:#?}", engine);
 
-    let all_dependencies = dependency_analyzer::get_all_dependencies(&root_tag_path, engine, &definitions_path).unwrap();
+    let all_dependencies = dependency_analyzer::get_all_dependencies(&root_tag_path, &tags_folder_path, engine, &definitions_path).unwrap();
 
     for dep_path in all_dependencies {
         println!("{}", dep_path.display());
