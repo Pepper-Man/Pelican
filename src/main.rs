@@ -33,8 +33,8 @@ fn main() {
     */
 
     // TEMPORARY HARDCODING
-    let ek_root_path = PathBuf::from(r"C:\Program Files (x86)\Steam\steamapps\common\H3EK");
-    let root_tag_path = PathBuf::from(r"C:\Program Files (x86)\Steam\steamapps\common\H3EK\tags\objects\vehicles\pelican\pelican.vehicle");
+    let ek_root_path = PathBuf::from(r"C:\Program Files (x86)\Steam\steamapps\common\Chelan_1");
+    let root_tag_path = PathBuf::from(r"C:\Program Files (x86)\Steam\steamapps\common\Chelan_1\tags\vehicles\kangaroo\kangaroo.vehicle");
 
     // Definitions for CE/H2 MCC are stored here
     let definitions_path = PathBuf::from(r"definitions");

@@ -1,0 +1,537 @@
+{
+  "name": "rasterizer_globals",
+  "tag": "rasg",
+  "version": 1,
+  "flags": 2,
+  "block": "rasterizer_globals_block",
+  "blocks": {
+    "rasterizer_globals_block": {
+      "max_count": 1,
+      "max_count_string": "1",
+      "struct": "rasterizer_globals_struct_definition"
+    },
+    "default_textures_refs_block": {
+      "max_count": 16,
+      "max_count_string": "c_rasterizer_globals::k_default_texture_count",
+      "struct": "default_textures_refs_block"
+    },
+    "material_textures_refs_block": {
+      "max_count": 2,
+      "max_count_string": "c_rasterizer_globals::k_material_texture_count",
+      "struct": "material_textures_refs_block"
+    },
+    "explicit_shader_refs_block": {
+      "max_count": 171,
+      "max_count_string": "c_rasterizer_globals::k_explicit_shader_count",
+      "struct": "explicit_shader_refs_block"
+    },
+    "g_null_block": {
+      "max_count": 0,
+      "max_count_string": "0",
+      "struct": "g_null_block"
+    }
+  },
+  "structs": {
+    "rasterizer_globals_struct_definition": {
+      "guid": "eae00f1ed548309df7e7869d4a1ca9ca",
+      "size": 176,
+      "size_string": "sizeof(c_rasterizer_globals)",
+      "flags": 463,
+      "fields": [
+        {
+          "type": "block",
+          "name": "default bitmaps",
+          "definition": "default_textures_refs_block"
+        },
+        {
+          "type": "block",
+          "name": "material textures",
+          "definition": "material_textures_refs_block"
+        },
+        {
+          "type": "tag_reference",
+          "name": "default vertex shader",
+          "definition": {
+            "flags": 16,
+            "allowed": []
+          }
+        },
+        {
+          "type": "tag_reference",
+          "name": "default pixel shader",
+          "definition": {
+            "flags": 16,
+            "allowed": []
+          }
+        },
+        {
+          "type": "block",
+          "name": "explicit shaders",
+          "definition": "explicit_shader_refs_block"
+        },
+        {
+          "type": "block",
+          "name": "atmosphere lookup tables",
+          "definition": "g_null_block"
+        },
+        {
+          "type": "long_integer",
+          "name": "runtime m_max_vs_gprs!"
+        },
+        {
+          "type": "long_integer",
+          "name": "runtime m_max_ps_gprs!"
+        },
+        {
+          "type": "tag_reference",
+          "name": "default performance throttles",
+          "definition": {
+            "flags": 0,
+            "allowed": [
+              "perf"
+            ]
+          }
+        },
+        {
+          "type": "tag_reference",
+          "name": "Vision Mode Settings",
+          "definition": {
+            "flags": 0,
+            "allowed": [
+              "vmdx"
+            ]
+          }
+        },
+        {
+          "type": "tag_reference",
+          "name": "Cheap Particle Type Library",
+          "definition": {
+            "flags": 0,
+            "allowed": [
+              "cptl"
+            ]
+          }
+        },
+        {
+          "type": "tag_reference",
+          "name": "Emblem Library",
+          "definition": {
+            "flags": 0,
+            "allowed": [
+              "mlib"
+            ]
+          }
+        },
+        {
+          "type": "explanation",
+          "name": "Motion blur parameters:",
+          "definition": "max blur:............  max amount to blur, as a percentage of the screen\nblur scale:..........  scales blur for a given velocity\ncenter falloff:....... reduces motion blur around the screen center (larger values give smaller reduction regions...)\nexpected dt:.......... expected time per tick, in seconds (used to correct motion blur in fast/slow frames)\n"
+        },
+        {
+          "type": "real",
+          "name": "max blur{max blur x}:[0 - 0.2]#max amount to blur, as a percentage of the screen"
+        },
+        {
+          "type": "real",
+          "name": "blur scale{blur scale x}:[0 - 0.5]#scales blur for a given velocity"
+        },
+        {
+          "type": "real",
+          "name": "center falloff x:[0 - 20]#larger values make smaller areas of no blur"
+        },
+        {
+          "type": "real",
+          "name": "center falloff y:[0 - 20]#larger values make smaller areas of no blur"
+        },
+        {
+          "type": "real",
+          "name": "expected dt:0.3333 for 30 fps#this is not currently used, but may be in the future"
+        },
+        {
+          "type": "explanation",
+          "name": "screen space light parameters:",
+          "definition": ""
+        },
+        {
+          "type": "real",
+          "name": "cheap albedo blend#for all screen space light without shader reference"
+        },
+        {
+          "type": "terminator",
+          "name": null
+        }
+      ],
+      "source_file": "c:\\mcc\\qfe1\\reach\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_global_definitions.cpp"
+    },
+    "default_textures_refs_block": {
+      "guid": "d890077bc8479dd38910728528f1808a",
+      "size": 20,
+      "size_string": "sizeof(s_global_bitmaps)",
+      "flags": 413,
+      "fields": [
+        {
+          "type": "long_flags",
+          "name": "options",
+          "definition": "global_bitmap_flags"
+        },
+        {
+          "type": "tag_reference",
+          "name": "default bitmaps",
+          "definition": {
+            "flags": 2,
+            "allowed": [
+              "bitm"
+            ]
+          }
+        },
+        {
+          "type": "terminator",
+          "name": null
+        }
+      ],
+      "source_file": "c:\\mcc\\qfe1\\reach\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_global_definitions.cpp",
+      "element_label_callback": "reach_tag_test.exe 0x1407FF650",
+      "element_label": {
+        "source": "reach_tag_test.exe 0x1407FF650",
+        "label": [
+          "{#|map:names}"
+        ],
+        "maps": {
+          "names": {
+            "names": [
+              "default 2D texture (white)",
+              "default normal map (no bump)",
+              "default cube map (error pattern)",
+              "color bars",
+              "black 2D texture",
+              "transparent black 2D texture",
+              "gray 2D texture",
+              "auto exposure weight",
+              "unused08",
+              "stencil dither pattern",
+              "smooth noise warp",
+              "ripple pattern",
+              "unused12",
+              "lightning random",
+              "unused14",
+              "monochrome noise for screen effect"
+            ]
+          }
+        }
+      }
+    },
+    "material_textures_refs_block": {
+      "guid": "44b84d0fcd489ffd47aadcb9d4cc472d",
+      "size": 16,
+      "size_string": "sizeof(s_tag_reference)",
+      "flags": 426,
+      "fields": [
+        {
+          "type": "tag_reference",
+          "name": "material textures",
+          "definition": {
+            "flags": 0,
+            "allowed": [
+              "bitm"
+            ]
+          }
+        },
+        {
+          "type": "terminator",
+          "name": null
+        }
+      ],
+      "source_file": "c:\\mcc\\qfe1\\reach\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_global_definitions.cpp",
+      "element_label_callback": "reach_tag_test.exe 0x1407FF690",
+      "element_label": {
+        "source": "reach_tag_test.exe 0x1407FF690",
+        "label": [
+          "{#|map:names}"
+        ],
+        "maps": {
+          "names": {
+            "names": [
+              "VMF diffuse table",
+              "direction lookup table"
+            ]
+          }
+        }
+      }
+    },
+    "explicit_shader_refs_block": {
+      "guid": "6b04d3d3ab4c92f17b11bc956f84cd3c",
+      "size": 52,
+      "size_string": "sizeof(c_rasterizer_globals::s_explicit_shader)",
+      "flags": 438,
+      "fields": [
+        {
+          "type": "string_id",
+          "name": "name"
+        },
+        {
+          "type": "tag_reference",
+          "name": "explicit vertex shader",
+          "definition": {
+            "flags": 0,
+            "allowed": [
+              "vtsh"
+            ]
+          }
+        },
+        {
+          "type": "tag_reference",
+          "name": "explicit pixel shader^",
+          "definition": {
+            "flags": 0,
+            "allowed": [
+              "pixl"
+            ]
+          }
+        },
+        {
+          "type": "tag_reference",
+          "name": "explicit compute shader",
+          "definition": {
+            "flags": 0,
+            "allowed": [
+              "cmps"
+            ]
+          }
+        },
+        {
+          "type": "terminator",
+          "name": null
+        }
+      ],
+      "source_file": "c:\\mcc\\qfe1\\reach\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_global_definitions.cpp",
+      "element_label_callback": "reach_tag_test.exe 0x1407FF6D0",
+      "element_label": {
+        "source": "reach_tag_test.exe 0x1407FF6D0",
+        "label": [
+          {
+            "when": "({#count} == 171 || !({explicit vertex shader|path} != \"\" || {explicit pixel shader|path} != \"\" || {explicit compute shader|path} != \"\")) && starts_with({#|map:explicit}, \"(UNUSED)\") && ({explicit vertex shader|path} != \"\" || {explicit pixel shader|path} != \"\" || {explicit compute shader|path} != \"\")",
+            "format": "(REMOVE!){#|map:explicit}"
+          },
+          {
+            "when": "({#count} == 171 || !({explicit vertex shader|path} != \"\" || {explicit pixel shader|path} != \"\" || {explicit compute shader|path} != \"\")) && starts_with({#|map:explicit}, \"(UNUSED)\")",
+            "format": "IGNORE (UNUSED)"
+          },
+          {
+            "when": "({#count} == 171 || !({explicit vertex shader|path} != \"\" || {explicit pixel shader|path} != \"\" || {explicit compute shader|path} != \"\")) && !({explicit vertex shader|path} != \"\" || {explicit pixel shader|path} != \"\" || {explicit compute shader|path} != \"\")",
+            "format": "(IGNORE) {#|map:explicit}"
+          },
+          {
+            "when": "{#count} == 171 || !({explicit vertex shader|path} != \"\" || {explicit pixel shader|path} != \"\" || {explicit compute shader|path} != \"\")",
+            "format": "{#|map:explicit}"
+          },
+          {
+            "when": "1",
+            "format": "{#}. {#block}"
+          }
+        ],
+        "maps": {
+          "explicit": {
+            "names": [
+              "debug",
+              "debug2d",
+              "copy w/scale",
+              "bloom: spike blur (vertical)",
+              "bloom: spike blur (horizontal)",
+              "bloom: downsample 4x4 (with bloom curve)",
+              "(UNUSED)bloom: downsample 4x4",
+              "bloom: copy RGBE -> RGB",
+              "(UNUSED)08",
+              "(UNUSED)bloom: add downsampled",
+              "bloom: add",
+              "bloom: kernel blur (11 horizontal)",
+              "bloom: kernel blur (11 vertical)",
+              "cubemap: blur (phi)",
+              "cubemap: blur (theta)",
+              "cubemap: clamp",
+              "cubemap: divide",
+              "write depth",
+              "final composite",
+              "(UNUSED)19",
+              "transparent",
+              "(UNUSED)(legacy) shield meter",
+              "(UNUSED)(legacy) general meter",
+              "overhead map geometry",
+              "(UNUSED)(legacy) hud bitmap",
+              "(UNUSED)25",
+              "particle update",
+              "particle spawn",
+              "screenshot combine",
+              "downsample 2x2",
+              "rotate 2d",
+              "bspline resample",
+              "bloom; downsample 4x4 (with bloom curve + DOF)",
+              "final composite (with DOF)",
+              "convolve 5-tap kernel",
+              "exposure downsample",
+              "(UNUSED)yuv to rgb",
+              "displacement",
+              "screenshot display",
+              "downsample 4x4 block",
+              "crop",
+              "screenshot combine (with DOF)",
+              "gamma correction",
+              "contrail spawn",
+              "contrail update",
+              "stencil 8x8 dither pattern",
+              "lens flare render",
+              "decorator render wind billboard",
+              "(UNUSED)bloom: NEW downsample 4x4 block (with bloom curve)",
+              "bloom: NEW downsample 4x4 gaussian",
+              "apply color matrix",
+              "copy",
+              "shadow geometry",
+              "shadow apply",
+              "gradient",
+              "alpha test",
+              "patchy fog",
+              "light volume",
+              "water ripple",
+              "double gradient",
+              "sniper scope",
+              "shield impact",
+              "(UNUSED)player emblem-world",
+              "(UNUSED)player emblem-screen",
+              "(UNUSED)implicit hill",
+              "(UNUSED)chud overlay blend",
+              "bloom add alpha1",
+              "(UNUSED)67",
+              "(UNUSED)restore LDR, HDR, and depth to EDRAM",
+              "beam",
+              "decorators static billboard",
+              "decorators mesh",
+              "decorators far object",
+              "decorators underwater",
+              "final composite zoom",
+              "(UNUSED)final composite debug",
+              "shadow_apply_point",
+              "shadow_apply_bilinear",
+              "shadow_apply_fancy",
+              "shadow_apply_faster",
+              "(UNUSED)shadow_apply_misc",
+              "displacement with motion blur",
+              "decorators volume",
+              "(UNUSED)screenshot memexport",
+              "(UNUSED)bloom: NEW downsample 4x4 gauss with curve LDR",
+              "(UNUSED)downsample 4x4 gauss w/o LDR",
+              "(UNUSED)downsample 4x4 gauss new",
+              "(UNUSED)bloom curve",
+              "(UNUSED)custom gamma correct",
+              "(UNUSED)pixel copy",
+              "(UNUSED)antialias blur combine",
+              "(UNUSED)91",
+              "hud camera",
+              "(UNUSED)hud camera nightvision",
+              "(UNUSED)hud camera mask",
+              "particle_overdraw_apply",
+              "lit_particle_overdraw_apply",
+              "(UNUSED)ssao",
+              "ssao_downsample_depth",
+              "light_apply",
+              "light_apply_frustum",
+              "light_apply_specular",
+              "light_apply_frustum_specular",
+              "light_apply_gel",
+              "light_apply_frustum_gel",
+              "light_apply_specular_gel",
+              "light_apply_frustum_specular_gel",
+              "light_expensive_apply",
+              "light_expensive_apply_frustum",
+              "light_expensive_apply_specular",
+              "light_expensive_apply_frustum_specular",
+              "light_expensive_apply_gel",
+              "light_expensive_apply_frustum_gel",
+              "light_expensive_apply_specular_gel",
+              "light_expensive_apply_frustum_specular_gel",
+              "shadow_geometry_projective",
+              "render imposter",
+              "render_instance_imposter",
+              "paint_constant_color",
+              "shield impact procedural uv",
+              "render_rain_particles",
+              "(UNUSED)weather wet",
+              "weather/update_rain_particles",
+              "weather/initialize_rain_particles",
+              "weather/initialize_splash_particles",
+              "weather/update_splash_particles",
+              "weather/render_splash_particles",
+              "rain sheets",
+              "screen space atmosphere fog",
+              "debug portals",
+              "shader light debug",
+              "shader light debug frustum",
+              "cui copy",
+              "cui change channel",
+              "cui linear gradient",
+              "cui directional blur",
+              "cui overlay mask",
+              "initialize cheap particles",
+              "update cheap particles",
+              "render cheap particles",
+              "spawn cheap particles",
+              "cui emblem",
+              "planar fog",
+              "(UNUSED)stencil_restore",
+              "shadow_single_pass_apply",
+              "cubemap_combine_maximum",
+              "lightning_generate",
+              "lightning_render",
+              "(UNUSED)bilateral_horizontal",
+              "(UNUSED)bilateral_vertical",
+              "(UNUSED)cheap_particles_debug",
+              "(UNUSED)rain_light_volume",
+              "paint_constant_color_at_depth",
+              "weather/render_splash_ripples",
+              "postprocess/hdao",
+              "cui debug",
+              "rigid world geometry",
+              "effects debug wireframe",
+              "effects debug heatmap",
+              "downsample_2x2_block_bloom",
+              "(UNUSED)kernel_5_sqrt",
+              "cui gamma correct copy",
+              "cui gamma correct overlay mask",
+              "copy surface sqrt",
+              "decorator wind volume",
+              "stipple pattern",
+              "fxaa",
+              "downsample depth",
+              "build particle overdraw tile list",
+              "durango downsample depth",
+              "shadow apply hq"
+            ]
+          }
+        }
+      }
+    },
+    "g_null_block": {
+      "guid": "a6487e75bc4cac9c1ca146bcf3e2f763",
+      "size": 0,
+      "size_string": "0",
+      "flags": 29,
+      "fields": [
+        {
+          "type": "custom",
+          "name": null
+        },
+        {
+          "type": "terminator",
+          "name": null
+        }
+      ],
+      "source_file": "c:\\mcc\\qfe1\\reach\\shared\\engine\\source\\omaha\\tag_files\\tag_group_definitions.cpp"
+    }
+  },
+  "enums_flags": {
+    "global_bitmap_flags": {
+      "options": [
+        "don't load bitmap by default"
+      ],
+      "source_file": "c:\\mcc\\qfe1\\reach\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_global_definitions.cpp"
+    }
+  }
+}
