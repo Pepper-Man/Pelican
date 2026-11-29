@@ -74,9 +74,16 @@ fn main() {
         std::process::exit(4);
     };
 
+    let Ok(modified_output_zip) = file_writer::write_deps_to_zip(root_tag_name, &modified_dependencies, &tags_folder_path) else {
+        eprintln!("Unable to determine output zip name! Writing may have failed...");
+        wait_for_enter();
+        std::process::exit(5);
+    };
+
     println!("Success!");
     println!("ALL dependencies have been logged to \"{}\"", all_output_txt.display());
     println!("MODIFIED-ONLY dependencies have been logged to \"{}\"", modified_output_txt.display());
+    println!("MODIFIED-ONLY dependencies have been zipped up in \"{}\"", modified_output_zip.display());
     wait_for_enter();
 }
 
