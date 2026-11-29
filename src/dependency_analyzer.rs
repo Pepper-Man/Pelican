@@ -188,9 +188,13 @@ fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, dep
     }
 
     // Skip if tag is in ignored folder
-    let path_str = tag_path.to_string_lossy();
+    let rel_path_str = tag_path
+        .strip_prefix(tags_folder)
+        .unwrap_or(tag_path)
+        .to_string_lossy()
+        .replace('/', "\\");
     if IGNORED_DIRECTORY_PREFIXES.iter().any(|prefix| {
-        path_str.get(..prefix.len()).is_some_and(|head| head.eq_ignore_ascii_case(prefix))
+        rel_path_str.get(..prefix.len()).is_some_and(|head| head.eq_ignore_ascii_case(prefix))
     }) {
         return;
     }
