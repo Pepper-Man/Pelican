@@ -6,6 +6,7 @@ mod file_writer;
 mod group_map;
 mod input_handler;
 mod modified_time_checker;
+mod pipeline;
 mod ui;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -55,7 +56,7 @@ impl HaloEngine {
 
 fn main() -> eframe::Result {
     let mut options = eframe::NativeOptions::default();
-    options.viewport = options.viewport.with_inner_size([460.0, 220.0]);
+    options.viewport = options.viewport.with_inner_size([460.0, 320.0]);
 
     eframe::run_native("Pelican", options, Box::new(|_cc| Ok(Box::new(ui::CollectorApp::default()))))
 
