@@ -511,6 +511,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "pelican"
+version = "0.1.0"
+dependencies = [
+ "blam-tags",
+ "chrono",
+ "serde_json",
+ "thiserror",
+ "zip",
+]
+
+[[package]]
 name = "pin-project-lite"
 version = "0.2.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -690,17 +701,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
-]
-
-[[package]]
-name = "tags-zipper"
-version = "0.1.0"
-dependencies = [
- "blam-tags",
- "chrono",
- "serde_json",
- "thiserror",
- "zip",
 ]
 
 [[package]]
