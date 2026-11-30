@@ -6,11 +6,13 @@ mod file_writer;
 mod group_map;
 mod input_handler;
 mod modified_time_checker;
+mod ui;
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum HaloEngine {
     Halo1,
     Halo2,
+    #[default]
     Halo3,
     Halo3ODST,
     HaloReach,
@@ -19,6 +21,24 @@ pub enum HaloEngine {
 }
 
 impl HaloEngine {
+    pub const ALL: [HaloEngine; 7] = [
+        HaloEngine::Halo1, HaloEngine::Halo2, HaloEngine::Halo3, HaloEngine::Halo3ODST,
+        HaloEngine::HaloReach, HaloEngine::Halo4, HaloEngine::Halo2AMP,
+    ];
+
+    // Nice display names for UI
+    pub fn label(&self) -> &'static str {
+        match self {
+            HaloEngine::Halo1 => "Halo CE",
+            HaloEngine::Halo2 => "Halo 2",
+            HaloEngine::Halo3 => "Halo 3",
+            HaloEngine::Halo3ODST => "Halo 3: ODST",
+            HaloEngine::HaloReach => "Halo: Reach",
+            HaloEngine::Halo4 => "Halo 4",
+            HaloEngine::Halo2AMP => "Halo 2: Anniversary MP",
+        }
+    }
+
     // Folder name under "definitions/" for this engine
     pub fn game_dir(&self) -> &'static str {
         match self {
@@ -33,21 +53,14 @@ impl HaloEngine {
     }
 }
 
-fn main() {
-    /* 
-    let ek_root_path = PathBuf::from(input_handler::get_path_from_user("Please enter path to editing kit root folder:"));
+fn main() -> eframe::Result {
+    let mut options = eframe::NativeOptions::default();
+    options.viewport = options.viewport.with_inner_size([460.0, 220.0]);
 
-    let root_tag_path = loop {
-        let candidate = input_handler::get_path_from_user("Please enter path to the tag you want to collect references for:");
-        let candidate_path = PathBuf::from(candidate);
+    eframe::run_native("Pelican", options, Box::new(|_cc| Ok(Box::new(ui::CollectorApp::default()))))
 
-        match input_handler::validate_tag_path(&candidate_path) {
-            Ok(_) => break candidate_path,
-            Err(_) => {} // validate_tag_path already printed error
-        }
-    };
-    */
-
+    
+    /*
     // TEMPORARY HARDCODING
     let ek_root_path = PathBuf::from(r"G:\Steam\steamapps\common\H2EK");
     let root_tag_path = PathBuf::from(r"G:\Steam\steamapps\common\H2EK\tags\objects\vehicles\uberchassis\uberchassis.crate");
@@ -101,6 +114,7 @@ fn main() {
     println!("MODIFIED-ONLY dependencies have been logged to \"{}\"", modified_output_txt.display());
     println!("MODIFIED-ONLY dependencies have been zipped up in \"{}\"", modified_output_zip.display());
     wait_for_enter();
+    */
 }
 
 pub fn get_tag_engine(ek_root_path: &PathBuf) -> Option<HaloEngine> {
