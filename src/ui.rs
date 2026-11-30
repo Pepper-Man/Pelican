@@ -7,7 +7,7 @@ use crate::{HaloEngine, pipeline};
 pub struct CollectorApp {
     selected_engine: HaloEngine,
     ek_folder: String,
-    root_tag_file: String,
+    root_tag_files: String,
     status_message: String,
     rx: Option<Receiver<Result<pipeline::CollectResult, String>>>,
 }
@@ -16,7 +16,7 @@ impl CollectorApp {
     fn start_collect(&mut self, ctx: egui::Context) {
         let req = pipeline::CollectRequest {
             ek_root: PathBuf::from(self.ek_folder.trim()),
-            root_tag: PathBuf::from(self.root_tag_file.trim()),
+            root_tag: PathBuf::from(self.root_tag_files.trim()),
             engine: self.selected_engine,
             defs_root: PathBuf::from("definitions"),
         };
@@ -72,6 +72,7 @@ impl eframe::App for CollectorApp {
                 .num_columns(2)
                 .spacing([12.0, 14.0])
                 .show(ui, |ui| {
+                    // Engine dropdown selection
                     ui.label("Engine:");
                     egui::ComboBox::from_id_salt("engine")
                         .selected_text(self.selected_engine.label())
@@ -82,12 +83,50 @@ impl eframe::App for CollectorApp {
                         });
                     ui.end_row();
 
+                    // EK Folder
                     ui.label("EK folder:");
-                    path_field(ui, &mut self.ek_folder);
+                    
+                    ui.horizontal_top(|ui| {
+                        let ek_folder_text = egui::TextEdit::singleline(&mut self.ek_folder)
+                            .desired_width(100.0)
+                            .hint_text("Root editing kit folder...");
+
+                        ui.add(ek_folder_text);
+
+                        if ui.button("Browse...").clicked() {
+                            let mut dialog = rfd::FileDialog::new();
+                            if !self.ek_folder.is_empty() {
+                                dialog = dialog.set_directory(PathBuf::from(&self.ek_folder));
+                            }
+                            if let Some(folder) = dialog.pick_folder() {
+                                self.ek_folder = folder.display().to_string();
+                            }
+                        }
+                    });
+
                     ui.end_row();
 
-                    ui.label("Root tag:");
-                    path_field(ui, &mut self.root_tag_file);
+                    // Root tags
+                    ui.label("Root tags:");
+
+                    ui.horizontal_top(|ui| {
+                        let text_edit = egui::TextEdit::multiline(&mut self.root_tag_files)
+                            .desired_width(100.0)
+                            .hint_text("One tag path per line...");
+
+                        ui.add(text_edit);
+
+                        if ui.button("Add...").clicked() {
+                            let mut dialog = rfd::FileDialog::new();
+                            if !self.ek_folder.is_empty() && self.root_tag_files.is_empty() {
+                                dialog = dialog.set_directory(PathBuf::from(&self.ek_folder).join("tags"));
+                            }
+                            if let Some(files) = dialog.pick_files() {
+                                append_picked_files(&mut self.root_tag_files, files);
+                            }
+                        }
+                    });
+
                     ui.end_row();
                 });
 
@@ -116,20 +155,6 @@ impl eframe::App for CollectorApp {
     }
 }
 
-fn path_field(ui: &mut egui::Ui, text: &mut String) {
-    let output = egui::TextEdit::singleline(text)
-        .desired_width(ui.available_width())
-        .show(ui);
-
-    // Lil hack to show end of path rather than start
-    if !output.response.has_focus() {
-        let mut state = output.state;
-        let end = egui::text::CCursor::new(text.chars().count());
-        state.cursor.set_char_range(Some(egui::text::CCursorRange::one(end)));
-        state.store(ui.ctx(), output.response.id);
-    }
-}
-
 pub fn load_embedded_png_icon(bytes: &[u8]) -> Result<egui::IconData, String> {
     let img = image::load_from_memory_with_format(bytes, image::ImageFormat::Png)
         .map_err(|e| format!("Failed to decode embedded PNG icon: {e}"))?
@@ -141,4 +166,21 @@ pub fn load_embedded_png_icon(bytes: &[u8]) -> Result<egui::IconData, String> {
         width,
         height,
     })
+}
+
+fn append_picked_files(existing: &mut String, files: Vec<PathBuf>) {
+    for file in files {
+        let path_str = file.display().to_string();
+
+        if path_str.is_empty() {
+            continue;
+        }
+
+        if !existing.is_empty() && !existing.ends_with('\n') {
+            existing.push('\n');
+        }
+
+        existing.push_str(&path_str);
+        existing.push('\n');
+    }
 }
