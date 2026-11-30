@@ -3,6 +3,7 @@ use std::path::PathBuf;
 mod blam_tags_helpers;
 mod dependency_analyzer;
 mod file_writer;
+mod group_map;
 mod input_handler;
 mod modified_time_checker;
 
@@ -15,6 +16,21 @@ pub enum HaloEngine {
     HaloReach,
     Halo4,
     Halo2AMP
+}
+
+impl HaloEngine {
+    // Folder name under "definitions/" for this engine
+    pub fn game_dir(&self) -> &'static str {
+        match self {
+            HaloEngine::Halo1 => "haloce_mcc",
+            HaloEngine::Halo2 => "halo2_mcc",
+            HaloEngine::Halo3 => "halo3_mcc",
+            HaloEngine::Halo3ODST => "halo3odst_mcc",
+            HaloEngine::HaloReach => "haloreach_mcc",
+            HaloEngine::Halo4 => "halo4_mcc",
+            HaloEngine::Halo2AMP => "halo2amp_mcc",
+        }
+    }
 }
 
 fn main() {
@@ -34,7 +50,7 @@ fn main() {
 
     // TEMPORARY HARDCODING
     let ek_root_path = PathBuf::from(r"C:\Program Files (x86)\Steam\steamapps\common\Chelan_1");
-    let root_tag_path = PathBuf::from(r"C:\Program Files (x86)\Steam\steamapps\common\Chelan_1\tags\vehicles\kangaroo\kangaroo.vehicle");
+    let root_tag_path = PathBuf::from(r"C:\Program Files (x86)\Steam\steamapps\common\Chelan_1\tags\vehicles\ghoul\ghoul.vehicle");
 
     // Definitions for CE/H2 MCC are stored here
     let definitions_path = PathBuf::from(r"definitions");
