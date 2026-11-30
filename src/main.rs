@@ -56,7 +56,7 @@ impl HaloEngine {
 
 fn main() -> eframe::Result {
     let mut options = eframe::NativeOptions::default();
-    options.viewport = options.viewport.with_inner_size([460.0, 320.0]);
+    options.viewport = options.viewport.with_inner_size([620.0, 380.0]).with_min_inner_size([420.0, 300.0]);
 
     eframe::run_native("Pelican", options, Box::new(|_cc| Ok(Box::new(ui::CollectorApp::default()))))
 
