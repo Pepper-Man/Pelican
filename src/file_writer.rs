@@ -15,7 +15,10 @@ pub fn write_deps_to_txt(root_tag_name: &str, dependencies: &HashSet<PathBuf>, t
     let filename = out_dir.join(format!("{root_tag_name} - {deps_type}_dependencies.txt"));
     let mut file = File::create(&filename)?;
 
-    for dep in dependencies {
+    let mut sorted: Vec<&PathBuf> = dependencies.iter().collect();
+    sorted.sort();
+
+    for dep in sorted {
         let rel_path = dep.strip_prefix(tags_folder_path).unwrap_or(dep);
         writeln!(&mut file, "{}", rel_path.display())?;
     }
