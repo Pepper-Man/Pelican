@@ -9,14 +9,14 @@ pub struct CollectorApp {
     ek_folder: String,
     root_tag_files: String,
     status_message: String,
-    rx: Option<Receiver<Result<pipeline::CollectResult, String>>>,
+    rx: Option<Receiver<Result<Vec<pipeline::CollectResult>, String>>>,
 }
 
 impl CollectorApp {
     fn start_collect(&mut self, ctx: egui::Context) {
         let req = pipeline::CollectRequest {
             ek_root: PathBuf::from(self.ek_folder.trim()),
-            root_tag: PathBuf::from(self.root_tag_files.trim()),
+            root_tags: self.root_tag_files.trim().to_string(),
             engine: self.selected_engine,
             defs_root: PathBuf::from("definitions"),
         };
@@ -37,11 +37,21 @@ impl CollectorApp {
         let outcome = rx.try_recv();
 
         match outcome {
-            Ok(Ok(res)) => {
-                self.status_message = format!(
-                    "Done! {} dependencies ({} modified).\n\nAll dependencies log: \"{}\"\n\nModified dependencies log: \"{}\"\n\nZip: \"{}\"",
-                    res.all_count, res.modified_count, res.all_txt.display(), res.modified_txt.display(), res.zip.display(),
-                );
+            Ok(Ok(results)) => {
+                let mut msg = format!("Done! Processed {} root tag(s).\n", results.len());
+
+                for res in &results {
+                    msg.push_str(&format!(
+                        "\n{} dependencies ({} modified)\nAll dependencies log: \"{}\"\nModified dependencies log: \"{}\"\nZip: \"{}\"\n",
+                        res.all_count,
+                        res.modified_count,
+                        res.all_txt.display(),
+                        res.modified_txt.display(),
+                        res.zip.display(),
+                    ));
+                }
+
+                self.status_message = msg;
                 self.rx = None;
             }
             Ok(Err(e)) => {
