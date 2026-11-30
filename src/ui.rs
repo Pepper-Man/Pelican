@@ -129,3 +129,16 @@ fn path_field(ui: &mut egui::Ui, text: &mut String) {
         state.store(ui.ctx(), output.response.id);
     }
 }
+
+pub fn load_embedded_png_icon(bytes: &[u8]) -> Result<egui::IconData, String> {
+    let img = image::load_from_memory_with_format(bytes, image::ImageFormat::Png)
+        .map_err(|e| format!("Failed to decode embedded PNG icon: {e}"))?
+        .into_rgba8();
+
+    let (width, height) = img.dimensions();
+    Ok(egui::IconData {
+        rgba: img.into_raw(),
+        width,
+        height,
+    })
+}
