@@ -1,12 +1,9 @@
+use eframe::egui;
 use std::path::PathBuf;
 
-use eframe::egui;
-
-mod blam_tags_helpers;
 mod dependency_analyzer;
 mod file_writer;
 mod group_map;
-mod input_handler;
 mod modified_time_checker;
 mod pipeline;
 mod ui;

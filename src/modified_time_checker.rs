@@ -15,7 +15,6 @@ fn stock_ek_year(engine: &HaloEngine) -> i32 {
         HaloEngine::HaloReach => 2010,
         HaloEngine::Halo4 => 2012,
         HaloEngine::Halo2AMP => 2014,
-        _ => 0,
     }
 }
 

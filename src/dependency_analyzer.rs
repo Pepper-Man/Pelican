@@ -1,5 +1,5 @@
-use blam_tags::{TagField, TagFieldData, TagFieldType, TagFile, TagGroup, TagLayout, TagReadError, TagSchemaError, TagStruct, classic::ClassicError, format_group_tag};
-use std::{collections::HashSet, ffi::OsStr, path::{Path, PathBuf}, sync::Arc};
+use blam_tags::{TagField, TagFieldData, TagFieldType, TagFile, TagLayout, TagReadError, TagSchemaError, classic::ClassicError};
+use std::{collections::HashSet, ffi::OsStr, path::{Path, PathBuf}};
 use thiserror::Error;
 
 use crate::{group_map::GroupMap, HaloEngine};
