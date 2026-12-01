@@ -7,7 +7,7 @@ use zip::write::SimpleFileOptions;
 use zip::ZipWriter;
 
 pub fn write_deps_to_txt(output_name: &str, root_tags: &HashSet<&str>, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf, modified_only: bool) -> std::io::Result<PathBuf> {
-    let out_dir = PathBuf::from("output");
+    let out_dir = PathBuf::from("output").join(output_name);
     fs::create_dir_all(&out_dir)?;
 
     let deps_type = if modified_only { "modified" } else { "all" };
@@ -35,7 +35,7 @@ pub fn write_deps_to_txt(output_name: &str, root_tags: &HashSet<&str>, dependenc
 }
 
 pub fn write_deps_to_zip(output_name: &str, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf) -> zip::result::ZipResult<PathBuf> {
-    let out_dir = PathBuf::from("output");
+    let out_dir = PathBuf::from("output").join(output_name);
     fs::create_dir_all(&out_dir)?;
 
     let zip_path = out_dir.join(format!("{output_name} - modified_dependencies.zip"));
