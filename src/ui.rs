@@ -67,6 +67,9 @@ impl CollectorApp {
     }
 }
 
+const LABEL_W: f32 = 100.0;
+const BUTTON_W: f32 = 84.0;
+
 impl eframe::App for CollectorApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.poll_result();
@@ -78,74 +81,88 @@ impl eframe::App for CollectorApp {
             ui.separator();
             ui.add_space(12.0);
 
-            egui::Grid::new("inputs")
-                .num_columns(2)
-                .spacing([12.0, 14.0])
-                .show(ui, |ui| {
-                    // Engine dropdown selection
-                    ui.label("Engine:");
-                    egui::ComboBox::from_id_salt("engine")
-                        .selected_text(self.selected_engine.label())
-                        .show_ui(ui, |ui| {
-                            for engine in HaloEngine::ALL {
-                                ui.selectable_value(&mut self.selected_engine, engine, engine.label());
-                            }
-                        });
-                    ui.end_row();
+            let btn_h = ui.spacing().interact_size.y;
 
-                    // EK Folder
-                    ui.label("EK folder:");
-                    
-                    ui.horizontal_top(|ui| {
-                        let ek_folder_text = egui::TextEdit::singleline(&mut self.ek_folder)
-                            .desired_width(100.0)
-                            .hint_text("Root editing kit folder...");
-
-                        ui.add(ek_folder_text);
-
-                        if ui.button("Browse...").clicked() {
-                            let mut dialog = rfd::FileDialog::new();
-                            if !self.ek_folder.is_empty() {
-                                dialog = dialog.set_directory(PathBuf::from(&self.ek_folder));
-                            }
-                            if let Some(folder) = dialog.pick_folder() {
-                                self.ek_folder = folder.display().to_string();
-                            }
+            // Engine
+            ui.horizontal(|ui| {
+                row_label(ui, "Engine:");
+                egui::ComboBox::from_id_salt("engine")
+                    .selected_text(self.selected_engine.label())
+                    .show_ui(ui, |ui| {
+                        for engine in HaloEngine::ALL {
+                            ui.selectable_value(&mut self.selected_engine, engine, engine.label());
                         }
                     });
+            });
 
-                    ui.end_row();
+            ui.add_space(8.0);
 
-                    // Root tags
-                    ui.label("Root tags:");
+            // EK folder
+            ui.horizontal(|ui| {
+                row_label(ui, "EK folder:");
+                let w = field_width(ui, true);
+                ui.add(
+                    egui::TextEdit::singleline(&mut self.ek_folder)
+                        .desired_width(w)
+                        .hint_text("Root editing kit folder..."),
+                );
 
-                    ui.horizontal_top(|ui| {
-                        let text_edit = egui::TextEdit::multiline(&mut self.root_tag_files)
-                            .desired_width(100.0)
-                            .hint_text("One tag path per line...");
+                if ui.add_sized([BUTTON_W, btn_h], egui::Button::new("Browse...")).clicked() {
+                    let mut dialog = rfd::FileDialog::new();
+                    if !self.ek_folder.is_empty() {
+                        dialog = dialog.set_directory(PathBuf::from(&self.ek_folder));
+                    }
+                    if let Some(folder) = dialog.pick_folder() {
+                        self.ek_folder = folder.display().to_string();
+                    }
+                }
+            });
 
-                        ui.add(text_edit);
+            ui.add_space(8.0);
 
-                        if ui.button("Add...").clicked() {
-                            let mut dialog = rfd::FileDialog::new();
-                            if !self.ek_folder.is_empty() && self.root_tag_files.is_empty() {
-                                dialog = dialog.set_directory(PathBuf::from(&self.ek_folder).join("tags"));
-                            }
-                            if let Some(files) = dialog.pick_files() {
-                                append_picked_files(&mut self.root_tag_files, files);
-                            }
-                        }
+            // Root tags
+            ui.horizontal_top(|ui| {
+                row_label(ui, "Root tags:");
+                let w = field_width(ui, true);
+
+                // Scroll area so a long list of roots doesn't push everything else off screen
+                egui::ScrollArea::vertical()
+                    .id_salt("root_tags")
+                    .max_width(w)
+                    .max_height(110.0)
+                    .auto_shrink([false, true]) // full width, shrink in height if few lines
+                    .show(ui, |ui| {
+                        ui.add(
+                            egui::TextEdit::multiline(&mut self.root_tag_files)
+                                .desired_width(w) 
+                                .desired_rows(4)
+                                .hint_text("One tag path per line..."),
+                        );
                     });
 
-                    // Output name
-                    ui.label("Output name:");
-                    let output_text_edit = egui::TextEdit::singleline(&mut self.out_name)
-                        .desired_width(100.0)
-                        .hint_text("Name for output files...");
-                    ui.add(output_text_edit);
+                if ui.add_sized([BUTTON_W, btn_h], egui::Button::new("Add...")).clicked() {
+                    let mut dialog = rfd::FileDialog::new();
+                    if !self.ek_folder.is_empty() && self.root_tag_files.is_empty() {
+                        dialog = dialog.set_directory(PathBuf::from(&self.ek_folder).join("tags"));
+                    }
+                    if let Some(files) = dialog.pick_files() {
+                        append_picked_files(&mut self.root_tag_files, files);
+                    }
+                }
+            });
 
-                    ui.end_row();
-                });
+            ui.add_space(8.0);
+
+            // Output name
+            ui.horizontal(|ui| {
+                row_label(ui, "Output name:");
+                let w = field_width(ui, true);
+                ui.add(
+                    egui::TextEdit::singleline(&mut self.out_name)
+                        .desired_width(w)
+                        .hint_text("Name for output files..."),
+                );
+            });
 
             ui.add_space(12.0);
 
@@ -164,10 +181,13 @@ impl eframe::App for CollectorApp {
             ui.separator();
             ui.add_space(8.0);
 
-            // Long paths wrap; the scroll area stops the message getting cut off when the window is small
-            egui::ScrollArea::vertical().show(ui, |ui| {
-                ui.label(&self.status_message);
-            });
+            // Wraps at the area's width
+            egui::ScrollArea::vertical()
+                .id_salt("status")
+                .auto_shrink([false, false]) // fill whole remaining area
+                .show(ui, |ui| {
+                    ui.label(&self.status_message);
+                });
         });
     }
 }
@@ -200,4 +220,25 @@ fn append_picked_files(existing: &mut String, files: Vec<PathBuf>) {
         existing.push_str(&path_str);
         existing.push('\n');
     }
+}
+
+// Fixed width, left-aligned label
+fn row_label(ui: &mut egui::Ui, text: &str) {
+    let height = ui.spacing().interact_size.y;
+
+    ui.allocate_ui_with_layout(
+        egui::vec2(LABEL_W, height), 
+        egui::Layout::left_to_right(egui::Align::Center),
+        |ui| {
+            ui.set_min_width(LABEL_W);
+            ui.label(text);
+        },
+    );
+}
+
+// Width for a text field; everything left in the row, minus a button (if it exists)
+fn field_width(ui: &egui::Ui, has_button: bool) -> f32 {
+    let spacing = ui.spacing().item_spacing.x;
+    let reserved = if has_button { BUTTON_W + spacing } else { 0.0 };
+    (ui.available_width() - reserved).max(80.0)
 }
