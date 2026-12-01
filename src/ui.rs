@@ -23,6 +23,14 @@ impl CollectorApp {
             defs_root: PathBuf::from("definitions"),
         };
 
+        // Make room for results area, but don't shrink if the user has manually enlarged the window
+        const TALL: f32 = 468.0;
+        if let Some(rect) = ctx.input(|i| i.viewport().inner_rect) {
+            if rect.height() < TALL {
+                ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(rect.width(), TALL)));
+            }
+        }
+
         let (tx, rx) = mpsc::channel();
         self.rx = Some(rx);
         self.status_message = "Collecting...".to_string();
@@ -205,7 +213,7 @@ impl eframe::App for CollectorApp {
 
                     let clear_clicked = ui
                         .add_enabled_ui(!self.root_tag_files.is_empty(), |ui| {
-                            ui.add_sized([BUTTON_W, btn_h], egui::Button::new("Clear all..."))
+                            ui.add_sized([BUTTON_W, btn_h], egui::Button::new("Clear all"))
                         })
                         .inner
                         .clicked();
@@ -242,17 +250,19 @@ impl eframe::App for CollectorApp {
                 self.start_collect(ctx);
             }
 
-            ui.add_space(12.0);
-            ui.separator();
-            ui.add_space(8.0);
+            if !self.status_message.is_empty() {
+                ui.add_space(12.0);
+                ui.separator();
+                ui.add_space(8.0);
 
-            // Wraps at the area's width
-            egui::ScrollArea::vertical()
-                .id_salt("status")
-                .auto_shrink([false, false]) // fill whole remaining area
-                .show(ui, |ui| {
-                    ui.label(&self.status_message);
-                });
+                // Wraps at the area's width
+                egui::ScrollArea::vertical()
+                    .id_salt("status")
+                    .auto_shrink([false, false]) // fill whole remaining area
+                    .show(ui, |ui| {
+                        ui.label(&self.status_message);
+                    });
+            }
         });
     }
 }

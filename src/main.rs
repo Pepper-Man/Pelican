@@ -57,7 +57,7 @@ fn main() -> eframe::Result {
     const ICON_PNG: &[u8] = include_bytes!("../icon/pelican.png");
 
     let mut options = eframe::NativeOptions::default();
-    let mut viewport = egui::ViewportBuilder::default().with_inner_size([660.0, 500.0]).with_min_inner_size([480.0, 420.0]);
+    let mut viewport = egui::ViewportBuilder::default().with_inner_size([660.0, 330.0]).with_min_inner_size([480.0, 330.0]);
 
     if let Ok(icon) = ui::load_embedded_png_icon(ICON_PNG) {
         viewport = viewport.with_icon(icon);
