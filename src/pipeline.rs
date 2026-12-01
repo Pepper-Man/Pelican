@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use std::{collections::HashSet, path::PathBuf};
 
 use crate::{dependency_analyzer, file_writer, modified_time_checker, HaloEngine};
 
@@ -7,9 +7,11 @@ pub struct CollectRequest {
     pub root_tags: String,
     pub engine: HaloEngine,
     pub defs_root: PathBuf,
+    pub out_name: String,
 }
 
 pub struct CollectResult {
+    pub root_tag_count: usize,
     pub all_count: usize,
     pub modified_count: usize,
     pub all_txt: PathBuf,
@@ -18,41 +20,38 @@ pub struct CollectResult {
 }
 
 // Turn errors into Strings so the UI can show them easily
-pub fn run(req: &CollectRequest) -> Result<Vec<CollectResult>, String> {
-    let mut all_results: Vec<CollectResult> = Vec::new();
+pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
+    let mut all_dependencies: HashSet<PathBuf> = HashSet::new();
     let tags_folder = req.ek_root.join("tags");
 
-    for root_tag_str in req.root_tags.lines().map(str::trim).filter(|s| !s.is_empty()) {
+    // Split request by lines, filter by emptiness, then convert to hashset to remove duplicates
+    let root_tags: HashSet<&str> = HashSet::from_iter(req.root_tags.lines().map(str::trim).filter(|s| !s.is_empty()));
+
+    for root_tag_str in &root_tags {
         let root_tag_pbuf = PathBuf::from(root_tag_str);
 
-        let root_tag_name = root_tag_pbuf
-            .file_name()
-            .and_then(|n| n.to_str())
-            .ok_or_else(|| format!("Couldn't determine file name from '{}'", root_tag_pbuf.display()))?;
-
-        let all = dependency_analyzer::get_all_dependencies(&root_tag_pbuf, &tags_folder, &req.engine, &req.defs_root).map_err(|e| e.to_string())?;
-
-        let modified = modified_time_checker::get_modified_dependencies(&all, &req.engine);
-
-        let all_txt = file_writer::write_deps_to_txt(root_tag_name, &all, &tags_folder, false)
-            .map_err(|e| format!("Failed to write 'all' txt: {e}"))?;
-
-        let modified_txt = file_writer::write_deps_to_txt(root_tag_name, &modified, &tags_folder, true)
-            .map_err(|e| format!("Failed to write 'modified' txt: {e}"))?;
-
-        let zip = file_writer::write_deps_to_zip(root_tag_name, &modified, &tags_folder)
-            .map_err(|e| format!("Failed to write zip: {e}"))?;
-
-        let result = CollectResult {
-            all_count: all.len(),
-            modified_count: modified.len(),
-            all_txt,
-            modified_txt,
-            zip
-        };
-
-        all_results.push(result);
+        all_dependencies.extend(dependency_analyzer::get_all_dependencies(&root_tag_pbuf, &tags_folder, &req.engine, &req.defs_root).map_err(|e| e.to_string())?);
     }
 
-    Ok(all_results)
+    let modified = modified_time_checker::get_modified_dependencies(&all_dependencies, &req.engine);
+
+    let all_txt = file_writer::write_deps_to_txt(&req.out_name, &all_dependencies, &tags_folder, false)
+        .map_err(|e| format!("Failed to write 'all' txt: {e}"))?;
+
+    let modified_txt = file_writer::write_deps_to_txt(&req.out_name, &modified, &tags_folder, true)
+        .map_err(|e| format!("Failed to write 'modified' txt: {e}"))?;
+
+    let zip = file_writer::write_deps_to_zip(&req.out_name, &modified, &tags_folder)
+        .map_err(|e| format!("Failed to write zip: {e}"))?;
+
+    let result = CollectResult {
+        root_tag_count: root_tags.len(),
+        all_count: all_dependencies.len(),
+        modified_count: modified.len(),
+        all_txt,
+        modified_txt,
+        zip
+    };
+
+    Ok(result)
 }

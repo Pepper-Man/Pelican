@@ -8,8 +8,9 @@ pub struct CollectorApp {
     selected_engine: HaloEngine,
     ek_folder: String,
     root_tag_files: String,
+    out_name: String,
     status_message: String,
-    rx: Option<Receiver<Result<Vec<pipeline::CollectResult>, String>>>,
+    rx: Option<Receiver<Result<pipeline::CollectResult, String>>>,
 }
 
 impl CollectorApp {
@@ -17,6 +18,7 @@ impl CollectorApp {
         let req = pipeline::CollectRequest {
             ek_root: PathBuf::from(self.ek_folder.trim()),
             root_tags: self.root_tag_files.trim().to_string(),
+            out_name: self.out_name.trim().to_string(),
             engine: self.selected_engine,
             defs_root: PathBuf::from("definitions"),
         };
@@ -37,19 +39,17 @@ impl CollectorApp {
         let outcome = rx.try_recv();
 
         match outcome {
-            Ok(Ok(results)) => {
-                let mut msg = format!("Done! Processed {} root tag(s).\n", results.len());
+            Ok(Ok(result)) => {
+                let mut msg = format!("Done! Processed {} root tag(s).\n", result.root_tag_count);
 
-                for res in &results {
-                    msg.push_str(&format!(
+                msg.push_str(&format!(
                         "\n{} dependencies ({} modified)\nAll dependencies log: \"{}\"\nModified dependencies log: \"{}\"\nZip: \"{}\"\n",
-                        res.all_count,
-                        res.modified_count,
-                        res.all_txt.display(),
-                        res.modified_txt.display(),
-                        res.zip.display(),
+                        result.all_count,
+                        result.modified_count,
+                        result.all_txt.display(),
+                        result.modified_txt.display(),
+                        result.zip.display(),
                     ));
-                }
 
                 self.status_message = msg;
                 self.rx = None;
@@ -136,6 +136,13 @@ impl eframe::App for CollectorApp {
                             }
                         }
                     });
+
+                    // Output name
+                    ui.label("Output name:");
+                    let output_text_edit = egui::TextEdit::singleline(&mut self.out_name)
+                        .desired_width(100.0)
+                        .hint_text("Name for output files...");
+                    ui.add(output_text_edit);
 
                     ui.end_row();
                 });
