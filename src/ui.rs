@@ -7,7 +7,7 @@ use crate::{HaloEngine, pipeline};
 pub struct CollectorApp {
     selected_engine: HaloEngine,
     ek_folder: String,
-    root_tag_files: String,
+    root_tag_files: Vec<String>,
     out_name: String,
     status_message: String,
     rx: Option<Receiver<Result<pipeline::CollectResult, String>>>,
@@ -17,7 +17,7 @@ impl CollectorApp {
     fn start_collect(&mut self, ctx: egui::Context) {
         let req = pipeline::CollectRequest {
             ek_root: PathBuf::from(self.ek_folder.trim()),
-            root_tags: self.root_tag_files.trim().to_string(),
+            root_tags: self.root_tag_files.join("\n"),
             out_name: self.out_name.trim().to_string(),
             engine: self.selected_engine,
             defs_root: PathBuf::from("definitions"),
@@ -75,6 +75,14 @@ impl eframe::App for CollectorApp {
         self.poll_result();
         let running = self.rx.is_some();
 
+        // Allow drag-n-drop of tag files
+        
+        let dropped: Vec<PathBuf> = ui.ctx().input(|i| {
+            i.raw.dropped_files.iter().map(|f| f.path().to_path_buf()).filter(|p| p.is_file()).collect()
+        });
+        add_picked_files(&mut self.root_tag_files, dropped);
+        
+
         egui::CentralPanel::default().show(ui, |ui| {
             ui.add_space(4.0);
             ui.heading("Pelican");
@@ -125,30 +133,87 @@ impl eframe::App for CollectorApp {
                 row_label(ui, "Root tags:");
                 let w = field_width(ui, true);
 
-                // Scroll area so a long list of roots doesn't push everything else off screen
-                egui::ScrollArea::vertical()
-                    .id_salt("root_tags")
-                    .max_width(w)
-                    .max_height(110.0)
-                    .auto_shrink([false, true]) // full width, shrink in height if few lines
+                let mut remove: Option<usize> = None;
+                let ek = self.ek_folder.clone();
+
+                egui::Frame::new()
+                    .fill(ui.visuals().extreme_bg_color)
+                    .stroke(ui.visuals().widgets.noninteractive.bg_stroke)
+                    .corner_radius(4)
+                    .inner_margin(egui::Margin::same(6))
                     .show(ui, |ui| {
-                        ui.add(
-                            egui::TextEdit::multiline(&mut self.root_tag_files)
-                                .desired_width(w) 
-                                .desired_rows(4)
-                                .hint_text("One tag path per line..."),
-                        );
+                        ui.set_width(w - 14.0); // inner margins (12) + stroke (2)
+
+                        egui::ScrollArea::vertical()
+                            .id_salt("root_tags")
+                            .max_height(104.0)
+                            .auto_shrink([false, false])
+                            .show(ui, |ui| {
+                                ui.vertical(|ui| {
+                                    if self.root_tag_files.is_empty() {
+                                        ui.add_space(30.0);
+                                        ui.vertical_centered(|ui| {
+                                            ui.weak("No root tags yet");
+                                            ui.weak("Click Add... or drag tag files here");
+                                        });
+                                    }
+
+                                    for (i, path) in self.root_tag_files.iter().enumerate() {
+                                        ui.horizontal(|ui| {
+                                            let h = ui.spacing().interact_size.y;
+                                            let x_w = 22.0;
+                                            let label_w =
+                                                (ui.available_width() - x_w - ui.spacing().item_spacing.x - 6.0).max(40.0);
+
+                                            ui.allocate_ui_with_layout(
+                                                egui::vec2(label_w, h),
+                                                egui::Layout::left_to_right(egui::Align::Center),
+                                                |ui| {
+                                                    ui.add(egui::Label::new(display_path(path, &ek)).truncate())
+                                                        .on_hover_text(path);
+                                                },
+                                            );
+
+                                            if ui
+                                                .add_sized([x_w, h], egui::Button::new("×").frame(false))
+                                                .on_hover_text("Remove")
+                                                .clicked()
+                                            {
+                                                remove = Some(i);
+                                            }
+                                        });
+                                    }
+                                })
+                            });
                     });
 
-                if ui.add_sized([BUTTON_W, btn_h], egui::Button::new("Add...")).clicked() {
-                    let mut dialog = rfd::FileDialog::new();
-                    if !self.ek_folder.is_empty() && self.root_tag_files.is_empty() {
-                        dialog = dialog.set_directory(PathBuf::from(&self.ek_folder).join("tags"));
-                    }
-                    if let Some(files) = dialog.pick_files() {
-                        append_picked_files(&mut self.root_tag_files, files);
-                    }
+                if let Some(i) = remove {
+                    self.root_tag_files.remove(i);
                 }
+
+                let btn_h = ui.spacing().interact_size.y;
+                ui.vertical(|ui| {
+                    if ui.add_sized([BUTTON_W, btn_h], egui::Button::new("Add...")).clicked() {
+                        let mut dialog = rfd::FileDialog::new();
+                        if !self.ek_folder.is_empty() {
+                            dialog = dialog.set_directory(PathBuf::from(&self.ek_folder).join("tags"));
+                        }
+                        if let Some(files) = dialog.pick_files() {
+                            add_picked_files(&mut self.root_tag_files, files);
+                        }
+                    }
+
+                    let clear_clicked = ui
+                        .add_enabled_ui(!self.root_tag_files.is_empty(), |ui| {
+                            ui.add_sized([BUTTON_W, btn_h], egui::Button::new("Clear all..."))
+                        })
+                        .inner
+                        .clicked();
+
+                    if clear_clicked {
+                        self.root_tag_files.clear();
+                    }
+                });
             });
 
             ui.add_space(8.0);
@@ -205,21 +270,24 @@ pub fn load_embedded_png_icon(bytes: &[u8]) -> Result<egui::IconData, String> {
     })
 }
 
-fn append_picked_files(existing: &mut String, files: Vec<PathBuf>) {
+fn add_picked_files(existing: &mut Vec<String>, files: Vec<PathBuf>) {
     for file in files {
         let path_str = file.display().to_string();
-
-        if path_str.is_empty() {
-            continue;
+        if path_str.is_empty() || existing.iter().any(|e| e.eq_ignore_ascii_case(&path_str)) {
+            continue; // skip blanks and duplicates
         }
 
-        if !existing.is_empty() && !existing.ends_with('\n') {
-            existing.push('\n');
-        }
-
-        existing.push_str(&path_str);
-        existing.push('\n');
+        existing.push(path_str);
     }
+}
+
+// Show "tags\vehicles\..." instead of the full path
+fn display_path(full: &str, ek_folder: &str) -> String {
+    let tags_dir = PathBuf::from(ek_folder.trim()).join("tags");
+    std::path::Path::new(full)
+        .strip_prefix(&tags_dir)
+        .map(|p| p.display().to_string())
+        .unwrap_or_else(|_| full.to_string())
 }
 
 // Fixed width, left-aligned label
