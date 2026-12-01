@@ -6,18 +6,26 @@ use zip::result::ZipError;
 use zip::write::SimpleFileOptions;
 use zip::ZipWriter;
 
-pub fn write_deps_to_txt(root_tag_name: &str, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf, modified_only: bool) -> std::io::Result<PathBuf> {
+pub fn write_deps_to_txt(output_name: &str, root_tags: &HashSet<&str>, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf, modified_only: bool) -> std::io::Result<PathBuf> {
     let out_dir = PathBuf::from("output");
     fs::create_dir_all(&out_dir)?;
 
     let deps_type = if modified_only { "modified" } else { "all" };
 
-    let filename = out_dir.join(format!("{root_tag_name} - {deps_type}_dependencies.txt"));
+    let filename = out_dir.join(format!("{output_name} - {deps_type}_dependencies.txt"));
     let mut file = File::create(&filename)?;
 
     let mut sorted: Vec<&PathBuf> = dependencies.iter().collect();
     sorted.sort();
 
+    // Write list of root tags
+    writeln!(&mut file, "Root tags:")?;
+    for root_tag in root_tags {
+        writeln!(&mut file, "{root_tag}")?;
+    }
+
+    // Write dependencies
+    writeln!(&mut file, "\nDependencies:")?;
     for dep in sorted {
         let rel_path = dep.strip_prefix(tags_folder_path).unwrap_or(dep);
         writeln!(&mut file, "{}", rel_path.display())?;
@@ -26,11 +34,11 @@ pub fn write_deps_to_txt(root_tag_name: &str, dependencies: &HashSet<PathBuf>, t
     Ok(filename)
 }
 
-pub fn write_deps_to_zip(root_tag_name: &str, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf) -> zip::result::ZipResult<PathBuf> {
+pub fn write_deps_to_zip(output_name: &str, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf) -> zip::result::ZipResult<PathBuf> {
     let out_dir = PathBuf::from("output");
     fs::create_dir_all(&out_dir)?;
 
-    let zip_path = out_dir.join(format!("{root_tag_name} - modified_dependencies.zip"));
+    let zip_path = out_dir.join(format!("{output_name} - modified_dependencies.zip"));
 
     let mut zip = ZipWriter::new(File::create(&zip_path)?);
     let options = SimpleFileOptions::default()

@@ -39,10 +39,10 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
 
     let modified = modified_time_checker::get_modified_dependencies(&all_dependencies, &req.engine);
 
-    let all_txt = file_writer::write_deps_to_txt(&req.out_name, &all_dependencies, &tags_folder, false)
+    let all_txt = file_writer::write_deps_to_txt(&req.out_name, &root_tags, &all_dependencies, &tags_folder, false)
         .map_err(|e| format!("Failed to write 'all' txt: {e}"))?;
 
-    let modified_txt = file_writer::write_deps_to_txt(&req.out_name, &modified, &tags_folder, true)
+    let modified_txt = file_writer::write_deps_to_txt(&req.out_name, &root_tags, &modified, &tags_folder, true)
         .map_err(|e| format!("Failed to write 'modified' txt: {e}"))?;
 
     let zip = file_writer::write_deps_to_zip(&req.out_name, &modified, &tags_folder)
