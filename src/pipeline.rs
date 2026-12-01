@@ -1,6 +1,6 @@
 use std::{collections::HashSet, path::PathBuf};
 
-use crate::{dependency_analyzer, file_writer, modified_time_checker, HaloEngine};
+use crate::{HaloEngine, dependency_analyzer, file_writer, group_map::GroupMap, modified_time_checker};
 
 pub struct CollectRequest {
     pub ek_root: PathBuf,
@@ -27,10 +27,14 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
     // Split request by lines, filter by emptiness, then convert to hashset to remove duplicates
     let root_tags: HashSet<&str> = HashSet::from_iter(req.root_tags.lines().map(str::trim).filter(|s| !s.is_empty()));
 
+    let Ok(groups) = GroupMap::load(&req.defs_root, &req.engine) else {
+        return Err(format!("Couldn't get tag groups for engine '{}' - make sure the 'definitions' folder is present!", req.engine.label()));
+    };
+
     for root_tag_str in &root_tags {
         let root_tag_pbuf = PathBuf::from(root_tag_str);
-
-        all_dependencies.extend(dependency_analyzer::get_all_dependencies(&root_tag_pbuf, &tags_folder, &req.engine, &req.defs_root).map_err(|e| e.to_string())?);
+        println!("Getting dependencies for '{}'", root_tag_pbuf.display());
+        all_dependencies.extend(dependency_analyzer::get_all_dependencies(&root_tag_pbuf, &tags_folder, &req.engine, &req.defs_root, &groups).map_err(|e| e.to_string())?);
     }
 
     let modified = modified_time_checker::get_modified_dependencies(&all_dependencies, &req.engine);

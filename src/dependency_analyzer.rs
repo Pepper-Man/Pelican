@@ -138,14 +138,12 @@ const WAVE_TEMPL_BLOCKED_CHILDREN: &[&str] = &[
     "squad_template",
 ];
 
-pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engine: &HaloEngine, defs_root: &PathBuf) -> Result<HashSet<PathBuf>, DependencyError> {
+pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engine: &HaloEngine, defs_root: &PathBuf, groups: &GroupMap) -> Result<HashSet<PathBuf>, DependencyError> {
     let mut dependencies: HashSet<PathBuf> = HashSet::new();
     let mut visited_tags: HashSet<PathBuf> = HashSet::new();
 
     let mut is_scenario = false;
     let mut scen_type = ScenarioType::Solo;
-
-    let groups = GroupMap::load(defs_root, engine)?;
 
     // Get the tag open
     let tag_file = load_tag(&root_tag_path, &engine, &defs_root)?;
