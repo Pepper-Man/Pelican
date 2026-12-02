@@ -20,7 +20,9 @@ pub fn write_deps_to_txt(output_name: &str, root_tags: &HashSet<&str>, dependenc
 
     // Write list of root tags
     writeln!(&mut file, "Root tags:")?;
-    for root_tag in root_tags {
+    let mut root_sorted: Vec<&&str> = root_tags.iter().collect();
+    root_sorted.sort();
+    for root_tag in root_sorted {
         writeln!(&mut file, "{root_tag}")?;
     }
 
