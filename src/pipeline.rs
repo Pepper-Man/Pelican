@@ -43,11 +43,10 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
 
     let out_name = resolve_output_name(&req.out_name, &sorted_roots);
 
-    let Ok(groups) = GroupMap::load(&req.defs_root, &req.engine) else {
-        return Err(format!("Couldn't get tag groups for engine '{}' - make sure the 'definitions' folder is present!", req.engine.label()));
-    };
+    let groups = GroupMap::load(&req.defs_root, &req.engine).map_err(|e| e.to_string())?;
 
-    for root_tag_str in &root_tags {
+    let mut failed_count = 0;
+    for root_tag_str in &sorted_roots {
         let typed = PathBuf::from(root_tag_str);
 
         let root_tag_pbuf = match relative_to_tags(&typed, &tags_folder) {
@@ -57,9 +56,20 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
         
         println!("Getting dependencies for '{}'", root_tag_pbuf.display());
         
-        let (deps, warns) = dependency_analyzer::get_all_dependencies(&root_tag_pbuf, &tags_folder, &req.engine, &req.defs_root, &groups).map_err(|e| e.to_string())?;
-        all_dependencies.extend(deps);
-        warnings.extend(warns);
+        match dependency_analyzer::get_all_dependencies(&root_tag_pbuf, &tags_folder, &req.engine, &req.defs_root, &groups) {
+            Ok((deps, warns)) => { 
+                all_dependencies.extend(deps);
+                warnings.extend(warns);
+            }
+            Err(e) => {
+                warnings.insert(format!("Skipped root tags '{root_tag_str}': {e}"));
+                failed_count += 1;
+            }
+        }
+
+        if failed_count == sorted_roots.len() {
+            return Err(warnings.into_iter().collect::<Vec<_>>().join("\n"));
+        }
     }
 
     // Dedupe across all root tags case-insensitively before checking modified times
