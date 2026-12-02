@@ -14,22 +14,28 @@ pub struct CollectorApp {
 }
 
 impl CollectorApp {
-    fn start_collect(&mut self, ctx: egui::Context) {
-        let req = pipeline::CollectRequest {
+    fn build_request(&self) -> pipeline::CollectRequest {
+        pipeline::CollectRequest {
             ek_root: PathBuf::from(self.ek_folder.trim()),
             root_tags: self.root_tag_files.join("\n"),
             out_name: self.out_name.trim().to_string(),
             engine: self.selected_engine,
             defs_root: PathBuf::from("definitions"),
-        };
+        }
+    }
 
-        // Make room for results area, but don't shrink if the user has manually enlarged the window
+    // Make room for results area, but don't shrink if the user has manually enlarged the window
+    fn ensure_room(ctx: &egui::Context) {
         const TALL: f32 = 468.0;
         if let Some(rect) = ctx.input(|i| i.viewport().inner_rect) {
             if rect.height() < TALL {
                 ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(rect.width(), TALL)));
             }
         }
+    }
+
+    fn start_collect(&mut self, req: pipeline::CollectRequest, ctx: egui::Context) {
+        Self::ensure_room(&ctx);
 
         let (tx, rx) = mpsc::channel();
         self.rx = Some(rx);
@@ -247,7 +253,15 @@ impl eframe::App for CollectorApp {
                 .clicked();
             if clicked {
                 let ctx = ui.ctx().clone();
-                self.start_collect(ctx);
+                let req = self.build_request();
+                let problems = pipeline::validate(&req);
+
+                if problems.is_empty() {
+                    self.start_collect(req, ctx);
+                } else {
+                    self.status_message = format!("Can't start yet:\n{}", problems.iter().map(|p| format!("• {p}")).collect::<Vec<_>>().join("\n"));
+                    Self::ensure_room(&ctx);
+                }
             }
 
             if !self.status_message.is_empty() {

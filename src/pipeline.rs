@@ -1,6 +1,6 @@
 use std::{collections::HashSet, path::{Path, PathBuf}};
 
-use crate::{HaloEngine, dependency_analyzer, file_writer, group_map::GroupMap, modified_time_checker};
+use crate::{HaloEngine, dependency_analyzer, file_writer, get_tag_engine, group_map::GroupMap, modified_time_checker};
 
 pub struct CollectRequest {
     pub ek_root: PathBuf,
@@ -21,6 +21,12 @@ pub struct CollectResult {
 
 // Turn errors into Strings so the UI can show them easily
 pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
+    // Sanity checks
+    let problems = validate(req);
+    if !problems.is_empty() {
+        return Err(problems.join("\n"));
+    }
+
     let mut all_dependencies: HashSet<PathBuf> = HashSet::new();
     let tags_folder = req.ek_root.join("tags");
 
@@ -37,7 +43,13 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
     };
 
     for root_tag_str in &root_tags {
-        let root_tag_pbuf = PathBuf::from(root_tag_str);
+        let typed = PathBuf::from(root_tag_str);
+
+        let root_tag_pbuf = match relative_to_tags(&typed, &tags_folder) {
+            Some(rel) => tags_folder.join(rel),
+            None => typed,
+        };
+        
         println!("Getting dependencies for '{}'", root_tag_pbuf.display());
         all_dependencies.extend(dependency_analyzer::get_all_dependencies(&root_tag_pbuf, &tags_folder, &req.engine, &req.defs_root, &groups).map_err(|e| e.to_string())?);
     }
@@ -111,4 +123,73 @@ fn resolve_output_name(raw: &str, sorted_roots: &Vec<&str>) -> String {
     else {
         fallback
     }
+}
+
+// Get 'path' relative to 'tags_folder', comparing case-insensitively
+// None if it isn't inside the tags folder, or if it IS the tags folder
+fn relative_to_tags(path: &Path, tags_folder: &Path) -> Option<PathBuf> {
+    let mut components = path.components();
+    for t_comp in tags_folder.components() {
+        let c = components.next()?;
+        if !c.as_os_str().eq_ignore_ascii_case(t_comp.as_os_str()) {
+            return None;
+        }
+    }
+
+    let rest: PathBuf = components.collect();
+    if rest.as_os_str().is_empty() {
+        None
+    }
+    else {
+        Some(rest)
+    }
+}
+
+// Return everything wrong with the request, as user-readable lines.
+// Empty means good to go!
+pub fn validate(req: &CollectRequest) -> Vec<String> {
+    let mut problems = Vec::new();
+
+    // EK folder
+    let tags_folder = req.ek_root.join("tags");
+    if req.ek_root.as_os_str().is_empty() {
+        problems.push("Choose an EK folder.".to_string());
+    } else if !req.ek_root.is_dir() {
+        problems.push(format!("EK folder doesn't exist: {}", req.ek_root.display()));
+    } else if !tags_folder.is_dir() {
+        problems.push(format!("No 'tags' folder inside EK folder: {}", req.ek_root.display()));
+    }
+
+    // Wrong engine selected?
+    if let Some(detected) = get_tag_engine(&req.ek_root) {
+        if detected != req.engine {
+            problems.push(format!("This looks like a {} EK folder, but the engine is set to {}!", detected.label(), req.engine.label()));
+        }
+    }
+
+    // Check defs available for the selected engine
+    let meta = req.defs_root.join(req.engine.game_dir()).join("_meta.json");
+    if !meta.is_file() {
+        problems.push(format!("Missing definitions for {} (expected {}). Is the 'definitions' folder next to the program executable?", req.engine.label(), meta.display()));
+    }
+
+    // Check there's at least one root tag
+    let roots: Vec<&str> = req.root_tags.lines().map(str::trim).filter(|s| !s.is_empty()).collect();
+    if roots.is_empty() {
+        problems.push("Add at least one root tag!".to_string());
+    }
+
+    // Check root tags exist and are in 'EK/tags'
+    let tags_folder_ok = tags_folder.is_dir();
+    for root in roots {
+        let path = Path::new(root);
+
+        if !path.is_file() {
+            problems.push(format!("Root tag doesn't exist: {root}"));
+        } else if tags_folder_ok && relative_to_tags(path, &tags_folder).is_none() {
+            problems.push(format!("Root tag isn't inside the EK's tags folder: {root}"));
+        }
+    }
+
+    problems
 }
