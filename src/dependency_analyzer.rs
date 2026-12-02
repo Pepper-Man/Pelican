@@ -291,12 +291,8 @@ fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &Pat
                 continue;
             };
 
-            println!("Block: {}", b.definition().name());
-
             // Filter player rep in globals.globals depending on scenario type
             if is_globals && b.definition().name().eq_ignore_ascii_case("player_representation_block") {
-                println!("PLAYER REPRESENTATION!!!!!!!!!!!");
-
                 if matches!(engine, HaloEngine::Halo3) {
                     // 0 = SP Chief, 1 = SP Dervish, 2 = MP Chief, 3 = MP Elite, 4 = Co-op Elite, 5 = MP Monitor
                     for (idx, element) in b.iter().enumerate() {
@@ -369,8 +365,6 @@ fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &Pat
                 eprintln!("Field has TagFieldType 'Struct' but field.as_struct() failed!");
                 continue;
             };
-
-            println!("Struct: {}", s.definition().name());
 
             walk_fields(s.fields(), tags_folder, groups, dependencies, visited_tags, parent_tag_path, scen_type, engine, defs_root);
         }
