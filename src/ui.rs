@@ -45,11 +45,15 @@ impl CollectorApp {
         self.status_message = "Collecting...".to_string();
         self.warnings.clear();
 
-        std::thread::spawn(move || {
-            let result = pipeline::run(&req);
-            let _ = tx.send(result);
-            ctx.request_repaint(); // Wake up the UI so it notices the result
-        });
+        std::thread::Builder::new()
+            .stack_size(32 * 1024 * 1024) // 32 MB instead of default 2 MB, just in case
+            .spawn(move || {
+                let result = std::panic::catch_unwind(|| pipeline::run(&req))
+                    .unwrap_or_else(|_| Err("Internal error while collecting (please report this).".to_string()));
+                let _ = tx.send(result);
+                ctx.request_repaint();// Wake up the UI so it notices the result
+            })
+            .expect("Couldn't start worker thread!");
     }
 
     fn poll_result(&mut self) {
