@@ -140,7 +140,7 @@ const WAVE_TEMPL_BLOCKED_CHILDREN: &[&str] = &[
 
 pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engine: &HaloEngine, defs_root: &PathBuf, groups: &GroupMap) -> Result<(HashSet<PathBuf>, Vec<String>), DependencyError> {
     let mut dependencies: HashSet<PathBuf> = HashSet::new();
-    let mut visited_tags: HashSet<PathBuf> = HashSet::new();
+    let mut visited_tags: HashSet<String> = HashSet::new();
     let mut warnings: Vec<String> = Vec::new();
 
     let mut is_scenario = false;
@@ -184,7 +184,7 @@ pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engi
     Ok((dependencies, warnings))
 }
 
-fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, groups: &GroupMap, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<PathBuf>, warnings: &mut Vec<String>, scen_type: &ScenarioType, engine: &HaloEngine, defs_root: &PathBuf, is_root: bool) {
+fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, groups: &GroupMap, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<String>, warnings: &mut Vec<String>, scen_type: &ScenarioType, engine: &HaloEngine, defs_root: &PathBuf, is_root: bool) {
     if !tag_path.exists() {
         warnings.push(format!("Warning: referenced tag not found on disk: {}", tag_path.display()));
         return;
@@ -208,7 +208,7 @@ fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, gro
     }
 
     // Let's not get into an infinite loop if there are circular refs
-    if !visited_tags.insert(tag_path.to_path_buf()) {
+    if !visited_tags.insert(tag_path.to_string_lossy().replace('/', "\\").to_ascii_lowercase()) {
         return;
     }
 
@@ -261,7 +261,7 @@ fn tag_path_matches(candidate: &Path, tags_folder: &Path, expected_rel_path: &st
         .eq_ignore_ascii_case(expected_rel_path)
 }
 
-fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &PathBuf, groups: &GroupMap, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<PathBuf>, warnings: &mut Vec<String>, parent_tag_path: &PathBuf, scen_type: &ScenarioType, engine: &HaloEngine, defs_root: &PathBuf) {
+fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &PathBuf, groups: &GroupMap, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<String>, warnings: &mut Vec<String>, parent_tag_path: &PathBuf, scen_type: &ScenarioType, engine: &HaloEngine, defs_root: &PathBuf) {
     let is_globals = tag_path_matches(parent_tag_path, tags_folder, GLOBALS_PATH);
     let is_h4_chief_model = matches!(engine, HaloEngine::Halo4 | HaloEngine::Halo2AMP) 
         && (tag_path_matches(parent_tag_path, tags_folder, H4_CHIEF_MODEL_PATH) 

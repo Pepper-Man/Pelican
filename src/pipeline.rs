@@ -62,6 +62,10 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
         warnings.extend(warns);
     }
 
+    // Dedupe across all root tags case-insensitively before checking modified times
+    let mut seen = HashSet::new();
+    all_dependencies.retain(|p| seen.insert(p.to_string_lossy().replace('/', "\\").to_ascii_lowercase()));
+
     let modified = modified_time_checker::get_modified_dependencies(&all_dependencies, &req.engine);
 
     let all_txt = file_writer::write_deps_to_txt(&out_name, &sorted_roots, &all_dependencies, &tags_folder, false)
