@@ -9,6 +9,7 @@ pub struct CollectorApp {
     ek_folder: String,
     root_tag_files: Vec<String>,
     out_name: String,
+    collect_all: bool,
     status_message: String,
     rx: Option<Receiver<Result<pipeline::CollectResult, String>>>,
 }
@@ -19,6 +20,7 @@ impl CollectorApp {
             ek_root: PathBuf::from(self.ek_folder.trim()),
             root_tags: self.root_tag_files.join("\n"),
             out_name: self.out_name.trim().to_string(),
+            collect_all: self.collect_all,
             engine: self.selected_engine,
             defs_root: PathBuf::from("definitions"),
         }
@@ -26,7 +28,7 @@ impl CollectorApp {
 
     // Make room for results area, but don't shrink if the user has manually enlarged the window
     fn ensure_room(ctx: &egui::Context) {
-        const TALL: f32 = 468.0;
+        const TALL: f32 = 498.0;
         if let Some(rect) = ctx.input(|i| i.viewport().inner_rect) {
             if rect.height() < TALL {
                 ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(rect.width(), TALL)));
@@ -241,6 +243,14 @@ impl eframe::App for CollectorApp {
                         .desired_width(w)
                         .hint_text("Name for output files..."),
                 );
+            });
+
+            ui.add_space(8.0);
+
+            // Collect all tags checkbox
+            ui.horizontal(|ui| {
+                row_label(ui, "Include unmodified (stock) tags in zip:");
+                ui.add(egui::Checkbox::without_text(&mut self.collect_all));
             });
 
             ui.add_space(12.0);

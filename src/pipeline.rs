@@ -8,6 +8,7 @@ pub struct CollectRequest {
     pub engine: HaloEngine,
     pub defs_root: PathBuf,
     pub out_name: String,
+    pub collect_all: bool,
 }
 
 pub struct CollectResult {
@@ -62,7 +63,9 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
     let modified_txt = file_writer::write_deps_to_txt(&out_name, &sorted_roots, &modified, &tags_folder, true)
         .map_err(|e| format!("Failed to write 'modified' txt: {e}"))?;
 
-    let zip = file_writer::write_deps_to_zip(&out_name, &modified, &tags_folder)
+    let deps_for_zip = if req.collect_all { &all_dependencies } else { &modified };
+
+    let zip = file_writer::write_deps_to_zip(&out_name, &deps_for_zip, &tags_folder)
         .map_err(|e| format!("Failed to write zip: {e}"))?;
 
     let result = CollectResult {
