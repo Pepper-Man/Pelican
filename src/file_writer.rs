@@ -34,11 +34,13 @@ pub fn write_deps_to_txt(output_name: &str, root_tags: &Vec<&str>, dependencies:
     Ok(filename)
 }
 
-pub fn write_deps_to_zip(output_name: &str, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf) -> zip::result::ZipResult<PathBuf> {
+pub fn write_deps_to_zip(output_name: &str, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf, all_deps: bool) -> zip::result::ZipResult<PathBuf> {
     let out_dir = PathBuf::from("output").join(output_name);
     fs::create_dir_all(&out_dir)?;
 
-    let zip_path = out_dir.join(format!("{output_name} - modified_dependencies.zip"));
+    let deps_type = if all_deps { "all" } else { "modified" };
+
+    let zip_path = out_dir.join(format!("{output_name} - {deps_type}_dependencies.zip"));
 
     let mut zip = ZipWriter::new(File::create(&zip_path)?);
     let options = SimpleFileOptions::default()

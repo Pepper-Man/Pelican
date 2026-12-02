@@ -76,7 +76,7 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
 
     let deps_for_zip = if req.collect_all { &all_dependencies } else { &modified };
 
-    let zip = file_writer::write_deps_to_zip(&out_name, &deps_for_zip, &tags_folder)
+    let zip = file_writer::write_deps_to_zip(&out_name, &deps_for_zip, &tags_folder, req.collect_all)
         .map_err(|e| format!("Failed to write zip: {e}"))?;
 
     let result = CollectResult {
