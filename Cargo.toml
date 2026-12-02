@@ -1,7 +1,8 @@
 [package]
 name = "pelican"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
+license = "GPL-3.0-only"
 
 [dependencies]
 blam-tags = { git = "https://github.com/camden-smallwood/blam-tags", version = "0.1.0" }
