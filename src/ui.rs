@@ -18,7 +18,7 @@ pub struct CollectorApp {
 impl CollectorApp {
     fn build_request(&self) -> pipeline::CollectRequest {
         pipeline::CollectRequest {
-            ek_root: PathBuf::from(self.ek_folder.trim()),
+            ek_root: PathBuf::from(self.ek_folder.trim().trim_matches('"')),
             root_tags: self.root_tag_files.join("\n"),
             out_name: self.out_name.trim().to_string(),
             collect_all: self.collect_all,
