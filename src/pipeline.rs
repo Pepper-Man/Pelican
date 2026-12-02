@@ -86,6 +86,10 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
 
     let deps_for_zip = if req.collect_all { &all_dependencies } else { &modified };
 
+    if deps_for_zip.is_empty() {
+        warnings.insert("No modified tags were found, so the zip is empty. Tick 'Include unmodified (stock) tags' to include everything.".to_string());
+    }
+
     let zip = file_writer::write_deps_to_zip(&out_name, &deps_for_zip, &tags_folder, req.collect_all)
         .map_err(|e| format!("Failed to write zip: {e}"))?;
 
