@@ -1,7 +1,7 @@
 use std::{path::PathBuf, sync::mpsc::{self, Receiver, TryRecvError}};
 use eframe::egui;
 
-use crate::{HaloEngine, pipeline};
+use crate::{HaloEngine, get_tag_engine, pipeline};
 
 #[derive(Default)]
 pub struct CollectorApp {
@@ -145,6 +145,11 @@ impl eframe::App for CollectorApp {
                     }
                     if let Some(folder) = dialog.pick_folder() {
                         self.ek_folder = folder.display().to_string();
+
+                        // Auto-select engine if possible
+                        if let Some(engine) = get_tag_engine(&folder) {
+                            self.selected_engine = engine;
+                        }
                     }
                 }
             });
