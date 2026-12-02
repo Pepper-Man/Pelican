@@ -1,4 +1,4 @@
-use std::{collections::HashSet, path::PathBuf};
+use std::{collections::HashSet, path::{Path, PathBuf}};
 
 use crate::{HaloEngine, dependency_analyzer, file_writer, group_map::GroupMap, modified_time_checker};
 
@@ -27,6 +27,11 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
     // Split request by lines, filter by emptiness, then convert to hashset to remove duplicates
     let root_tags: HashSet<&str> = HashSet::from_iter(req.root_tags.lines().map(str::trim).filter(|s| !s.is_empty()));
 
+    let mut sorted_roots: Vec<&str> = root_tags.iter().copied().collect();
+    sorted_roots.sort();
+
+    let out_name = resolve_output_name(&req.out_name, &sorted_roots);
+
     let Ok(groups) = GroupMap::load(&req.defs_root, &req.engine) else {
         return Err(format!("Couldn't get tag groups for engine '{}' - make sure the 'definitions' folder is present!", req.engine.label()));
     };
@@ -39,13 +44,13 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
 
     let modified = modified_time_checker::get_modified_dependencies(&all_dependencies, &req.engine);
 
-    let all_txt = file_writer::write_deps_to_txt(&req.out_name, &root_tags, &all_dependencies, &tags_folder, false)
+    let all_txt = file_writer::write_deps_to_txt(&out_name, &sorted_roots, &all_dependencies, &tags_folder, false)
         .map_err(|e| format!("Failed to write 'all' txt: {e}"))?;
 
-    let modified_txt = file_writer::write_deps_to_txt(&req.out_name, &root_tags, &modified, &tags_folder, true)
+    let modified_txt = file_writer::write_deps_to_txt(&out_name, &sorted_roots, &modified, &tags_folder, true)
         .map_err(|e| format!("Failed to write 'modified' txt: {e}"))?;
 
-    let zip = file_writer::write_deps_to_zip(&req.out_name, &modified, &tags_folder)
+    let zip = file_writer::write_deps_to_zip(&out_name, &modified, &tags_folder)
         .map_err(|e| format!("Failed to write zip: {e}"))?;
 
     let result = CollectResult {
@@ -58,4 +63,52 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
     };
 
     Ok(result)
+}
+
+// Need to make sure the user-entered string is safe to use as a file or folder name
+fn sanitize_output_name(raw: &str) -> String {
+    // Replace characters windows doesn't allow in file names, and control characters
+    let replaced: String = raw.trim().chars().map(|c| if c.is_control() || r#"\/:*?"<>|"#.contains(c) { '_' } else { c }).collect();
+
+    // Also can't have a name ending in '.' or ' '
+    let cleaned = replaced.trim_matches(|c| c == '.' || c == ' ').to_string();
+    if cleaned.is_empty() {
+        return cleaned;
+    }
+
+    // Reserved names are invalid too
+    let stem = cleaned.split('.').next().unwrap_or("").to_ascii_uppercase();
+    let is_numbered_device = stem.len() == 4
+        && (stem.starts_with("COM") || stem.starts_with("LPT"))
+        && matches!(stem.chars().last(), Some('1'..='9'));
+    let is_reserved = matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL") || is_numbered_device;
+
+    if is_reserved {
+        format!("_{cleaned}")
+    }
+    else {
+        cleaned
+    }
+}
+
+// Use the user-entered name if valid, otherwise default to the first root tag's file name
+fn resolve_output_name(raw: &str, sorted_roots: &Vec<&str>) -> String {
+    let name = sanitize_output_name(raw);
+    if !name.is_empty() {
+        return name;
+    }
+
+    let fallback = sorted_roots
+        .first()
+        .and_then(|p| Path::new(p).file_stem())
+        .and_then(|s| s.to_str())
+        .map(sanitize_output_name)
+        .unwrap_or_default();
+
+    if fallback.is_empty() {
+        "pelican_output".to_string()
+    }
+    else {
+        fallback
+    }
 }

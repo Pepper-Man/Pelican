@@ -6,7 +6,7 @@ use zip::result::ZipError;
 use zip::write::SimpleFileOptions;
 use zip::ZipWriter;
 
-pub fn write_deps_to_txt(output_name: &str, root_tags: &HashSet<&str>, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf, modified_only: bool) -> std::io::Result<PathBuf> {
+pub fn write_deps_to_txt(output_name: &str, root_tags: &Vec<&str>, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf, modified_only: bool) -> std::io::Result<PathBuf> {
     let out_dir = PathBuf::from("output").join(output_name);
     fs::create_dir_all(&out_dir)?;
 
@@ -20,9 +20,7 @@ pub fn write_deps_to_txt(output_name: &str, root_tags: &HashSet<&str>, dependenc
 
     // Write list of root tags
     writeln!(&mut file, "Root tags:")?;
-    let mut root_sorted: Vec<&&str> = root_tags.iter().collect();
-    root_sorted.sort();
-    for root_tag in root_sorted {
+    for root_tag in root_tags {
         writeln!(&mut file, "{root_tag}")?;
     }
 
