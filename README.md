@@ -2,7 +2,7 @@
 
 ***You know our motto - We Deliver! (zipped tag files)***
 
-A desktop GUI utility built in Rust (`eframe`/`egui`, `blam-tags`) for collecting tag dependencies from Halo Editing Kits (MCC) and packaging them into logs and a `.zip` archive for easy distribution.
+A desktop GUI utility built in Rust (`eframe`/`egui`, `blam-tags`) for collecting tag dependencies from Halo Editing Kits (MCC), logging them, and packaging them into a `.zip` archive for easy distribution.
 
 ## Supported Engines
 
@@ -29,7 +29,7 @@ Pelican supports tag dependency collection across the following MCC engines and 
   * Skips secondary `.scenario` references, ignored directories (`bink\`, `rasterizer\`, `shaders\`), and broad child tags (such as `ai\generic.character`, `ai_globals`, `wave_template` squad templates).
   * Only walks certain references from `globals.globals` and `.model_animation_graph` tags to avoid pulling in the entire tagset.
 * **Modified tag detection:** Compares tag file modification timestamps (UTC year) against the engine's stock EK release year to separate modified tags from stock tags.
-* **Logs & ZIP output:** Writes sorted dependency lists (`<output_name> - all_dependencies.txt` and `<output_name> - modified_dependencies.txt`) and builds a `.zip` archive under `output/<output_name>/` (with an option to include unmodified/stock tags in the archive).
+* **Logs & ZIP output:** Writes sorted dependency lists (`output\<output_name>\<output_name> - all_dependencies.txt` and `output\<output_name>\<output_name> - modified_dependencies.txt`) and builds a `.zip` archive (`output\<output_name>\<output_name> - <all|modified>_dependencies.zip`). Also features an option to include unmodified/stock tags in the archive.
 * **Tags-relative zip archive:** Zip file includes all original tag file paths under a top-level `tags` folder, such that sharing the tags is as easy as extracting into the root EK folder.
 * **Displays warnings in UI:** When collecting finishes, warnings are shown under a collapsible list. Warnings can include missing tag reports, tag read failures, and more.
 
