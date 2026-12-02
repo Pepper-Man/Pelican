@@ -138,9 +138,10 @@ const WAVE_TEMPL_BLOCKED_CHILDREN: &[&str] = &[
     "squad_template",
 ];
 
-pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engine: &HaloEngine, defs_root: &PathBuf, groups: &GroupMap) -> Result<HashSet<PathBuf>, DependencyError> {
+pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engine: &HaloEngine, defs_root: &PathBuf, groups: &GroupMap) -> Result<(HashSet<PathBuf>, Vec<String>), DependencyError> {
     let mut dependencies: HashSet<PathBuf> = HashSet::new();
     let mut visited_tags: HashSet<PathBuf> = HashSet::new();
+    let mut warnings: Vec<String> = Vec::new();
 
     let mut is_scenario = false;
     let mut scen_type = ScenarioType::Solo;
@@ -173,19 +174,19 @@ pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engi
     }
 
     // TODO: Walk the tag tree here
-    collect_dependencies_recursive(&root_tag_path, &tags_folder, &groups, &mut dependencies, &mut visited_tags, &scen_type, &engine, &defs_root, true);
+    collect_dependencies_recursive(&root_tag_path, &tags_folder, &groups, &mut dependencies, &mut visited_tags, &mut warnings, &scen_type, &engine, &defs_root, true);
 
     // TODO: Manually walk implicity globals inclusion, if scenario
     if is_scenario {
 
     }
 
-    Ok(dependencies)
+    Ok((dependencies, warnings))
 }
 
-fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, groups: &GroupMap, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<PathBuf>, scen_type: &ScenarioType, engine: &HaloEngine, defs_root: &PathBuf, is_root: bool) {
+fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, groups: &GroupMap, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<PathBuf>, warnings: &mut Vec<String>, scen_type: &ScenarioType, engine: &HaloEngine, defs_root: &PathBuf, is_root: bool) {
     if !tag_path.exists() {
-        eprintln!("Warning: referenced tag not found on disk: {}", tag_path.display());
+        warnings.push(format!("Warning: referenced tag not found on disk: {}", tag_path.display()));
         return;
     }
 
@@ -222,7 +223,7 @@ fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, gro
 
     // If a tag fails to be read, record it then exit early
     let Ok(tag_file) = load_tag(&tag_path, &engine, &defs_root) else {
-        eprintln!("Warning: couldn't read '{}' to find its references!", tag_path.display());
+        warnings.push(format!("Warning: couldn't read '{}' to find its references!", tag_path.display()));
         dependencies.insert(tag_path.to_path_buf());
         return;
     };
@@ -231,7 +232,7 @@ fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, gro
 
     // TODO: Walk the fields of the tag to find child references
     // walk_fields();
-    walk_fields(tag_file.root().fields(), tags_folder, groups, dependencies, visited_tags, tag_path, scen_type, engine, defs_root);
+    walk_fields(tag_file.root().fields(), tags_folder, groups, dependencies, visited_tags, warnings, tag_path, scen_type, engine, defs_root);
 }
 
 fn should_follow_reference(parent_tag_path: &PathBuf, child_group: &str) -> bool {
@@ -260,7 +261,7 @@ fn tag_path_matches(candidate: &Path, tags_folder: &Path, expected_rel_path: &st
         .eq_ignore_ascii_case(expected_rel_path)
 }
 
-fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &PathBuf, groups: &GroupMap, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<PathBuf>, parent_tag_path: &PathBuf, scen_type: &ScenarioType, engine: &HaloEngine, defs_root: &PathBuf) {
+fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &PathBuf, groups: &GroupMap, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<PathBuf>, warnings: &mut Vec<String>, parent_tag_path: &PathBuf, scen_type: &ScenarioType, engine: &HaloEngine, defs_root: &PathBuf) {
     let is_globals = tag_path_matches(parent_tag_path, tags_folder, GLOBALS_PATH);
     let is_h4_chief_model = matches!(engine, HaloEngine::Halo4 | HaloEngine::Halo2AMP) 
         && (tag_path_matches(parent_tag_path, tags_folder, H4_CHIEF_MODEL_PATH) 
@@ -275,19 +276,19 @@ fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &Pat
 
                 // Convert u32 tag group to file extension, using this engine's own table.
                 let Some(group_extension) = groups.extension(group).map(str::to_owned) else {
-                    eprintln!("Warnings: unknown group '{}' for reference '{name}'", blam_tags::fields::format_group_tag(group));
+                    warnings.push(format!("Warnings: unknown group '{}' for reference '{name}'", blam_tags::fields::format_group_tag(group)));
                     continue;
                 };
 
                 if should_follow_reference(parent_tag_path, &group_extension) {
                     let full_child_path = tags_folder.join(format!("{name}.{group_extension}"));
-                    collect_dependencies_recursive(&full_child_path, tags_folder, groups, dependencies, visited_tags, scen_type, engine, defs_root, false);
+                    collect_dependencies_recursive(&full_child_path, tags_folder, groups, dependencies, visited_tags, warnings, scen_type, engine, defs_root, false);
                 }
             }
         } else if field.field_type() == TagFieldType::Block {
             // Filter player rep in globals.globals depending on scenario type
             let Some(b) = field.as_block() else {
-                eprintln!("Field has TagFieldType 'Block' but field.as_block() failed!");
+                warnings.push(format!("Tag '{}' field '{}' has TagFieldType 'Block' but field.as_block() failed!", parent_tag_path.display(), field.display_name()));
                 continue;
             };
 
@@ -307,7 +308,7 @@ fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &Pat
                             continue;
                         }
 
-                        walk_fields(element.fields(), tags_folder, groups, dependencies, visited_tags, parent_tag_path, scen_type, engine, defs_root);
+                        walk_fields(element.fields(), tags_folder, groups, dependencies, visited_tags, warnings, parent_tag_path, scen_type, engine, defs_root);
                     }
                 } else if matches!(engine, HaloEngine::HaloReach) {
                     // 0 = Spartan (Both), 1 = Elite (MP only), 2 = Monitor (MP only)
@@ -322,7 +323,7 @@ fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &Pat
                             continue;
                         }
 
-                        walk_fields(element.fields(), tags_folder, groups, dependencies, visited_tags, parent_tag_path, scen_type, engine, defs_root);
+                        walk_fields(element.fields(), tags_folder, groups, dependencies, visited_tags, warnings, parent_tag_path, scen_type, engine, defs_root);
                     }
                 }
             }
@@ -333,14 +334,14 @@ fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &Pat
                     // 0 = campaign, 1 = multiplayer, 2 = firefight, 3 = main menu
                     // Only campaign uses SP masterchief
                     let Some(game_mode_field) = element.field("game mode") else {
-                        eprintln!("H4/2A render model override: failed to find 'game mode' field for element index {idx}!");
+                        warnings.push(format!("H4/2A render model override: failed to find 'game mode' field for element index {idx}!"));
                         continue;
                     };
 
                     let game_mode_val = match game_mode_field.value() {
                         Some(TagFieldData::ShortEnum { value, .. }) => value,
                         _ => {
-                            eprintln!("H4/2A render model override: failed to get value from 'game mode' field for element index {idx}!");
+                            warnings.push(format!("H4/2A render model override: failed to get value from 'game mode' field for element index {idx}!"));
                             continue;
                         }
                     };
@@ -351,22 +352,22 @@ fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &Pat
                         continue;
                     }
 
-                    walk_fields(element.fields(), tags_folder, groups, dependencies, visited_tags, parent_tag_path, scen_type, engine, defs_root);
+                    walk_fields(element.fields(), tags_folder, groups, dependencies, visited_tags, warnings, parent_tag_path, scen_type, engine, defs_root);
                 }
             }
             else {
                 for element in b.iter() {
-                    walk_fields(element.fields(), tags_folder, groups, dependencies, visited_tags, parent_tag_path, scen_type, engine, defs_root);
+                    walk_fields(element.fields(), tags_folder, groups, dependencies, visited_tags, warnings, parent_tag_path, scen_type, engine, defs_root);
                 }
             }
 
         } else if field.field_type() == TagFieldType::Struct {
             let Some(s) = field.as_struct() else {
-                eprintln!("Field has TagFieldType 'Struct' but field.as_struct() failed!");
+                warnings.push(format!("Tag '{}' field '{}' has TagFieldType 'Struct' but field.as_struct() failed!", parent_tag_path.display(), field.display_name()));
                 continue;
             };
 
-            walk_fields(s.fields(), tags_folder, groups, dependencies, visited_tags, parent_tag_path, scen_type, engine, defs_root);
+            walk_fields(s.fields(), tags_folder, groups, dependencies, visited_tags, warnings, parent_tag_path, scen_type, engine, defs_root);
         }
     }
 }

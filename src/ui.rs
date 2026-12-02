@@ -11,6 +11,7 @@ pub struct CollectorApp {
     out_name: String,
     collect_all: bool,
     status_message: String,
+    warnings: Vec<String>,
     rx: Option<Receiver<Result<pipeline::CollectResult, String>>>,
 }
 
@@ -28,7 +29,7 @@ impl CollectorApp {
 
     // Make room for results area, but don't shrink if the user has manually enlarged the window
     fn ensure_room(ctx: &egui::Context) {
-        const TALL: f32 = 498.0;
+        const TALL: f32 = 550.0;
         if let Some(rect) = ctx.input(|i| i.viewport().inner_rect) {
             if rect.height() < TALL {
                 ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(rect.width(), TALL)));
@@ -42,6 +43,7 @@ impl CollectorApp {
         let (tx, rx) = mpsc::channel();
         self.rx = Some(rx);
         self.status_message = "Collecting...".to_string();
+        self.warnings.clear();
 
         std::thread::spawn(move || {
             let result = pipeline::run(&req);
@@ -68,6 +70,7 @@ impl CollectorApp {
                     ));
 
                 self.status_message = msg;
+                self.warnings = result.warnings;
                 self.rx = None;
             }
             Ok(Err(e)) => {
@@ -285,6 +288,16 @@ impl eframe::App for CollectorApp {
                     .auto_shrink([false, false]) // fill whole remaining area
                     .show(ui, |ui| {
                         ui.label(&self.status_message);
+
+                        if !self.warnings.is_empty() {
+                            ui.add_space(8.0);
+                            egui::CollapsingHeader::new(format!("Warnings ({})", self.warnings.len()))
+                                .show(ui, |ui| {
+                                    for warning in &self.warnings {
+                                        ui.label(warning);
+                                    }
+                                });
+                        }
                     });
             }
         });

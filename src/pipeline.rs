@@ -1,4 +1,4 @@
-use std::{collections::HashSet, path::{Path, PathBuf}};
+use std::{collections::{BTreeSet, HashSet}, path::{Path, PathBuf}};
 
 use crate::{HaloEngine, dependency_analyzer, file_writer, get_tag_engine, group_map::GroupMap, modified_time_checker};
 
@@ -18,6 +18,7 @@ pub struct CollectResult {
     pub all_txt: PathBuf,
     pub modified_txt: PathBuf,
     pub zip: PathBuf,
+    pub warnings: Vec<String>
 }
 
 // Turn errors into Strings so the UI can show them easily
@@ -30,6 +31,9 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
 
     let mut all_dependencies: HashSet<PathBuf> = HashSet::new();
     let tags_folder = req.ek_root.join("tags");
+
+    // Holds warnings from dependency_analyzer to be shown in the UI
+    let mut warnings: BTreeSet<String> = BTreeSet::new();
 
     // Split request by lines, filter by emptiness, then convert to hashset to remove duplicates
     let root_tags: HashSet<&str> = HashSet::from_iter(req.root_tags.lines().map(str::trim).filter(|s| !s.is_empty()));
@@ -52,7 +56,10 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
         };
         
         println!("Getting dependencies for '{}'", root_tag_pbuf.display());
-        all_dependencies.extend(dependency_analyzer::get_all_dependencies(&root_tag_pbuf, &tags_folder, &req.engine, &req.defs_root, &groups).map_err(|e| e.to_string())?);
+        
+        let (deps, warns) = dependency_analyzer::get_all_dependencies(&root_tag_pbuf, &tags_folder, &req.engine, &req.defs_root, &groups).map_err(|e| e.to_string())?;
+        all_dependencies.extend(deps);
+        warnings.extend(warns);
     }
 
     let modified = modified_time_checker::get_modified_dependencies(&all_dependencies, &req.engine);
@@ -74,7 +81,8 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
         modified_count: modified.len(),
         all_txt,
         modified_txt,
-        zip
+        zip,
+        warnings: warnings.into_iter().collect(),
     };
 
     Ok(result)
