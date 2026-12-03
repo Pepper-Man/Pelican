@@ -21,7 +21,7 @@ Pelican supports tag dependency collection across the following MCC engines and 
 ## Features
 
 * **Multi-root dependency walking:** From one or more root tags added via the file picker or drag-and-drop, this tool traverses referenced tags recursively and discards duplicates.
-* **Engine-aware tag reading & group resolution:** Loads per-engine group mappings from `definitions/<engine>/_meta.json`, reads classic tag files for H1/H2 using tag schemas (`definitions/<engine>/<group>.json`), and reads newer tag formats via `blam_tags`.
+* **Engine-aware tag reading & group resolution:** Loads per-engine group mappings from `definitions/<engine>/_meta.json`, and reads tag files using the tag schemas (`definitions/<engine>/<group>.json`).
 * **Scenario & engine-specific filtering:**
   * Detects scenario gamemode type (`Solo`, `Multiplayer`, `Survival`) for `.scenario` root tags.
   * Filters `player_representation_block` entries in `globals\globals.globals` for H3 and Reach based on scenario type, so that only the correct bipeds are included.
@@ -41,7 +41,7 @@ Pelican supports tag dependency collection across the following MCC engines and 
 4. Use the `Add...` button to add one or more tag file(s) to get dependencies for. Alternatively, you can drag-and-drop files from Explorer directly into the application. Selected tag files MUST be inside `<EK_FOLDER>/tags`. If you make a mistake, click the `x` on an individual tag path, or use the `Clear all` button to empty the list.
 5. Write a friendly name for the output into the `Output name` field. The program will place its output in `output/<output_name>/`. If you do not provide a name, the filename of the first root tag file in the list will be used instead.
 6. If you want, check the `Include unmodified (stock) tags in zip` checkbox. **THIS IS OPTIONAL**, and is not recommended for most users - checking this will add every single tag reference to the zip regardless of whether you have modified it or not, ballooning the size greatly.
-7. Hit the collect button and wait! Collecting dependencies from `.scenario` tags will take a few dozen seconds - most other tags will have their dependencies collected almost instantaneously.
+7. Hit the collect button and wait! Collecting dependencies from `.scenario` tags can take a few dozen seconds to a few minutes (later engines will take longer) - most other tags will have their dependencies collected almost instantaneously.
 
 ## Credits
 
