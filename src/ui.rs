@@ -223,7 +223,7 @@ impl eframe::App for CollectorApp {
                 ui.vertical(|ui| {
                     if ui.add_sized([BUTTON_W, btn_h], egui::Button::new("Add...")).clicked() {
                         let mut dialog = rfd::FileDialog::new();
-                        if !self.ek_folder.is_empty() {
+                        if !self.ek_folder.is_empty() && self.root_tag_files.is_empty() {
                             dialog = dialog.set_directory(PathBuf::from(&self.ek_folder).join("tags"));
                         }
                         if let Some(files) = dialog.pick_files() {
