@@ -257,9 +257,9 @@ fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, gro
     walk_fields(tag_file.root().fields(), tags_folder, groups, dependencies, visited_tags, warnings, tag_path, scen_type, engine, defs_root);
 }
 
-fn should_follow_reference(parent_tag_path: &PathBuf, child_group: &str) -> bool {
+fn should_follow_reference(parent_tag_path: &PathBuf, tags_folder: &PathBuf, child_group: &str) -> bool {
     // generic.character is shared by everything, so we'll be in heaps of trouble if we try to follow it
-    if parent_tag_path.to_string_lossy().to_lowercase() == AI_GENERIC_PATH {
+    if tag_path_matches(parent_tag_path, tags_folder, AI_GENERIC_PATH) {
         return false;
     }
 
@@ -302,7 +302,7 @@ fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &Pat
                     continue;
                 };
 
-                if should_follow_reference(parent_tag_path, &group_extension) {
+                if should_follow_reference(parent_tag_path, tags_folder, &group_extension) {
                     let full_child_path = tags_folder.join(format!("{name}.{group_extension}"));
                     collect_dependencies_recursive(&full_child_path, tags_folder, groups, dependencies, visited_tags, warnings, scen_type, engine, defs_root, false);
                 }
