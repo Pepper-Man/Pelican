@@ -171,8 +171,6 @@ pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engi
         if matches!(scen_type, ScenarioType::Solo) && survival_checked {
             scen_type = ScenarioType::Survival;
         }
-
-        println!("Scenario tag gamemode type: {:#?}", scen_type);
     }
 
     // TODO: Walk the tag tree here

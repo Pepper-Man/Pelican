@@ -54,8 +54,6 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
             None => typed,
         };
         
-        println!("Getting dependencies for '{}'", root_tag_pbuf.display());
-        
         match dependency_analyzer::get_all_dependencies(&root_tag_pbuf, &tags_folder, &req.engine, &req.defs_root, &groups) {
             Ok((deps, warns)) => { 
                 all_dependencies.extend(deps);
@@ -73,8 +71,11 @@ pub fn run(req: &CollectRequest) -> Result<CollectResult, String> {
     }
 
     // Dedupe across all root tags case-insensitively before checking modified times
+    let mut all_dep_vec: Vec<PathBuf> = all_dependencies.into_iter().collect();
+    all_dep_vec.sort();
     let mut seen = HashSet::new();
-    all_dependencies.retain(|p| seen.insert(p.to_string_lossy().replace('/', "\\").to_ascii_lowercase()));
+    all_dep_vec.retain(|p| seen.insert(p.to_string_lossy().replace('/', "\\").to_ascii_lowercase()));
+    all_dependencies = all_dep_vec.into_iter().collect();
 
     let modified = modified_time_checker::get_modified_dependencies(&all_dependencies, &req.engine);
 
