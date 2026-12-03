@@ -88,7 +88,7 @@ pub fn write_deps_to_zip(output_name: &str, dependencies: &HashSet<PathBuf>, tag
     zip.finish()?;
 
     for m in &missing {
-        eprintln!("Warning: referenced tag not found on disk, skipped: {}", m.display());
+        eprintln!("Referenced tag not found on disk, skipped: {}", m.display());
     }
 
     Ok(zip_path)

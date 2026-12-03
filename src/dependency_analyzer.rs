@@ -186,7 +186,7 @@ pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engi
 
 fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, groups: &GroupMap, dependencies: &mut HashSet<PathBuf>, visited_tags: &mut HashSet<String>, warnings: &mut Vec<String>, scen_type: &ScenarioType, engine: &HaloEngine, defs_root: &PathBuf, is_root: bool) {
     if !tag_path.exists() {
-        warnings.push(format!("Warning: referenced tag not found on disk: {}", tag_path.display()));
+        warnings.push(format!("Referenced tag not found on disk: {}", tag_path.display()));
         return;
     }
 
@@ -223,7 +223,7 @@ fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, gro
 
     // If a tag fails to be read, record it then exit early
     let Ok(tag_file) = load_tag(&tag_path, &engine, &defs_root) else {
-        warnings.push(format!("Warning: couldn't read '{}' to find its references!", tag_path.display()));
+        warnings.push(format!("Couldn't read '{}' to find its references!", tag_path.display()));
         dependencies.insert(tag_path.to_path_buf());
         return;
     };
@@ -276,7 +276,7 @@ fn walk_fields<'a>(fields: impl Iterator<Item = TagField<'a>>, tags_folder: &Pat
 
                 // Convert u32 tag group to file extension, using this engine's own table.
                 let Some(group_extension) = groups.extension(group).map(str::to_owned) else {
-                    warnings.push(format!("Warnings: unknown group '{}' for reference '{name}'", blam_tags::fields::format_group_tag(group)));
+                    warnings.push(format!("Unknown group '{}' for reference '{name}'", blam_tags::fields::format_group_tag(group)));
                     continue;
                 };
 
