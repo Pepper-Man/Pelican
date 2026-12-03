@@ -1,7 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use eframe::egui;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 mod dependency_analyzer;
 mod file_writer;
@@ -81,5 +81,13 @@ pub fn get_tag_engine(ek_root_path: &PathBuf) -> Option<HaloEngine> {
         Some("H4EK") => Some(HaloEngine::Halo4),
         Some("H2AMPEK") => Some(HaloEngine::Halo2AMP),
         _ => None
+    }
+}
+
+// Only use exe's folder when 'definitions' is present - so this still works in cargo run
+pub fn base_dir() -> PathBuf {
+    match std::env::current_exe().ok().and_then(|p| p.parent().map(Path::to_path_buf)) {
+        Some(dir) if dir.join("definitions").is_dir() => dir,
+        _ => PathBuf::from("."),
     }
 }

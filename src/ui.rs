@@ -1,7 +1,7 @@
 use std::{path::PathBuf, sync::mpsc::{self, Receiver, TryRecvError}};
 use eframe::egui;
 
-use crate::{HaloEngine, get_tag_engine, pipeline};
+use crate::{HaloEngine, base_dir, get_tag_engine, pipeline};
 
 #[derive(Default)]
 pub struct CollectorApp {
@@ -23,7 +23,7 @@ impl CollectorApp {
             out_name: self.out_name.trim().to_string(),
             collect_all: self.collect_all,
             engine: self.selected_engine,
-            defs_root: PathBuf::from("definitions"),
+            defs_root: base_dir().join("definitions"),
         }
     }
 

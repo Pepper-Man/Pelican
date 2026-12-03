@@ -6,8 +6,10 @@ use zip::result::ZipError;
 use zip::write::SimpleFileOptions;
 use zip::ZipWriter;
 
+use crate::base_dir;
+
 pub fn write_deps_to_txt(output_name: &str, root_tags: &Vec<&str>, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf, modified_only: bool) -> std::io::Result<PathBuf> {
-    let out_dir = PathBuf::from("output").join(output_name);
+    let out_dir = base_dir().join("output").join(output_name);
     fs::create_dir_all(&out_dir)?;
 
     let deps_type = if modified_only { "modified" } else { "all" };
@@ -35,7 +37,7 @@ pub fn write_deps_to_txt(output_name: &str, root_tags: &Vec<&str>, dependencies:
 }
 
 pub fn write_deps_to_zip(output_name: &str, dependencies: &HashSet<PathBuf>, tags_folder_path: &PathBuf, all_deps: bool) -> zip::result::ZipResult<PathBuf> {
-    let out_dir = PathBuf::from("output").join(output_name);
+    let out_dir = base_dir().join("output").join(output_name);
     fs::create_dir_all(&out_dir)?;
 
     let deps_type = if all_deps { "all" } else { "modified" };
