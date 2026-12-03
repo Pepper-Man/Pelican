@@ -100,6 +100,10 @@ const TAG_TYPES_WITHOUT_REFS: &[&str] = &[
 ];
 
 const GLOBALS_PATH: &str = r"globals\globals.globals";
+const ODST_FF_GLOBALS_PATH: &str = r"firefight\survival_mode_globals.survival_mode_globals";
+const REACH_FF_GLOBALS_PATH: &str = r"firefight\firefight_globals.survival_mode_globals";
+const H4_FF_GLOBALS_PATH: &str = r"firefight\firefight_globals.firefight_globals";
+const MP_GLOBALS_PATH: &str = r"multiplayer\multiplayer_globals.multiplayer_globals";
 const AI_GENERIC_PATH: &str = r"ai\generic.character";
 const H4_CHIEF_MODEL_PATH: &str = r"objects\characters\storm_masterchief\storm_masterchief.model";
 const H4_CHIEF_HOLOGRAM_PATH: &str = r"objects\equipment\storm_hologram\bipeds\storm_hologram_storm_masterchief.model";
@@ -173,12 +177,32 @@ pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engi
         }
     }
 
-    // TODO: Walk the tag tree here
     collect_dependencies_recursive(&root_tag_path, &tags_folder, &groups, &mut dependencies, &mut visited_tags, &mut warnings, &scen_type, &engine, &defs_root, true);
 
-    // TODO: Manually walk implicity globals inclusion, if scenario
+    // Grab globals/ff globals/mp globals tags
     if is_scenario {
+        let full_globals_path = tags_folder.join(GLOBALS_PATH);
+        collect_dependencies_recursive(&full_globals_path, &tags_folder, &groups, &mut dependencies, &mut visited_tags, &mut warnings, &scen_type, &engine, &defs_root, false);
 
+        if matches!(scen_type, ScenarioType::Survival) {
+            // Collect firefight globals
+            let ff_globals_rel_path = match engine {
+                HaloEngine::Halo3ODST => ODST_FF_GLOBALS_PATH,
+                HaloEngine::HaloReach => REACH_FF_GLOBALS_PATH,
+                _ => H4_FF_GLOBALS_PATH,
+            };
+
+            let ff_globals_path = tags_folder.join(ff_globals_rel_path);
+
+            collect_dependencies_recursive(&ff_globals_path, &tags_folder, &groups, &mut dependencies, &mut visited_tags, &mut warnings, &scen_type, &engine, &defs_root, false);
+        } else if matches!(scen_type, ScenarioType::Multiplayer) {
+            // Collect multiplayer globals
+            if !matches!(engine, HaloEngine::Halo1) {
+                let mp_globals_path = tags_folder.join(MP_GLOBALS_PATH);
+
+                collect_dependencies_recursive(&mp_globals_path, &tags_folder, &groups, &mut dependencies, &mut visited_tags, &mut warnings, &scen_type, &engine, &defs_root, false);
+            }
+        }
     }
 
     Ok((dependencies, warnings))
@@ -230,8 +254,6 @@ fn collect_dependencies_recursive(tag_path: &PathBuf, tags_folder: &PathBuf, gro
 
     dependencies.insert(tag_path.to_path_buf());
 
-    // TODO: Walk the fields of the tag to find child references
-    // walk_fields();
     walk_fields(tag_file.root().fields(), tags_folder, groups, dependencies, visited_tags, warnings, tag_path, scen_type, engine, defs_root);
 }
 
