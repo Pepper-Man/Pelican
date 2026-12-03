@@ -21,7 +21,7 @@ Pelican supports tag dependency collection across the following MCC engines and 
 ## Features
 
 * **Multi-root dependency walking:** From one or more root tags added via the file picker or drag-and-drop, this tool traverses referenced tags recursively and discards duplicates.
-* **Engine-aware tag reading & group resolution:** Loads per-engine group mappings from `definitions/<engine>/_meta.json`, and reads tag files using the tag schemas (`definitions/<engine>/<group>.json`).
+* **Engine-aware tag reading & group resolution:** Loads per-engine group mappings from `definitions/<engine>/_meta.json` (with fallback to blam-tags's merged table), reads classic Halo CE / Halo 2 tags using JSON tag schemas (`definitions/<engine>/<group>.json`), and reads newer tag formats directly via `blam-tags`.
 * **Scenario & engine-specific filtering:**
   * Detects scenario gamemode type (`Solo`, `Multiplayer`, `Survival`) for `.scenario` root tags.
   * Filters `player_representation_block` entries in `globals\globals.globals` for H3 and Reach based on scenario type, so that only the correct bipeds are included.
