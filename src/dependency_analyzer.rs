@@ -160,10 +160,12 @@ pub fn get_all_dependencies(root_tag_path: &PathBuf, tags_folder: &PathBuf, engi
         // Only these engines have survival; wont find the "survival" flag on engines pre-odst
         if matches!(engine, HaloEngine::Halo3ODST | HaloEngine::HaloReach | HaloEngine::Halo4) {
             survival_checked = tag_file.root().field_path("flags")
-                .ok_or_else(|| DependencyError::MissingField { path: root_tag_path.to_path_buf(), field: "flags" })?
-                .flag("survival")
-                .ok_or_else(|| DependencyError::MissingField { path: root_tag_path.to_path_buf(), field: "flags/survival" })?
-                .is_set();
+                .and_then(|f| f.flag("survival"))
+                .map(|f| f.is_set())
+                .unwrap_or_else(|| {
+                    warnings.push("Couldn't find the 'survival' flag in the scenario; treating it as non-survival".to_string());
+                    false
+                });
         }   
 
         if matches!(scen_type, ScenarioType::Solo) && survival_checked {
