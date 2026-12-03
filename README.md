@@ -46,6 +46,7 @@ Pelican supports tag dependency collection across the following MCC engines and 
 ## Credits
 
 * **Camden (`blam-tags`):** Huge thanks to Camden for creating and maintaining [`blam-tags`](https://github.com/camden-smallwood/blam-tags), which powers Pelican's tag parsing, schema/definition handling, and classic Halo CE / Halo 2 tag support without relying on Ye Olde ManagedBlam via .NET, allowing this program to be truly cross-game-compatible. He has also put together a halo tag [`definitions repository`](https://github.com/camden-smallwood/definitions), which is distributed alongside the executable and allows reading of any engine's tag files.
+* **[Halopedia](https://www.halopedia.org/):** For the program icon, which can be found [`here`](https://www.halopedia.org/D77_Pelican#/media/File:Pelican_render.png)
 * **Dependencies:** Pelican is built with the following Rust crates:
   * [`blam-tags`](https://github.com/camden-smallwood/blam-tags) — Halo tag file reading, writing, and schema support
   * [`chrono`](https://crates.io/crates/chrono) — Date and time handling for comparing tag modification timestamps against stock EK years
